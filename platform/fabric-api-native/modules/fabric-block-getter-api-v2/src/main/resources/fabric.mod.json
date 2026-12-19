@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "id": "fabric-block-getter-api-v2",
+  "name": "Fabric BlockGetter API (v2) (Forbric native)",
+  "version": "2.0.7+ec56b6019e",
+  "environment": "*",
+  "license": "Apache-2.0",
+  "icon": "assets/fabric-block-getter-api-v2/icon.png",
+  "authors": [
+    "FabricMC"
+  ],
+  "entrypoints": {
+    "main": [
+      "net.fabricmc.fabric.impl.blockgetter.NativeBootstrap"
+    ],
+    "client": [
+      "net.fabricmc.fabric.impl.blockgetter.client.NativeClientBootstrap"
+    ]
+  },
+  "mixins": [
+    "fabric-block-getter-api-v2.mixins.json",
+    {
+      "config": "fabric-block-getter-api-v2.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "accessWidener": "fabric-block-getter-api-v2.classtweaker",
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "minecraft": ">=26.1-rc.2"
+  },
+  "description": "Hooks for block getters. Native Forbric reimplementation: the two published interfaces, the six mixins and the class tweaker are upstream's, the host integration is written against NeoForge 26.2's real classes, and custom.forbric:native records by name every semantic that could not be reproduced.",
+  "custom": {
+    "fabric-api:module-lifecycle": "stable",
+    "forbric:native": {
+      "implementation": "forbric-native-1.0.0",
+      "stands-in-for": "fabric-block-getter-api-v2:2.0.7+ec56b6019e",
+      "bundle": "0.161.0+26.2",
+      "source-sha256": "1DFE5F51DC614910BDF419DAB2AC73C46D10FB7F29CFB21B49263333BB149749",
+      "api-package": "net.fabricmc.fabric.api.blockgetter.v2 - 2 classes (FabricBlockGetter, RenderDataBlockEntity). Copied from the read-only upstream clone E:\\forbric\\fabric-api, which is at exactly tag 0.161.0+26.2 (commit 6a8ed6bc5a15a01cd6979998fc950f32a67010dc), so they are verbatim rather than decompiled; the deployed jar's SHA-256 in api-surface.txt is what ContractCheck compares the compiled result against. The three common mixins, the three client mixins and the one client impl interface (RenderDataMapConsumer) are verbatim too.",
+      "source-version-check": "The clone is at the same tag the deployed bundle was built from, and the module version there (2.0.7) is the version inside fabric-block-getter-api-v2-2.0.7+ec56b6019e.jar, extracted from probe/analysis/fapi-bundle/fabric-api-0.161.0+26.2.jar. The ec56b6019e build was used rather than the ec56b6019c copy Sodium bundles, which is a DIFFERENT artefact with a different sha256. No network was used.",
+      "not-reproduced": [],
+      "why-not-reproduced-is-empty": "NOTHING is refused, and the honest reason is that this module contains no host-interface seam at all: every member it publishes is a default method on an interface it also injects, and every injection point is one where the deployed NeoForge jar and vanilla 26.2 agree. Its three common mixins are declaration-only plus one re-declaration on LevelReader; its three client mixins are declaration-only plus two @Inject anchors on RenderRegionCache, measured to resolve against the deployed jar (javap -l confirms the three locals the MixinExtras @Local sugar names - regionSectionX, regionSectionY, regionSectionZ - are still in createRegion's LocalVariableTable, and the INVOKE anchor getSectionDataCopy(Level,int,int,int) is still called). ContractCheck re-measures the injector set, so a host change that loses an anchor makes the build red rather than silent.",
+      "runtime-divergences-not-event-constants": [],
+      "divergences-reported-at-runtime": [],
+      "why-no-runtime-divergences": "This module publishes no event and fires nothing, so divergences-reported-at-runtime is empty BY CONSTRUCTION rather than by omission - that ledger's entries must name a public field of a class in the module's declared packages, and there is no such field. The module prints a NATIVE-DIVERGENCE (none) line at install for exactly this reason: a reader must be able to tell 'no runtime divergence' from 'forgot to print them'. The one place the host could have diverged - LevelReaderMixin's hasBiomes/getBiomeFabric - is a REPRODUCTION, not a divergence: Fabric's default is 'false/null' and the mixin replaces it with 'true/getBiome(pos)', and the deployed LevelReader still declares getBiome(BlockPos) as a default (measured with javap -p), so the @Shadow resolves against the same shape upstream shadowed.",
+      "class-tweaker": "fabric-block-getter-api-v2.classtweaker, upstream's own, unchanged: one classTweaker v1 official header and two transitive-inject-interface directives - BlockGetter += FabricBlockGetter and BlockEntity += RenderDataBlockEntity. Nothing was added and nothing dropped. Because this module's own mixins are compiled AGAINST that tweaker (upstream compiles under Loom, which applies it to the compile class path), the build derives a compile-time overlay from this exact file and the DEPLOYED patched jar - see module.json classTweakerCompile and tools/ClassTweakerOverlay.java. The overlay is the same transformation Forbric applies at runtime (dev.forbric.bootstrap.InterfaceInjectionIndex, before Mixin), so the source that compiles is the source that runs.",
+      "mixins": "6 mixins, ALL of upstream's, unchanged: three in fabric-block-getter-api-v2.mixins.json (BlockEntityMixin, BlockGetterMixin, LevelReaderMixin) and three in fabric-block-getter-api-v2.client.mixins.json (MovingBlockRenderStateMixin, RenderRegionCacheMixin, RenderSectionRegionMixin). Both configs keep required: true and injectors.defaultRequire = 1, so a selector that stops resolving fails the launch rather than leaving the hook silently absent. ContractCheck asserts both configs, their counts and that all six class files are in the jar.",
+      "guard": "Two entrypoints, because this module has two mixin configs on two sides and each half's failure is a different silent wrong answer. net.fabricmc.fabric.impl.blockgetter.NativeBootstrap (main) checks, on the LOADED classes: (i) both class-tweaker directives really took effect - FabricBlockGetter isAssignableFrom BlockGetter, RenderDataBlockEntity isAssignableFrom BlockEntity - because Forbric's discovery layer reports a class tweaker as applied whether or not it stuck; (ii) the ANSWERS, using the real EmptyBlockGetter.INSTANCE, are Fabric's null and false rather than something else; (iii) LevelReader.hasBiomes() and LevelReader.getBiomeFabric(BlockPos) are DECLARED BY LevelReader - if LevelReaderMixin is missing they resolve to FabricBlockGetter's defaults instead, i.e. to 'there are no biomes' and 'null', with nothing thrown. net.fabricmc.fabric.impl.blockgetter.client.NativeClientBootstrap (client) drives MovingBlockRenderState as a real object in BOTH directions (biome == null -> hasBiomes() false; biome != null -> hasBiomes() true and getBiomeFabric returns that very Holder), checks RenderSectionRegion carries this module's own RenderDataMapConsumer interface and declares all four of its members, and checks RenderRegionCache.createRegion(ClientLevel, long) still exists. Every failure throws IllegalStateException named FORBRIC-BLOCKGETTER-BRIDGE-NOT-ARMED or FORBRIC-BLOCKGETTER-CLIENT-BRIDGE-NOT-ARMED out of the entrypoint, which the host reports as FORBRIC_FABRIC_FAILURE phase=entrypoint."
+    }
+  }
+}

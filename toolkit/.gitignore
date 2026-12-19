@@ -1,0 +1,7 @@
+build/
+.gradle/
+*.log
+run/
+
+# Evidence logs are the proof; keep them even though local build logs are ignored.
+!evidence/**/*.log

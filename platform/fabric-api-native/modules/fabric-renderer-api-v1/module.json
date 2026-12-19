@@ -1,0 +1,47 @@
+{
+  "schema": "forbric-native-module/1",
+  "release": 25,
+  "releaseWhy": "Forced by upstream's own source, and measured twice rather than assumed. (1) java.lang.ScopedValue is used by SimpleModelWrapperMixin to pass the mesh into findNonBlockSprites. It was a PREVIEW API in 21-24 and became final only in Java 25 (JEP 506), and javac says so by name: at release 22 the build fails with 'ScopedValue is a preview API and is disabled by default' at SimpleModelWrapperMixin:59. The alternative was --enable-preview, which would make the module unloadable by a non-preview VM - strictly worse. (2) Four files use the unnamed variable `_` (JEP 456, a Java 22 source feature) and fail below 22. 25 is not an escalation over the host: it is exactly the host's own floor and exactly what upstream ships. Measured, the deployed minecraft-patched-26.2.0.88.jar's MinecraftServer.class is major 69 (Java 25) and upstream's own fabric-renderer-api-v1 jar ships class files at major 69, so this module's class files are no less readable than the artefact they stand in for.",
+  "dependsOn": ["fabric-api-base"],
+  "dependsWhy": "Declared rather than discovered. Upstream's fabric.mod.json declares depends fabric-api-base, fabric-rendering-v1 and fabric-transitive-access-wideners-v1. Measured, this module's own sources name exactly ONE type from another Fabric API module: net.fabricmc.fabric.api.util.TriState, in QuadView, MutableQuadView, QuadEmitter, SimpleModelWrapperMixin and VanillaBlockModelPartEncoder. TriState is fabric-api-base. fabric-rendering-v1 is NOT declared because it is not implemented as a native module here, and the only thing in this module that names it is a javadoc {@link} in Renderer (see not-reproduced in fabric.mod.json); declaring a dependency on a module that does not exist would fail the closure check, correctly. fabric-transitive-access-wideners-v1 is a class-tweaker provider, not a code dependency: the class tweakers are translated and applied by platform/bootstrap at discovery time, which is where that module's contribution lives on this host.",
+  "classTweakerCompile": {
+    "resource": "src/main/resources/fabric-renderer-api-v1.classtweaker",
+    "why": "MEASURED, and this module cannot be built without it. A Fabric mod that ships a class tweaker compiles against a Minecraft in which that class tweaker has already been applied. This module's own upstream source depends on that in 15 files: MultiPartModelMixin, SingleVariantMixin and WeightedVariantsMixin are `abstract class ...Mixin implements BlockStateModel` and mark fabric methods @Override; LevelExtractorMixin, BlockStateModelWrapperMixin, SubmitNodeCollectionMixin, SubmitNodeStorageMixin and ItemStackRenderStateLayerRenderStateMixin call Fabric's context-widened methods (hasMaterialFlag(level,pos,state,random,int), materialFlags(level,pos,state,random), submitBlockModel/submitBreakingBlockModel/submitItem with a Mesh) on receivers whose static type is the DEPLOYED Minecraft interface; MultiPartModelSharedBakedStateAccessor, ModelManagerBlockOnlyMaterialBakerMixin, ModelManagerCombinedBlockItemMaterialBakerMixin and MeshQuadCollection reference members the tweaker's four `accessible` lines widen. Without the overlay javac reports 43 errors, of which 12 are literally 'method does not override or implement a method from a supertype' - the diagnostics name the call sites and not the missing injection. The transformation is not invented here: it is the same one Forbric already applies at RUNTIME (dev.forbric.bootstrap.InterfaceInjectionIndex, run by InterfaceInjectionProcessor before Mixin), applied to the compile-time view, so the source that compiles is the source that runs. The overlay is derived on every build from THIS file and the deployed patched Minecraft jar, is placed first on this module's compile class path, and is not used by any other module.",
+    "resolveConflictingDefaults": [
+      {
+        "target": "net/minecraft/client/renderer/block/dispatch/BlockStateModel",
+        "interface": "net/fabricmc/fabric/api/client/renderer/v1/model/FabricBlockStateModel",
+        "method": "createGeometryKey",
+        "descriptor": "(Lnet/minecraft/client/renderer/block/BlockAndTintGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/util/RandomSource;)Ljava/lang/Object;",
+        "why": "MEASURED CONFLICT, and the only one in this module. The deployed BlockStateModel already extends net.neoforged.neoforge.client.extensions.BlockStateModelExtension, and that interface declares createGeometryKey(BlockAndTintGetter,BlockPos,BlockState,RandomSource)Object - the SAME name and the SAME descriptor as FabricBlockStateModel's. Two unrelated maximally-specific defaults are not a warning: the class loads, every member-level check passes, and the first call throws IncompatibleClassChangeError. javac reports it as 'types BlockStateModelExtension and FabricBlockStateModel are incompatible' at SingleVariantMixin:41. The two defaults are semantically IDENTICAL - measured with javap -p -c, NeoForge's returns null and Fabric's returns null, and Fabric's is the one this declaration forwards to - so resolving it changes no answer. The runtime half of the same resolution is the concrete declaration in net.fabricmc.fabric.mixin.client.renderer.block.model.BlockStateModelMixin; ContractCheck checks all four halves of this claim against artefacts."
+      },
+      {
+        "target": "net/minecraft/client/renderer/block/dispatch/BlockStateModel",
+        "interface": "net/fabricmc/fabric/api/client/renderer/v1/model/FabricBlockStateModel",
+        "method": "particleMaterial",
+        "descriptor": "(Lnet/minecraft/client/renderer/block/BlockAndTintGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/client/resources/model/sprite/Material$Baked;",
+        "why": "MEASURED CONFLICT, the second and last. Same pair of interfaces; NeoForge's default body is 'self().particleMaterial()' and Fabric's is '((BlockStateModel) this).particleMaterial()' - the same call on the same object, measured with javap -p -c - so again the resolution changes no answer. The other three methods FabricBlockStateModel declares do NOT collide and are deliberately NOT resolved: materialFlags is 3-ary in NeoForge against 4-ary here, and hasMaterialFlag is 4-ary against 5-ary, so NeoForge's call sites and Fabric's call sites each reach their own overload."
+      }
+    ]
+  },
+  "compileClasspath": [
+    {
+      "group": "org.joml",
+      "artifact": "joml",
+      "version": "1.10.8",
+      "why": "A module's OWN choice, forced by upstream's PUBLISHED signatures: this module's API exposes org.joml types directly - QuadView/QuadEmitter/MutableQuadView take Vector3f, Vector3fc, Vector2f, Matrix3f, Matrix4f, Matrix4fc, Quaternionf, Quaternionfc - and ModelStateHelper and QuadToPosPipe use them internally. Measured: before this entry the build failed with 25 errors reading 'package org.joml does not exist'. joml is Minecraft 26.2's own dependency (net.neoforged:minecraft-dependencies:26.2 pins org.joml:joml strictly to 1.10.8), so this is not a new dependency - and it is deliberately NOT a platform-wide entry, because a module that does not publish joml types should not be able to name them by accident."
+    },
+    {
+      "group": "net.fabricmc",
+      "artifact": "sponge-mixin",
+      "version": "0.17.3+mixin.0.8.7",
+      "why": "A module's OWN choice: this module ships upstream's 28 client mixins, so it needs org.spongepowered.asm.mixin.* and the classic injection annotation types (@Inject, @Redirect, @Overwrite, @Accessor, @Shadow, @Unique, @At, @Mixin) to compile. Proven rather than assumed: javac fails with 'package org.spongepowered.asm.mixin does not exist' before this entry exists."
+    },
+    {
+      "group": "io.github.llamalad7",
+      "artifact": "mixinextras-neoforge",
+      "version": "0.5.4",
+      "why": "A module's OWN choice, and it is upstream's own choice: upstream's mixins use MixinExtras directly - @WrapOperation (SimpleModelWrapperMixin, ScreenEffectRendererMixin), @ModifyReturnValue (BlockModelRenderStateMixin), com.llamalad7.mixinextras.sugar.Local / .Share / ref.LocalRef. ScreenEffectRendererMixin's upstream expression injector is adapted to NeoForge's extracted getViewBlockingStateAndPos seam with a classic @Inject; the remaining MixinExtras uses are not optional refinements of the port. Measured: javac fails with 'package com.llamalad7.mixinextras.sugar does not exist' before this entry exists. It is the same artifact the game already loads (FML resolves mixinextras.neoforge 0.5.4)."
+    }
+  ]
+}

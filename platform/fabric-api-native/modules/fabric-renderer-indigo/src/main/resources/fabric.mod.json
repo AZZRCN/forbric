@@ -1,0 +1,56 @@
+{
+    "schemaVersion":  1,
+    "id":  "fabric-renderer-indigo",
+    "name":  "Fabric Renderer - Indigo",
+    "version":  "9.1.4+2b0d8a229e",
+    "environment":  "client",
+    "license":  "Apache-2.0",
+    "icon":  "assets/fabric-renderer-indigo/icon.png",
+    "contact":  {
+                    "homepage":  "https://fabricmc.net",
+                    "irc":  "irc://irc.esper.net:6667/fabric",
+                    "issues":  "https://github.com/FabricMC/fabric/issues",
+                    "sources":  "https://github.com/FabricMC/fabric"
+                },
+    "authors":  [
+                    "FabricMC"
+                ],
+    "depends":  {
+                    "fabricloader":  "\u003e=0.18.4",
+                    "minecraft":  "\u003e=26.1-rc.2",
+                    "fabric-api-base":  "*",
+                    "fabric-renderer-api-v1":  "*",
+                    "fabric-rendering-v1":  "*"
+                },
+    "description":  "Default implementation of the Fabric Renderer API.",
+    "mixins":  [
+                   "fabric-renderer-indigo.mixins.json"
+               ],
+    "entrypoints":  {
+                        "client":  [
+                                       "net.fabricmc.fabric.impl.client.indigo.Indigo"
+                                   ]
+                    },
+    "custom":  {
+                   "fabric-api:module-lifecycle":  "stable",
+                   "forbric:native":  {
+                                          "implementation":  "forbric-native-1.0.0",
+                                          "stands-in-for":  "fabric-renderer-indigo:9.1.4+2b0d8a229e",
+                                          "bundle":  "0.161.0+26.2",
+                                          "source-sha256":  "EE92B7CF1895F5EABE95ED288AFE531A9B3A941713B340020482B41977115DEA",
+                                          "api-package":  "No published API package. Every class this module ships lives under net.fabricmc.fabric.impl.client.indigo or net.fabricmc.fabric.mixin.client.indigo.renderer, and upstream\u0027s fabric.mod.json declares no package under net.fabricmc.fabric.api. That is the point of the module: it is the default RENDERER behind fabric-renderer-api-v1\u0027s Renderer interface, not an API of its own. All TWENTY-FOUR source files are byte-for-byte upstream\u0027s own text, verified by SHA-256 against the read-only upstream clone E:\\forbric\\fabric-api at exactly tag 0.161.0+26.2. Upstream keeps them in a NON-STANDARD layout - src/client/java plus a separate src/mixinConfig/java source set - and both were copied into this module\u0027s src/main/java because build.ps1 compiles modules\\\u003cmodule\u003e\\src\\main\\java and no other root. Not one line was edited in the move, and the 28-file byte-for-byte check covers the four resources as well.",
+                                          "class-files":  "THIRTY-NINE shipped, against upstream\u0027s FORTY-SIX. The difference is exactly the SEVEN generated package-info classes that fabric-api\u0027s own gradle/package-info.gradle writes at build time rather than storing as sources - measured with the JDK\u0027s jar tool against the upstream jar, not inferred: upstream carries impl/client/indigo, impl/client/indigo/renderer, .../aocalc, .../helper, .../mesh, .../render, mixin/client/indigo/renderer. The thirty-nine that ARE shipped are Indigo, IndigoMixinConfigPlugin, IndigoRenderer with one anonymous class, the thirteen aocalc classes, the three helper classes, the nine mesh classes, the seven render classes and the two mixins, all compiled from the twenty-four sources above. Nothing else upstream ships is missing - this is the same shape fabric-serialization-api-v1 (4 missing) and fabric-particles-v1 (6 missing) already record.",
+                                          "not-reproduced":  [
+
+                                                             ],
+                                          "not-reproduced-methods":  [
+
+                                                                     ],
+                                          "identity":  "Upstream\u0027s class tweaker is shipped BYTE FOR BYTE and it is a PLACEHOLDER, which is worth stating rather than passing over: all three of its directives - two accessible classes on ModelBlockRenderer and one accessible method calculateShape - are commented out with a leading \u0027#\u0027, so it transforms nothing at run time. Upstream\u0027s mixin config is shipped BYTE FOR BYTE as well: two accessor mixins, required true, defaultRequire 1, overwrites.requireAnnotations true, compatibilityLevel JAVA_25, and a plugin field naming IndigoMixinConfigPlugin. This module declares NO classTweakerCompile of its own and that is a measured absence: its own tweaker injects nothing, so there would be nothing for an overlay to do. What it DOES need at compile time is a DEPENDENCY\u0027s overlay, and that need was found by building rather than by reading - see the compile-time note in not-yet-verified.",
+                                          "mixins":  "TWO mixin classes in ONE config, both @Accessor, and this is the measurement that changed this module\u0027s schedule. MixinScope reports SCOPE injectors=0 accessors=3 for the upstream jar: fabric-renderer-indigo.mixins.json declares only BlockModelLighterAccessor and ItemFeatureRendererAccessor under its client key. There is no injector to lose, no @Overwrite, no @Redirect and no MixinExtras injector anywhere in it. The module\u0027s real content is its implementation - thirty-nine classes of renderer ported to this Minecraft\u0027s rendering API - so its risk is code that compiles and misbehaves, not a mixin that stopped landing. That is the opposite of what this project assumed about indigo for several rounds, and it is why the module was attempted at all.",
+                                          "verification":  "BUILD-TIME, and it is real: ContractCheck compares this module against the exact upstream jar the ledger names, recomputes that jar\u0027s SHA-256 (EE92B7CF1895F5EABE95ED288AFE531A9B3A941713B340020482B41977115DEA, matched), and covers its public and protected members through the shared coverage check. Measured on the build that first shipped it: 589 classes and 2000 public/protected members compared across 32 modules, against 552 and 1813 across 31 immediately before - so this module contributes 37 classes and 187 members to the comparison. The build\u0027s own run reports modules verified against upstream: 32 and OK fabric-renderer-indigo sha256 matches fabric-renderer-indigo-9.1.4+2b0d8a229e.jar. Its two mixins are required true with injectors.defaultRequire = 1, so a mixin whose target stopped resolving would be a launch abort rather than a silent divergence.",
+                                          "not-yet-verified":  "Stated plainly, because a manifest that lists only what went well is the thing this project\u0027s discipline exists to prevent. (1) THE COMPILE-TIME HALF NEEDED A BUILD FIX, and that fix is itself only as good as its falsification. This module calls BlockStateModel.emitQuads, a method that does not exist on the deployed Minecraft interface and is injected onto it by fabric-renderer-api-v1\u0027s classtweaker transitive-inject-interface directive. indigo\u0027s own classtweaker injects nothing, so javac reported cannot find symbol: method emitQuads(...) - naming a call site and not the missing injection. The cause is that build.ps1 put a DEPENDENCY\u0027s classes on the compile class path but not its compile-time overlay, where Gradle\u0027s moduleDependencies applies an access transformer transitively. Three lines were added to build.ps1 so a depended-on module\u0027s overlay is also placed ahead of the platform class path; indigo then compiled clean. What is NOT yet shown is that those three lines cannot make some OTHER module compile differently - the hard evidence for that is the full acceptance run, which is recorded in the evidence document rather than asserted here. (2) NO RUNTIME ASSERTION WAS WRITTEN FOR THIS MODULE. Unlike fabric-particles-v1 and fabric-sound-api-v1 it ships no NativeBootstrap and no named runtime guard, so nothing measures from inside the game that Indigo was actually SELECTED as the renderer - its IndigoMixinConfigPlugin decides that by scanning every loaded mod for the custom value \fabric-renderer-api-v1:contains_renderer, and a wrong answer there is invisible to every static check in this repository. (3) The seven generated package-info classes are NOT reproduced and no assertion pins that difference. (4) The module has never been the reason a client run succeeded: the acceptance harness passes sodium as its renderer, and sodium declares the very custom value that disables Indigo, so a green client run is evidence that Indigo did not BREAK anything and not evidence that it RENDERS."
+                                      }
+               },
+    "accessWidener":  "fabric-renderer-indigo.classtweaker"
+}

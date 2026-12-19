@@ -1,0 +1,296 @@
+# Build outputs
+platform/fabric-api-native/bin/
+platform/fabric-api-native/dist/
+platform/fabric-api-native/game/
+platform/neoforge/build/
+platform/neoforge/run/
+platform/neoforge/run-shim/
+platform/bootstrap/build/
+platform/fabric-api-native-par/
+**/build/
+**/*.class
+
+# Generated game directories and probe artifacts
+probe/acceptance-gamedir/
+# The acceptance gate's per-workspace skip cache and per-run timing/evidence artifacts. Gitignored on
+# purpose: they name local timestamped evidence and are a measurement of this host, not a source claim.
+# A fresh checkout therefore runs every gate item once before the fast path applies. See probe/README.md §7.
+probe/acceptance-cache.json
+probe/evidence/acceptance/
+probe/clientcheck/game/
+probe/clientcheck/build/
+# probe/analysis holds generated and downloaded material (244 MB of it). The one exception is fapi-jars: the
+# eleven upstream Fabric API module jars the contract check verifies against. They are 0.7 MB in total, and
+# without them a fresh checkout can build all 44 module jars and then fail the gate with "Missing the upstream
+# module jars" - which is the difference between a repository someone can verify and one they can only trust.
+probe/analysis/*
+!probe/analysis/fapi-jars/
+run/
+run-shim/
+
+# Logs and scratch
+logs/
+*.log
+!probe/evidence/*.md
+wt15scratch/
+wt17scratch-cri/
+fml-11.0.16-src/
+
+# Vendored reference checkouts: each is its own git repository and is not part
+# of this project's source. They are read-only references for porting decisions.
+/access-widener/
+/assets/
+/ca/
+/fabric-api/
+/fabric-intermediary/
+/fabric-intermediary-retry/
+/fabric-loader/
+/fabric-loom/
+/fabric-mixin/
+/fabric-yarn/
+/fancymodloader/
+/forge/
+/forge-accesstransformers/
+/forge-eventbus/
+/forgegradle/
+/forge-jarjar/
+/mapping-io/
+/moddevgradle/
+/modlauncher/
+/neoforge/
+/neoform/
+/neoform-runtime/
+/neogradle/
+/tiny-remapper/
+/META-INF/
+/net/
+
+# Gradle / Java
+.gradle/
+hs_err_pid*.log
+replay_pid*.log
+
+# Editors / OS
+.idea/
+.vscode/
+*.iml
+Thumbs.db
+desktop.ini
+
+# Local machine-specific overrides
+*.local.ps1
+
+# Debug scratch
+probe/dbg/
+
+# Heavy probe artifacts: old experiments, extracted jars and game worlds.
+# Kept on disk for reference, but they are regenerable and not source.
+probe/coexist/
+probe/hando/
+probe/jij-out/
+probe/evidence/forge-recon/
+platform/bootstrap/run-pointer-stage/
+**/game/
+**/world/
+
+# Old run directories from earlier experiments (each holds a mods/ dir with the
+# full Fabric API jar and a saves/ dir): regenerable, not source.
+platform/bootstrap/run-*/
+platform/bootstrap/run/
+platform/*/run-*/
+
+# Remaining heavy, regenerable artifacts (measured): extracted work jars, old
+# worktrees, client save data and generated index dumps.
+probe/evidence/ct-work/
+probe/tmp-fmj/
+platform/fabric-api-native/game-client/
+platform/fabric-api-native-par-collide/
+forbric/data/
+# Re-include module sources that live under a directory named world/ (fabric-object-builder-api-v1).
+!/platform/fabric-api-native/modules/**/src/**/world/
+
+# api-surface demand dumps: one timestamped TSV per client run, written into a tracked directory.
+#
+# 362 of these had accumulated by 2026-10-27 (28 KB each), one per run, and every run therefore left the tree dirty -
+# which is how a measurement session ends up committing its own exhaust. The 362 that exist stay tracked because they
+# are the only record of what the client drives demanded on those dates; new ones are ignored, so a run no longer
+# changes the working tree. If a specific dump matters as evidence, copy it to probe/evidence/ with a name that says
+# what it proves.
+probe/clientcheck/bin/api-surface/demand-*.tsv
+# Per-run client report archives (-ArchiveReport). These are measurement exhaust: one directory per run, a few KB each,
+# and they exist so that drift BETWEEN runs can be examined after the fact. Tracking them would put hundreds of
+# near-identical files in the repository, which is the mistake this file already records for api-surface dumps.
+# A run whose report is worth keeping as evidence belongs in probe/evidence/ under a name that says what it proves.
+probe/evidence/flake-archive/
+# Client-memory measurement game directories, created by probe/measure-client-memory.ps1. Untracked scratch that holds
+# a world, logs and screenshots from a dwell run; regenerated on demand. Ignored rather than deleted, because
+# "temporary directory" and "untracked directory" are not the same thing (appendix H).
+/probe/clientcheck/game-memory/
+/probe/clientcheck/game-plain/
+# Soak run logs and reports, written by probe/nightly-soak.ps1. One file per acceptance run, dozens per night: measurement exhaust,
+# like the flake archives. A soak worth citing belongs in probe/evidence/ as a summarised report with a name that says what it proves.
+probe/evidence/soak/
+
+# Real-launcher demo working trees: staged jars, worlds, options and logs are generated per run.
+# The helper scripts and README stay tracked; only the bulky run state is ignored.
+probe/demo/game-*/
+probe/demo/*.log
+
+# NeoForge Gradle datagen working tree: staged jars, generated data and cache are per-run.
+platform/neoforge/run-data/
+
+# Additional generated working trees observed on 2026-11-06 finalization.
+probe/clientcheck/game-dimattrs/
+probe/demo/tmp-*/
+wt17scratch-loot-src/
+# Editor/agent backup files are not source.
+*.bak-*
+
+# Final 2026-11-06 run exhaust: bulky real-launcher evidence trees and the 37 MB patched host binary.
+# Their provenance and hashes are recorded in probe/evidence/*.md; the binaries themselves are not source.
+probe/demo/host/*.jar
+probe/evidence/demo-fabric3-*/
+probe/evidence/hidden-acceptance-20261106/
+probe/evidence/hidden-desktop-*selftest*/
+probe/evidence/iris-hostcompat-*/
+# Demo runner self-test helpers (test exhaust).
+probe/demo/_selftest-*
+
+# Generated raw artifacts from the 2026-11-07 Iris dimension/static audits. Durable summaries,
+# target TSVs and javap excerpts that matter are tracked explicitly; raw game logs and bulky
+# per-run work dirs stay out.
+probe/evidence/iris-dimension-weather-20261107/run/
+probe/evidence/iris-dimension-weather-20261107/attempt-01-datapack-load-error/
+probe/evidence/iris-dimension-weather-20261107/hidden/hidden-desktop-wrapper.cmd
+probe/evidence/iris-dimension-weather-20261107/run-dimension-weather.cmd
+probe/evidence/iris-static-audit-20261107/classes/
+probe/evidence/iris-static-audit-20261107/classes-forbric/
+probe/evidence/iris-static-audit-20261107/javap-*.txt
+probe/evidence/iris-static-audit-20261107/mixinscope-*.tsv
+probe/evidence/iris-static-audit-20261107/mixinscope-*.log
+probe/evidence/iris-static-audit-20261107/build-and-run-forbric-host.cmd
+probe/evidence/iris-host-repro-20261107/*.jar
+# Raw compressed logs from visible Iris validation. The durable screenshots and summaries are
+# committed explicitly under probe/evidence/iris-visible5-20261107/.
+probe/evidence/iris-visible*-20261107/*.gz
+# Render probe raw captures and build intermediates; source, jar, CSV and sample frames are tracked.
+probe/evidence/renderprobe-20261107/captures-*/
+probe/evidence/renderprobe-20261107/on/
+probe/evidence/renderprobe-20261107/off/
+probe/evidence/renderprobe-20261107/on-good/
+probe/evidence/renderprobe-20261107/off-good/
+probe/renderprobe/bin/classes/
+probe/renderprobe/bin/stage/
+probe/renderprobe/audit/classes/
+probe/evidence/*-javap.tmp
+# Iris renderprobe matrix: raw launch logs/run dirs stay untracked; summaries, per-cell metadata
+# and one representative internal framebuffer sample per pack are tracked.
+probe/evidence/iris-renderprobe-matrix-20261107/*/run/
+probe/evidence/iris-renderprobe-matrix-20261107/*/captures-raw/
+probe/evidence/iris-renderprobe-matrix-20261107/*/*.log
+probe/evidence/iris-renderprobe-matrix-20261107/*/*.gz
+# Generated per-cell wrappers from Iris evidence runs.
+probe/evidence/iris-renderprobe-matrix-20261107/*/run-*.cmd
+probe/evidence/iris-renderprobe-matrix-20261107/*/hidden/hidden-desktop-wrapper.cmd
+probe/evidence/iris-shader-matrix-20261107/*/run-*.cmd
+probe/evidence/iris-shader-matrix-20261107/*/hidden/hidden-desktop-wrapper.cmd
+# Negative-path fixture game dirs and raw logs are generated; fixtures + summaries are tracked.
+probe/evidence/mod-negative-20261107/game-*/
+probe/evidence/mod-negative-20261107/*/run/
+probe/evidence/mod-negative-20261107/*/client-*.log
+probe/evidence/mod-negative-20261107/*/launch-*.txt
+probe/evidence/mod-negative-20261107/*/watchdog.txt
+probe/evidence/mod-negative-20261107/*/hidden-desktop*.log
+probe/evidence/iris-soak-20261107/*/run/
+probe/evidence/iris-soak-20261107/run/
+probe/evidence/iris-soak-20261107/**/*.log
+probe/evidence/iris-soak-20261107/**/*.gz
+probe/evidence/mod-negative-20261107/*/hidden-desktop-wrapper.cmd
+probe/evidence/mod-negative-20261107/*/hidden-desktop.log
+probe/evidence/mod-negative-20261107/*/
+
+# Iris soak/performance raw logs and run dirs; summaries/samples/counters are tracked.
+probe/evidence/iris-soak-20261107/run/
+probe/evidence/iris-soak-20261107/**/*.log
+probe/evidence/iris-soak-20261107/**/*.gz
+probe/evidence/iris-performance-stack-20261107/*/run/
+probe/evidence/iris-performance-stack-20261107/*/hidden/*.log
+probe/evidence/iris-performance-stack-20261107/*/runner-console.*
+probe/evidence/iris-soak-20261107/attempt-*/
+probe/evidence/iris-soak-20261107/hidden/
+probe/evidence/iris-soak-20261107/forbric-renderprobe.jar.removed-from-mods
+probe/evidence/iris-soak-20261107/*.err
+probe/evidence/iris-soak-20261107/pids.txt
+probe/evidence/iris-performance-stack-20261107/*/hidden/*.cmd
+probe/evidence/iris-performance-stack-20261107/*/pids.txt
+probe/evidence/iris-performance-stack-20261107/*/*.err
+probe/evidence/iris-soak-20261107/attempt-*/
+probe/evidence/iris-soak-20261107/attempt-*/**
+
+# Dimension framebuffer evidence raw logs; summaries/metadata/samples tracked.
+probe/evidence/iris-dimension-frames-20261107/run/
+probe/evidence/iris-dimension-frames-20261107/hidden/
+probe/evidence/iris-dimension-frames-20261107/*.log
+probe/evidence/iris-dimension-frames-20261107/attempt-*/
+# Generated pack-matrix run trees
+probe/evidence/pack-matrix-20261107/cells/*/*-game/
+probe/evidence/pack-matrix-20261107/cells/*/forbric-hidden/
+probe/evidence/pack-matrix-20261107/cells/*/reference-hidden/
+
+# Pack-benchmark diagnostic exhaust: raw hidden/desktop runs, extracted jars and host backups.
+# Durable summaries live in probe/evidence/pack-benchmark-20261107/*.md.
+probe/evidence/pack-benchmark-20261107/debug-run*/
+probe/evidence/pack-benchmark-20261107/debug-hidden*/
+probe/evidence/pack-benchmark-20261107/mixin-host-compat-run/
+probe/evidence/pack-benchmark-20261107/*-inspect/
+probe/evidence/pack-benchmark-20261107/debug-loader/host-backup/
+probe/evidence/pack-benchmark-20261107/debug-loader/*.jar
+probe/evidence/pack-benchmark-20261107/debug-loader/inspect/
+probe/evidence/pack-benchmark-20261107/debug-loader/work*/
+probe/evidence/pack-benchmark-20261107/debug-loader/stage*/
+probe/evidence/pack-benchmark-20261107/debug-loader/patch-classes/# Accessor-repair client runs (2026-11-07). Raw launch trees (full stdout, copied crash reports,
+# gz logs, per-run wrappers) are regenerated by the harness; the distilled record is
+# probe/evidence/pack-benchmark-20261107/ACCESSOR-REPAIR-2026-11-07.md.
+probe/evidence/pack-benchmark-20261107/accessor-repair-run*/
+probe/evidence/pack-benchmark-20261107/accessor-repair-hidden*/
+probe/evidence/pack-benchmark-20261107/accessor-repair-final-hidden/
+# Registry-window / null-guard / GLFW diagnosis runs (2026-11-07). Raw launch trees are
+# regenerated; the distilled records are REGISTRY-WINDOW-AND-NULL-GUARD-2026-11-07.md and the
+# HOST-*.md reports. Built host jars are artifacts, not source.
+probe/evidence/pack-benchmark-20261107/registry-cause-probe*/
+probe/evidence/pack-benchmark-20261107/registry-window-fix-probe/
+probe/evidence/pack-benchmark-20261107/glfw-*/
+probe/evidence/pack-benchmark-20261107/null-guard-probe*/
+probe/evidence/pack-benchmark-20261107/demo-glfw-probe/
+probe/evidence/pack-benchmark-20261107/visible-probe/
+probe/evidence/pack-benchmark-20261107/_registrywindow/
+probe/evidence/pack-benchmark-20261107/host-spi-patch/dist/
+probe/evidence/pack-benchmark-20261107/host-mixin-work/*.jar
+probe/evidence/pack-benchmark-20261107/host-mixin-work/jar-0.17.3/
+probe/evidence/pack-benchmark-20261107/host-mixin-work/jar-0.17.4/
+probe/evidence/pack-benchmark-20261107/host-mixin-work/jar-0.17.5/
+probe/evidence/pack-benchmark-20261107/host-mixin-work/verify-dist/
+probe/evidence/pack-benchmark-20261107/host-mixin-work/build/
+probe/evidence/pack-benchmark-20261107/glx-*/
+probe/evidence/pack-benchmark-20261107/shadow-repair/
+probe/evidence/pack-benchmark-20261107/wrapmethod-*/
+probe/evidence/pack-benchmark-20261107/earlywindow-*/
+probe/evidence/pack-benchmark-20261107/modset-probe/
+probe/evidence/pack-benchmark-20261107/hostpatch-probe/
+probe/evidence/pack-benchmark-20261107/olympus-*/
+probe/evidence/pack-benchmark-20261107/skyhanni-*/
+# Everything under the benchmark evidence directory is a generated run tree except the harnesses.
+probe/evidence/pack-benchmark-20261107/*/
+!probe/evidence/pack-benchmark-20261107/accessor-repair-harness/
+!probe/evidence/pack-benchmark-20261107/host-spi-patch/
+!probe/evidence/pack-benchmark-20261107/host-mixin-work/
+
+dist/
+__pycache__/
+*.pyc
+
+# --- Documentation policy (2026-12-19) -------------------------------------------------------
+# Engineering notes, plans, evidence and experiment records stay on the author's disk.
+# Only the top-level README.md is published; every other markdown file is ignored.
+*.md
+!/README.md

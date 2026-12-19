@@ -1,0 +1,7 @@
+dev.forbric.bootstrap.MixinOrderingWitness
+dev.forbric.bootstrap.MixinLayoutPreflight
+dev.forbric.bootstrap.InterfaceInjectionProcessor
+dev.forbric.bootstrap.UniqueFieldInitialiserProcessor
+dev.forbric.bootstrap.ForwarderConstructorProcessor
+dev.forbric.bootstrap.CoremodDeferredWidening
+dev.forbric.bootstrap.DefaultMethodConflictResolver

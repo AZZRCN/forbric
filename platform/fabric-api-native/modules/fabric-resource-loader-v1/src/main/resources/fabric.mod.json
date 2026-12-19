@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "id": "fabric-resource-loader-v1",
+  "name": "Fabric Resource Loader (v1) (Forbric native)",
+  "version": "2.0.13+9edec1269e",
+  "environment": "*",
+  "license": "Apache-2.0",
+  "icon": "assets/fabric-resource-loader-v1/icon.png",
+  "authors": [
+    "FabricMC"
+  ],
+  "entrypoints": {
+    "main": [
+      "net.fabricmc.fabric.impl.resource.NativeBootstrap"
+    ]
+  },
+  "mixins": [
+    "fabric-resource-loader-v1.mixins.json",
+    {
+      "config": "fabric-resource-loader-v1.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "accessWidener": "fabric-resource-loader-v1.classtweaker",
+  "depends": {
+    "fabricloader": ">=0.18.4"
+  },
+  "description": "Asset and data resource loading. Native Forbric reimplementation: the API types, the mixin set and the class tweaker are upstream's, and custom.forbric:native records the one design change this host forces and why.",
+  "custom": {
+    "fabric-api:module-lifecycle": "stable",
+    "forbric:native": {
+      "implementation": "forbric-native-1.0.0",
+      "stands-in-for": "fabric-resource-loader-v1:2.0.13+9edec1269e",
+      "bundle": "0.161.0+26.2",
+      "source-sha256": "A0825A89EB44F9BD1AC7E237757ADB230DC31D4202CCF5C638AA22376BEFB738",
+      "api-package": "net.fabricmc.fabric.api.resource.v1 and its two subpackages pack and reloader: DataResourceLoader, DataResourceStore (+Key, +Mutable), FabricResource, ResourceLoader, ModPackResources, PackActivationType, ResourceReloaderKeys (+Client, +Server), SimpleReloadListener. Copied from the read-only upstream clone E:\\forbric\\fabric-api, which is at exactly tag 0.161.0+26.2 (commit 6a8ed6bc5a15a01cd6979998fc950f32a67010dc, gradle.properties fabric-resource-loader-v1-version=2.0.13), so they are verbatim source rather than decompiled; the deployed jar's SHA-256 in api-surface.txt is what ContractCheck compares the compiled result against. The impl and mixin packages are verbatim too.",
+      "source-version-check": "The clone is at the same tag the deployed bundle was built from, and the module version there (2.0.13) is the version inside fabric-resource-loader-v1-2.0.13+9edec1269e.jar, extracted from probe/analysis/fapi-bundle/fabric-api-0.161.0+26.2.jar (sha256 A0825A89EB44F9BD1AC7E237757ADB230DC31D4202CCF5C638AA22376BEFB738). The correspondence is MEASURED, not assumed: the clone's fabric-resource-loader-v1.mixins.json, fabric-resource-loader-v1.client.mixins.json and fabric-resource-loader-v1.classtweaker are BYTE-IDENTICAL to the three files of the same names inside the deployed jar (sha256 23908702C55E..., 26734EE60DAC..., A52081CFA65A...). The needle that says this module is the source and not a near neighbour is the mixin config: it lists all 24 upstream mixins by name. No network was used.",
+      "not-reproduced": [],
+      "why-not-reproduced-is-empty": "No member of the published surface and no behaviour is refused. This module is upstream's source with ONE deliberate design change, described under field-initialiser-design; the change is semantically null (see field-initialiser-design-why-null) rather than a divergence, so nothing belongs in not-reproduced.",
+      "design-change": "TWO of this module's mixins use upstream's `@Unique` INSTANCE field with an initialiser. That shape is BROKEN on this host and this module does NOT use it. This is a design decision, not a coincidence.",
+      "field-initialiser-design": "This module does not declare a `@Unique` INSTANCE field with an initialiser on any mixin whose target is a Minecraft class on this host's transform path, because such an initialiser is silently dropped there: the field is merged, the initialiser is never written, and the log stays clean (probe/evidence/UNIQUE-FIELD-INITIALISER-DETECTION-2026-10-06.md). In upstream's source two mixins use that shape and both were rewritten here: (1) net.fabricmc.fabric.mixin.resource.PackMixin's `@Unique private Predicate<Set<String>> parentsPredicate = DEFAULT_PARENT_PREDICATE` - THE MEASURED INSTANCE, the one that makes net.fabricmc.fabric.impl.resource.pack.ModPackResourcesUtil.refreshAutoEnabledPacks throw `NullPointerException: Cannot invoke \"Predicate.test(Object)\" because \"this.parentsPredicate\" is null` out of Minecraft.<init>; it now has NO initialiser and treats `null` as 'no custom predicate installed'. (2) net.fabricmc.fabric.mixin.resource.ReloadableServerResourcesMixin's `@Unique private final DataResourceStore.Mutable dataResourceStore = new DataResourceStoreImpl()`; it is non-final with no initialiser and is assigned lazily on the first call to fabric$getDataResourceStore(). The static `@Unique` field (DEFAULT_PARENT_PREDICATE) was removed with it rather than kept, because a static initialiser is a different mechanism that this workstream did not measure and does not need to rely on: the module now carries no initialiser of any kind on a mixin field.",
+      "field-initialiser-design-why-null": "Both rewrites are observably identical to upstream, and the arguments are written here rather than asserted. PackMixin: upstream's test is `parentsPredicate != DEFAULT_PARENT_PREDICATE`, and DEFAULT_PARENT_PREDICATE is a PRIVATE constant of the mixin that no other class can name, so the only reachable states are 'never assigned' (isHidden false, parentsEnabled true) and 'assigned some caller-supplied predicate' (isHidden true, parentsEnabled = that predicate's answer). The rewrite tests `parentsPredicate != null`, which is false exactly in the first state and true exactly in the second, and returns true from parentsEnabled exactly in the first state - the same answers on both. ReloadableServerResources: upstream creates one store per instance at construction time; the rewrite creates one store per instance at first use, and the field is reachable only through fabric$getDataResourceStore(), so no observer can tell the two apart. Neither rewrite changes a member, a signature or a return value, which is why ContractCheck's member comparison and the mixin count are unaffected.",
+      "mixins": "24 mixins, ALL of upstream's, unchanged except for the two field-initialiser rewrites above: 14 in the main config (13 in \"mixins\" plus server.LanguageMixin in the server-only list) and 9 in the client config. The configs are upstream's files BYTE-FOR-BYTE, including `required: true`, `injectors.defaultRequire = 1` and `overwrites.requireAnnotations = true`, so a selector that stops resolving fails the launch rather than leaving the hook silently absent. Upstream declares no entrypoint for this module and, apart from the guard below, this module adds none.",
+      "class-tweaker": "fabric-resource-loader-v1.classtweaker, upstream's own, BYTE-IDENTICAL to the deployed jar's copy: 1 classTweaker v1 official header, 4 accessible directives (class MinecraftServer$ReloadableResources, field FolderRepositorySource.packSource, field PackRepository.sources, method PackMetadataSection.codecForPackType) and 2 transitive-inject-interface directives (MinecraftServer -> DataResourceStore, Resource -> FabricResource). Nothing was added and nothing dropped. Because this module's own source is compiled AGAINST that tweaker, the build derives a compile-time overlay from this exact file and the DEPLOYED patched jar - see module.json classTweakerCompile and tools/ClassTweakerOverlay.java.",
+      "divergences-reported-at-runtime": [],
+      "runtime-divergences-not-event-constants": []
+    }
+  }
+}

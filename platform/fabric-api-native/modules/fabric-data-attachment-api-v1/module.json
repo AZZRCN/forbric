@@ -1,0 +1,37 @@
+{
+  "schema": "forbric-native-module/1",
+  "release": 25,
+  "releaseWhy": "25, MEASURED rather than inherited. net.fabricmc.fabric.impl.attachment.DataAccessorHandler declares `public static final ScopedValue<Void> APPLYING_DATA_CHANGE = ScopedValue.newInstance()` and binds it with `ScopedValue.where(APPLYING_DATA_CHANGE, null).run(applyData)`. java.lang.ScopedValue is PREVIEW in 21 and final only in 25, so this module cannot compile at the project floor - which is exactly why upstream's own data-attachment mixin config declares compatibilityLevel JAVA_25. Every other file was read for above-21 constructs: there is no unnamed variable `_`, no foreign-function use and no markdown doc comment. Note the contrast with fabric-networking-api-v1, which faced the same API and substituted java.lang.ThreadLocal to stay at 21; here 25 is available and is what upstream targets, so the substitution was not made.",
+  "dependsOn": [
+    "fabric-api-base",
+    "fabric-entity-events-v1",
+    "fabric-object-builder-api-v1",
+    "fabric-networking-api-v1"
+  ],
+  "dependsWhy": "Upstream's own edge, copied from fabric-data-attachment-api-v1/build.gradle: moduleDependencies(project, ['fabric-api-base', ':fabric-entity-events-v1', ':fabric-object-builder-api-v1', ':fabric-networking-api-v1']). It is load-bearing rather than ceremonial, and the fabric-networking-api-v1 edge is why this module could not compile before 2026-10-23: net.fabricmc.fabric.impl.attachment.sync.AttachmentSync calls handler.addTask(new AttachmentSyncTask()) and context.packetListener().completeTask(AttachmentSyncTask.KEY), and those two members only exist on ServerConfigurationPacketListenerImpl through networking's classtweaker interface injection, which build.ps1 puts on THIS module's compile class path as a dependency overlay. probe\\module-preflight.ps1 -Module fabric-data-attachment-api-v1 measured all four edges as implemented in this tree.",
+  "classTweakerCompile": {
+    "resource": "src/main/resources/fabric-data-attachment-api-v1.classtweaker",
+    "why": "MEASURED on 2026-10-23 by compiling this module WITHOUT the overlay first: javac reported 21 errors, of which fourteen were the same shape - 'incompatible types: Entity cannot be converted to AttachmentTarget' (also BlockEntity, ChunkAccess, Level, ServerLevel, ProtoChunk, LocalPlayer, Mob, ServerPlayer). That is the third case in the overlay criterion, and it is decided by the SOURCES rather than by the classtweaker: AttachmentEntrypoint and AttachmentTargetInfo and the four data-accessor mixins ASSIGN a host object to an AttachmentTarget-typed variable without a cast, which is an implicit widening conversion javac only accepts if the host class already implements the interface. The overlay has to supply exactly that. The file is upstream's own, byte-for-byte: four transitive-inject-interface directives for BlockEntity, ChunkAccess, Entity and Level to AttachmentTarget, and two for MinecraftServer and Level to GlobalAttachmentsProvider. No directive was added and none was removed. The transformation is not invented here: dev.forbric.bootstrap.InterfaceInjectionIndex performs it at RUNTIME before Mixin, and tools/ClassTweakerOverlay.java reproduces the same algorithm for the compile-time view - which is what makes the compile-time claim falsifiable instead of hopeful.",
+    "resolveConflictingDefaults": []
+  },
+  "compileClasspath": [
+    {
+      "group": "net.fabricmc",
+      "artifact": "sponge-mixin",
+      "version": "0.17.3+mixin.0.8.7",
+      "why": "This module ships upstream's eighteen common mixins and five client mixins verbatim, so it needs org.spongepowered.asm.mixin.Mixin, .Shadow, .Final, .Unique, .gen.Accessor, .injection.At, .Inject, .ModifyArg, .Slice and .callback.CallbackInfo / CallbackInfoReturnable to compile. It is the same artefact the game already loads (sponge-mixin 0.17.3+mixin.0.8.7), so no new dependency enters the game."
+    },
+    {
+      "group": "io.github.llamalad7",
+      "artifact": "mixinextras-neoforge",
+      "version": "0.5.4",
+      "why": "Upstream's own choice, kept: the annotation census over the forty-seven sources finds @WrapOperation, @ModifyExpressionValue, @Local, @LocalRef and @Share, all MixinExtras. Measured by probe\\module-preflight.ps1 -Module fabric-data-attachment-api-v1, which reports mixinextras: True. It is the same artefact the game already loads (mixinextras.neoforge 0.5.4)."
+    },
+    {
+      "group": "org.ow2.asm",
+      "artifact": "asm",
+      "version": "9.10.1",
+      "why": "ONE import, and it is upstream's: net/fabricmc/fabric/mixin/attachment/client/ClientPacketListenerMixin.java imports org.objectweb.asm.Opcodes and uses Opcodes.ASM9 as the value of an @Accessor-free constant. Without this entry javac reports 'package org.objectweb.asm does not exist'. It is the same artefact the game already loads (asm 9.10.1)."
+    }
+  ]
+}

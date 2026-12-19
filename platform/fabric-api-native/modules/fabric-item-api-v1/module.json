@@ -1,0 +1,31 @@
+{
+  "schema": "forbric-native-module/1",
+  "release": 25,
+  "releaseWhy": "Everything else compiles at 21, but this module cannot: its upstream impl uses java.lang.ScopedValue for the HolderLookup.Provider binding behind DefaultItemComponentEvents, and ScopedValue is final only in Java 25 (it is a preview API in 21, and javac rejects a preview API under --release without --enable-preview). The module's own mixin config already declares compatibilityLevel JAVA_25, matching upstream. The JDK this project builds with is 25, so this changes which classes are emitted for one module and nothing else.",
+  "dependsOn": ["fabric-api-base", "fabric-resource-loader-v1"],
+  "dependsWhy": "fabric-api-base is needed because this module's published surface is expressed in its types: EnchantmentEvents.ALLOW_ENCHANTING is an Event whose listener returns a TriState, DefaultItemComponentEvents.MODIFY and ItemClickBehaviorCallback.EVENT are Events built by EventFactory, and ItemClickBehaviorCallback's return type is EventResult. fabric-resource-loader-v1 is upstream's own second edge (fabric-item-api-v1/build.gradle calls moduleDependencies(project, ['fabric-api-base', 'fabric-resource-loader-v1'])) and is now REQUIRED rather than dropped: EnchantmentUtil.determineSource reads Resource.getFabricPackSource(), an interface injection owned by resource-loader-v1, and classifies against its BuiltinModPackSource / ModResourcePackCreator. The previous text saying that module did not exist here was stale: fabric-resource-loader-v1 IS implemented in this tree (FabricResource, PackSourceTracker, ResourceMixin and the transitive-inject-interface line on net/minecraft/server/packs/resources/Resource), so EnchantmentEvents.MODIFY and MODIFY_WITH_LOOKUP are now armed instead of refused.",
+  "classTweakerCompile": {
+    "resource": "src/main/resources/fabric-item-api-v1.classtweaker",
+    "why": "The enchantment port restores upstream's `accessible class net/minecraft/resources/RegistryLoadTask$PendingRegistration` line. MEASURED: the nested class's class-file flags are public, but its InnerClasses attribute marks it protected static final, and javac uses that attribute for nested-type access. Without the overlay javac fails in ResourceManagerRegistryLoadTaskMixin with 'PendingRegistration has protected access in RegistryLoadTask' at the two places upstream's @WrapOperation names the type. The overlay is derived from this module's own classtweaker and the deployed patched Minecraft jar; it is the same transformation dev.forbric.bootstrap applies at runtime, so the source that compiles is the source that runs."
+  },
+  "compileClasspath": [
+    {
+      "group": "net.fabricmc",
+      "artifact": "sponge-mixin",
+      "version": "0.17.3+mixin.0.8.7",
+      "why": "A module's OWN choice: this module ships mixins (AbstractContainerMenuMixin and the DataComponentInitializers family), so it needs org.spongepowered.asm.mixin.* and the injection annotation types to compile. Same jar Forbric's bootstrap and Mixin service already ship."
+    },
+    {
+      "group": "io.github.llamalad7",
+      "artifact": "mixinextras-neoforge",
+      "version": "0.5.4",
+      "why": "A module's OWN choice. Three of this module's host hooks cannot be expressed with a classic injector at all: @WrapMethod on DataComponentInitializers.createInitializerForRegistry, because the original body has to run INSIDE a ScopedValue.where(...).call(...) which no @Inject can arrange; @WrapOperation on ItemStack.hurtAndBreak(int, LivingEntity, EquipmentSlot)'s inner call, whose handler needs two of the ENCLOSING method's parameters (@Local(argsOnly = true)), which a @Redirect cannot see; and @WrapOperation on the single ModLoader.postEvent call inside ItemTooltipHandler.init, where the original must still be called and ModLoader is FML, which this module's compile class path deliberately does not contain. It is the same artifact the game already loads (FML resolves mixinextras.neoforge 0.5.4 from this exact cache path)."
+    },
+    {
+      "group": "net.neoforged.fancymodloader",
+      "artifact": "loader",
+      "version": "11.0.16",
+      "why": "A module's OWN choice: this module registers into net.neoforged.neoforge.event.RegisterTooltipAppendersEvent, which implements net.neoforged.fml.event.IModBusEvent, and javac cannot read the event class at all without it ('cannot access IModBusEvent'). It is not a new dependency - the same loader-11.0.16.jar the host already runs, from the same version-pinned cache glob - and no module source names an FML class: the one FML type this module must reach (net.neoforged.fml.ModLoader) is written as an @At target STRING, precisely so that it stays out of the module's compile surface."
+    }
+  ]
+}

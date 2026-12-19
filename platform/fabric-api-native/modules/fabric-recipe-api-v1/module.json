@@ -1,0 +1,36 @@
+{
+  "schema": "forbric-native-module/1",
+  "release": 21,
+  "releaseWhy": "21, MEASURED. Upstream's build does not declare a newer floor and the sources contain no java.lang.ScopedValue, no unnamed variable '_' and no markdown doc comment; the above-16 constructs are records, record deconstruction patterns in instanceof and switch pattern matching, all FINAL in 21. Read for every source: 43 files (36 main + 7 client, both compiled here because this build has one source root per module).",
+  "dependsOn": [
+    "fabric-api-base",
+    "fabric-lifecycle-events-v1",
+    "fabric-networking-api-v1"
+  ],
+  "dependsWhy": "Upstream's own edge: fabric-recipe-api-v1/build.gradle declares moduleDependencies(project, [':fabric-lifecycle-events-v1', 'fabric-networking-api-v1']), and its fabric.mod.json names both in depends. Both are implemented in this tree, plus fabric-api-base, which is NOT in upstream's moduleDependencies list and had to be added after a MEASURED compile failure: without it javac reports `package net.fabricmc.fabric.api.event does not exist` at ClientRecipeSynchronizedEvent.java:21 and elsewhere - the module ships event classes that name Event/EventFactory. Upstream gets that edge transitively through fabric-lifecycle-events-v1; this build declares edges explicitly, so the transitive edge is written down. The networking edge is load-bearing rather than ceremonial: this module registers its own payload types and uses the payload registry, which is exactly what R1 unblocked. The lifecycle edge is the reload/SERVER_STARTED wiring RecipeSyncImpl needs.",
+  "compileClasspath": [
+    {
+      "group": "net.fabricmc",
+      "artifact": "sponge-mixin",
+      "version": "0.17.3+mixin.0.8.7",
+      "why": "Upstream's own mixins are shipped verbatim (one common config and one client config), so this module needs @Mixin, @Shadow, @Inject, @At, @Redirect and the callback types. It is the same artefact the game already loads."
+    },
+    {
+      "group": "org.ow2.asm",
+      "artifact": "asm",
+      "version": "9.10.1",
+      "why": "ONE import, and it is upstream own: the client mixin ClientPacketListenerMixin imports org.objectweb.asm.Opcodes. Without this entry javac reports `package org.objectweb.asm does not exist`. It is the same artefact the game already loads (asm 9.10.1)."
+    },
+    {
+      "group": "io.github.llamalad7",
+      "artifact": "mixinextras-neoforge",
+      "version": "0.5.4",
+      "why": "Upstream's own choice, kept because both configs are shipped unmodified and their injectors include MixinExtras annotations. It is the same artefact the game already loads (mixinextras.neoforge 0.5.4)."
+    }
+  ],
+  "classTweakerCompile": {
+    "resource": "src/main/resources/fabric-recipe-api-v1.classtweaker",
+    "why": "Upstream's own file, byte-for-byte. Three kinds of directive matter at COMPILE time and each was measured by compiling this module without the overlay first. (1) `extendable class net/minecraft/world/item/crafting/Ingredient` - the module ships `CustomIngredient` implementations and a `FabricIngredient` interface that Ingredient must implement, and without the class-level widening javac refuses the module's own subclasses with `cannot access`. (2) `transitive-inject-interface Ingredient FabricIngredient`, the same shape fabric-tag-api-v1 uses for TagFile: it makes the injection a compile-time requirement so a build that silently stopped applying the tweaker fails here instead of producing a jar whose casts throw at runtime. (3) `accessible method Ingredient <init>(HolderSet)` and `displayForSingleItem(Element)`, which the module's own code calls. The transformation is produced on every build by tools/ClassTweakerOverlay.java from this file and the DEPLOYED patched jar, and the same algorithm runs at runtime in dev.forbric.bootstrap.InterfaceInjectionIndex before Mixin.",
+    "resolveConflictingDefaults": []
+  }
+}

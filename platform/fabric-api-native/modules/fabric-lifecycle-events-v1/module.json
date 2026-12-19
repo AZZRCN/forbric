@@ -1,0 +1,22 @@
+{
+    "schema":  "forbric-native-module/1",
+    "release":  21,
+    "releaseWhy":  "Nothing in this module uses a preview API, so it compiles at the project default.",
+    "dependsOn":  [
+                      "fabric-api-base"
+                  ],
+    "compileClasspath":  [
+                             {
+                                 "group":  "net.fabricmc",
+                                 "artifact":  "sponge-mixin",
+                                 "version":  "0.17.3+mixin.0.8.7",
+                                 "why":  "Added 2026-10-23, when this module gained its first mixin config (fabric-lifecycle-events-v1.mixins.json) to wire ServerLifecycleEvents.START_DATA_PACK_RELOAD and END_DATA_PACK_RELOAD. NeoForge 26.2.0.88 has no event at the head of MinecraftServer.reloadResources and none on its completion; the METHOD exists - javap on the deployed jar prints \u0027public java.util.concurrent.CompletableFuture\u003cjava.lang.Void\u003e reloadResources(java.util.Collection\u003cjava.lang.String\u003e);\u0027 - and upstream Fabric hooks exactly that method with @Inject at HEAD and TAIL from its own MinecraftServerMixin. The one class added here therefore needs @Mixin, @Shadow, @Inject, @At and CallbackInfoReturnable, nothing more (no MixinExtras is used: the handlers take no sugar). Without this entry javac reports \u0027package org.spongepowered.asm.mixin does not exist\u0027. Same artefact the game already loads (sponge-mixin 0.17.3+mixin.0.8.7)."
+                             },
+                             {
+                                 "group":  "io.github.llamalad7",
+                                 "artifact":  "mixinextras-neoforge",
+                                 "version":  "0.5.4",
+                                 "why":  "Added 2026-10-24 with LevelChunkMixin, which ports upstream block-entity load/unload anchors: @ModifyExpressionValue for the map put in setBlockEntity and @Local for the removed entries. Same artefact the game loads."
+                             }
+                         ]
+}

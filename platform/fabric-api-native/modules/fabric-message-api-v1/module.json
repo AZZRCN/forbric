@@ -1,0 +1,21 @@
+{
+  "schema": "forbric-native-module/1",
+  "release": 21,
+  "releaseWhy": "MEASURED, not defaulted. This module's eight reproduced sources plus its guard were read for every feature that forces a newer source level elsewhere in this tree and all are ABSENT: no java.lang.ScopedValue, no unnamed variable '_' (JEP 456, a Java 22 source feature), no record pattern, no foreign-function use. The deployed upstream jar for this module ships its class files at major 69 (Java 25) - javap -v on net/fabricmc/fabric/api/message/v1/ServerMessageEvents.class of fabric-message-api-v1-7.0.8+bb2ed3f79e.jar reports 'major version: 69' - but that is a property of Loom compiling at the JDK it runs on, not a language requirement of the source. The module's own mixin configs declare compatibilityLevel JAVA_25, and that is NOT a compile-time requirement: compatibilityLevel is Mixin's ceiling check on the MIXIN CLASS FILE's major version, and a lower major version is accepted. Every host signature these sources name (Component, ChatType$Bound, ChatDecorator, PlayerChatMessage, CommandSourceStack, Identifier) exists in the deployed patched jar with the shape the source uses, at source level 21. 21 is this project's floor for guest code, so this module declares it and is deliberately NOT an escalation over the host's own floor.",
+  "dependsOn": ["fabric-api-base"],
+  "dependsWhy": "Declared rather than discovered, and it is a REAL code dependency rather than a metadata one. Both published API classes cannot LINK without it: net.fabricmc.fabric.api.message.v1.ServerMessageEvents names net.fabricmc.fabric.api.event.Event and EventFactory for its six array-backed constants; net.fabricmc.fabric.api.message.v1.ServerMessageDecoratorEvent names Event, EventFactory (createWithPhases) and Event.DEFAULT_PHASE; and the two client API classes do the same for their fourteen. Measured: javac fails with 'package net.fabricmc.fabric.api.event does not exist' before this entry exists, and at RUNTIME FabricLoader.getModContainer(\"fabric-api-base\") must answer with our module or every one of these classes dies with NoClassDefFoundError in its <clinit> - which is the exact failure a mod would report as 'fabric-api-base is missing' while the jar is right there. Upstream's own fabric.mod.json declares exactly 'fabricloader' and 'fabric-api-base' and nothing else, so this edge is upstream's too. No other Fabric API module is named by any source here: the module's third published type, ChatDecorator, is net.minecraft.network.chat.ChatDecorator - a Minecraft type, not a Fabric one.",
+  "compileClasspath": [
+    {
+      "group": "net.fabricmc",
+      "artifact": "sponge-mixin",
+      "version": "0.17.3+mixin.0.8.7",
+      "why": "A module's OWN choice: this is a mixin-only module (its published API is pure event constants; every host integration it has is a mixin). All four mixin classes are upstream's own text, so it needs org.spongepowered.asm.mixin.Mixin, @Shadow, @Final, @Unique, and the classic injection annotations @Inject, @At, CallbackInfo and CallbackInfoReturnable to compile. Proven rather than assumed: javac fails with 'package org.spongepowered.asm.mixin does not exist' before this entry exists. It is the same jar Forbric's bootstrap and its Mixin service already ship."
+    },
+    {
+      "group": "io.github.llamalad7",
+      "artifact": "mixinextras-neoforge",
+      "version": "0.5.4",
+      "why": "A module's OWN choice, and it is upstream's own choice: both of upstream's client mixins cannot be expressed with classic Mixin at all. ChatListenerMixin's two handleSystemMessage/handleOverlay handlers must WRITE BACK the message component they were handed, which classic Mixin cannot do for a method argument, so they take it as @Local(argsOnly = true) LocalRef<Component>; and ClientPacketListenerMixin's two handlers must rewrite sendChat's and sendCommand's single String argument in place, so they take @Local(argsOnly = true) LocalRef<String>. Measured: javac fails with 'package com.llamalad7.mixinextras.sugar does not exist' before this entry exists. It is the same artifact the game already loads (FML resolves mixinextras.neoforge 0.5.4 from this exact cache path, and fabric-screen-api-v1, fabric-block-api-v1 and fabric-entity-events-v1 already declare it)."
+    }
+  ]
+}

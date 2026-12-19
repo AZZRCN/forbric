@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "owner": "net.minecraft.world.item.ItemStack",
+      "name": "getMaxStackSize",
+      "descriptor": "()I",
+      "mode": "constant",
+      "constant": "1",
+      "exception": "java.lang.RuntimeException",
+      "message": "",
+      "enabled": true
+    }
+  ]
+}

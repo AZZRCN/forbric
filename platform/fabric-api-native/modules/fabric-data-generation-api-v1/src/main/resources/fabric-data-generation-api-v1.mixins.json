@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "net.fabricmc.fabric.mixin.datagen",
+  "compatibilityLevel": "JAVA_25",
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "mixins": [
+    "TagBuilderMixin",
+    "loot.BlockLootSubProviderAccessor",
+    "loot.EntityLootSubProviderAccessor"
+  ]
+}

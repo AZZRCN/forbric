@@ -1,0 +1,29 @@
+{
+  "schema": "forbric-native-module/1",
+  "release": 21,
+  "releaseWhy": "21, MEASURED. Fifteen sources; read for every construct above 21: no java.lang.ScopedValue, no unnamed variable '_', no foreign-function use, no markdown doc comment. The above-16 constructs present are records and instanceof deconstruction patterns, both FINAL in 21. Upstream's mixin config declares compatibilityLevel JAVA_25, which is the Mixin processor's level rather than a language requirement - the same distinction fabric-biome-api-v1 records.",
+  "dependsOn": [
+    "fabric-api-base",
+    "fabric-resource-loader-v1"
+  ],
+  "dependsWhy": "Upstream's own edge, from fabric-api-base... precisely: fabric-loot-api-v3/build.gradle moduleDependencies(project, ['fabric-api-base', 'fabric-resource-loader-v1']) and the same two in its fabric.mod.json. Both are implemented in this tree. The resource-loader edge is the load-bearing one: this module hooks the server data-pack reload (its ReloadableServerRegistriesMixin) and needs Fabric's reload-listener contract to exist first.",
+  "compileClasspath": [
+    {
+      "group": "net.fabricmc",
+      "artifact": "sponge-mixin",
+      "version": "0.17.3+mixin.0.8.7",
+      "why": "Upstream's own eight mixins are shipped verbatim, so the module needs @Mixin, @Shadow, @Inject, @At, @Accessor and the callback types. Same artefact the game already loads."
+    },
+    {
+      "group": "io.github.llamalad7",
+      "artifact": "mixinextras-neoforge",
+      "version": "0.5.4",
+      "why": "Upstream's own choice, kept because the mixin config is shipped unmodified. Same artefact the game already loads (mixinextras.neoforge 0.5.4)."
+    }
+  ],
+  "classTweakerCompile": {
+    "resource": "src/main/resources/fabric-loot-api-v3.classtweaker",
+    "why": "Upstream's own file, byte-for-byte: two transitive-inject-interface directives, LootTable$Builder -> FabricLootTableBuilder and LootPool$Builder -> FabricLootPoolBuilder. They are a COMPILE-time requirement for this module for the same reason fabric-tag-api-v1's TagFile directive is: the module's own mixins and API classes cast and call these interfaces on the builder types, so a build that silently stopped applying the tweaker would fail here rather than produce a jar whose casts throw at runtime. The runtime applies the same directives through dev.forbric.bootstrap.InterfaceInjectionIndex before Mixin.",
+    "resolveConflictingDefaults": []
+  }
+}

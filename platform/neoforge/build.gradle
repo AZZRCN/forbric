@@ -1,0 +1,152 @@
+plugins {
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+
+// The framework-neutral fusion core, produced by the plain-javac build in
+// forbric/ (see forbric/scripts/build.cmd and forbric/scripts/package.ps1).
+// It must contain ONLY dev/forbric/core and dev/forbric/adapter: this project
+// deliberately links a real loader, while that jar must not.
+def neutralJar = file('E:/forbric/forbric/build/forbric-neutral.jar')
+
+neoForge {
+    version = project.neoforge_version
+
+    runs {
+        server {
+            server()
+            programArguments.addAll('--nogui')
+        }
+        // Client run exists to observe the CLIENT branch of the neutral lifecycle
+        // (P10): every runtime observation so far has been dedicated-server only,
+        // so FMLClientSetupEvent and ClientModInitializer have never actually run.
+        client {
+            client()
+        }
+        // Wave-2 shim experiment run. It exists ONLY so that the shim-game-layer
+        // workstream has its own game directory: two workstreams sharing run/ has
+        // already produced false failures twice (see JE26.2-lifecycle-interface-map
+        // section 7.1.7). This entry changes nothing about the server/client runs above.
+        shim {
+            server()
+            programArguments.addAll('--nogui')
+            gameDirectory = file('run-shim')
+        }
+
+        // Baseline run, added 2026-10-26 for the first performance measurement this project has ever had.
+        //
+        // Measuring our own startup (11.57 s from the discovery layer's first line to the server reporting done) is
+        // worthless without the same profile minus Forbric. This run has its own game directory so the measurement
+        // cannot be contaminated by whatever is already staged in run/.
+        //
+        // KNOWN LIMIT, measured: `mods = []` inside a run delegates to the extension's read-only `mods` property and
+        // fails the build ("Cannot set the value of read-only property 'mods'"). The platform mod declared in the
+        // extension-level `mods { }` block therefore loads in this run too, so it is a baseline of "NeoForge plus the
+        // platform jar, no Fabric API modules" - not of bare NeoForge. That is still the useful comparison (44 modules
+        // are the bulk), and it is stated here rather than presented as something it is not.
+        baseline {
+            server()
+            programArguments.addAll('--nogui')
+            gameDirectory = file('run-baseline')
+        }
+
+        // Client baseline, added 2026-10-27: the client's time to the title screen is the last startup dimension with no
+        // data. The client harness cannot supply it because it drives quickPlay straight into a world, so the title
+        // screen never becomes the observable state. This run uses its own game directory and no probe, and its startup
+        // ends at "Sound engine started", which is the point where a player can click.
+        baselineClient {
+            client()
+            gameDirectory = file('run-baseline-client')
+        }
+
+        // Fabric datagen lives on a different host path:
+        // DataServer -> net.minecraft.data.Main -> DatagenModLoader -> GatherDataEvent.
+        // This run stages the Fabric API modules and the acceptance testmod into run-data/mods,
+        // then asks NeoForge to generate for that testmod. The Forbric platform listener forwards
+        // the event to the Fabric fabric-datagen entrypoint.
+        clientData {
+            clientData()
+            gameDirectory = file('run-data')
+            programArguments.addAll('--all', '--mod', 'forbric_native_check',
+                    '--output', file('run-data/generated').absolutePath)
+        }
+
+        serverData {
+            serverData()
+            gameDirectory = file('run-data')
+            programArguments.addAll('--all', '--mod', 'forbric_native_check',
+                    '--output', file('run-data/generated-server').absolutePath)
+        }
+    }
+
+    mods {
+        forbricneoforge {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+dependencies {
+    implementation files(neutralJar)
+}
+
+tasks.named('compileJava') {
+    doFirst {
+        if (!neutralJar.exists()) {
+            throw new GradleException(
+                "Missing ${neutralJar}. Run forbric\\scripts\\build.cmd then forbric\\scripts\\package.ps1 first.")
+        }
+    }
+}
+
+// The neutral core has to travel INSIDE this jar, not alongside it.
+//
+// Measured 2026-10-25: `implementation files(neutralJar)` puts those classes on the Gradle run classpath only,
+// so the harness and every moddev run had them while a real launcher did not. A player installing this mod got
+// ClassNotFoundException: dev.forbric.core.MetadataFormat at start-up, and the message reads like a code defect
+// when it is a packaging one. Folding the neutral jar in makes the shipped artifact self-sufficient, which is
+// the only shape that can survive being copied into a mods folder.
+//
+// MANIFEST and module metadata are excluded: this jar is a NeoForge mod and its own META-INF/neoforge.mods.toml
+// must win, while the neutral jar is not a mod and has no metadata of its own to preserve.
+tasks.named('jar', Jar) {
+    from({ zipTree(neutralJar) }) {
+        exclude 'META-INF/**'
+    }
+
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+// ---------------------------------------------------------------------------
+// Datagen input staging
+//
+// The data run is a separate game directory, so it needs the same installed runtime pieces a real
+// launcher would get. Keep this generic: every built Fabric API jar, the bootstrap service jar,
+// and the acceptance testmod are staged; no per-mod branch is needed.
+// ---------------------------------------------------------------------------
+def datagenDist = file('../fabric-api-native/bin/dist')
+def datagenBootstrap = file('../bootstrap/build/libs/forbric-bootstrap.jar')
+def datagenMods = file('run-data/mods')
+
+tasks.register('stageDatagenInputs', Copy) {
+    into datagenMods
+
+    doFirst {
+        if (!datagenBootstrap.exists()) {
+            throw new GradleException("Missing ${datagenBootstrap}; build platform/bootstrap first")
+        }
+        if (!datagenDist.isDirectory()) {
+            throw new GradleException("Missing ${datagenDist}; run platform/fabric-api-native/build.ps1 first")
+        }
+        delete datagenMods
+        mkdir datagenMods
+    }
+
+    from(datagenDist) {
+        include '*.jar'
+    }
+    from datagenBootstrap
+}
+
+tasks.matching { it.name == 'runClientData' || it.name == 'runServerData' }.configureEach {
+    dependsOn 'stageDatagenInputs'
+}

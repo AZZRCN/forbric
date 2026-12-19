@@ -1,0 +1,7 @@
+build/
+.gradle/
+*.log
+bench/gamedir/
+bench/evidence/
+bench/cds/
+bench/cache/

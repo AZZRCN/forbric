@@ -1,0 +1,49 @@
+{
+    "schemaVersion":  1,
+    "id":  "fabric-advancement-api-v1",
+    "name":  "Fabric Advancement API (v1)",
+    "version":  "1.0.0+58719a3b9e",
+    "environment":  "*",
+    "license":  "Apache-2.0",
+    "icon":  "assets/fabric-advancement-api-v1/icon.png",
+    "contact":  {
+                    "homepage":  "https://fabricmc.net",
+                    "irc":  "irc://irc.esper.net:6667/fabric",
+                    "issues":  "https://github.com/FabricMC/fabric/issues",
+                    "sources":  "https://github.com/FabricMC/fabric"
+                },
+    "authors":  [
+                    "FabricMC"
+                ],
+    "depends":  {
+                    "fabricloader":  "\u003e=0.18.4",
+                    "fabric-api-base":  "*",
+                    "fabric-resource-loader-v1":  "*"
+                },
+    "description":  "Hooks for manipulating advancements.",
+    "mixins":  [
+                   "fabric-advancement-api-v1.mixins.json"
+               ],
+    "accessWidener":  "fabric-advancement-api-v1.classtweaker",
+    "custom":  {
+                   "fabric-api:module-lifecycle":  "stable",
+                   "forbric:native":  {
+                                          "implementation":  "forbric-native-1.0.0",
+                                          "stands-in-for":  "fabric-advancement-api-v1:1.0.0+58719a3b9e",
+                                          "bundle":  "0.161.0+26.2",
+                                          "source-sha256":  "221DDBA7FF60AC669394E04EDFAEAE21D60844A2C093EC4929539E20403A6222",
+                                          "api-package":  "net.fabricmc.fabric.api.advancement.v1: AdvancementEvents, AdvancementSource, FabricAdvancementBuilder. All NINE source files are byte-for-byte upstream text, verified by SHA-256 over all thirteen copied files against the read-only upstream clone E:\\forbric\\fabric-api at tag 0.161.0+26.2, single source root src/main/java. NOTE the one place this module differs from every other module this tree has landed: upstream carries a REAL package-info.java SOURCE here, not a gradle-generated one, so this module compiles and ships a package-info class where fabric-serialization-api-v1, fabric-particles-v1, fabric-renderer-indigo and fabric-debug-api-v1 could not.",
+                                          "class-files":  "TWELVE shipped, against upstream\u0027s FOURTEEN. Upstream carries ELEVEN real classes plus THREE package-info classes; this jar carries ELEVEN real classes plus ONE. The difference is TWO, not ZERO, and it is measured rather than inferred: upstream stores package-info as a real SOURCE file for net.fabricmc.fabric.api.advancement.v1 only, so this build compiles and ships that one, while net.fabricmc.fabric.impl.advancement and net.fabricmc.fabric.mixin.advancement are gradle-generated on upstream\u0027s side and are not reproduced here - the same gap fabric-serialization-api-v1 (4), fabric-particles-v1 (6), fabric-renderer-indigo (7) and fabric-debug-api-v1 (8) already record. MEASURED with the JDK\u0027s jar tool over both jars. NOTE, because this field was written wrong first and it is the SECOND module in a row where a hand-typed number word was wrong: its first version said TWENTY-SIX against TWENTY-SIX, which matched nothing at all. The counts in the sentence are interpolated from the measurement; the English number WORDS must be too, or not used.",
+                                          "not-reproduced":  [
+
+                                                             ],
+                                          "not-reproduced-methods":  [
+
+                                                                     ],
+                                          "identity":  "The mixin config is shipped BYTE FOR BYTE: four mixins, required true, defaultRequire 1, compatibilityLevel JAVA_25, overwrites.requireAnnotations true, and no mixinextras block despite this module using MORE MixinExtras than any other in the tree. The class tweaker is also shipped byte for byte and it is NOT a placeholder - it carries one transitive-inject-interface directive, net/minecraft/advancements/Advancement$Builder to net/fabricmc/fabric/api/advancement/v1/FabricAdvancementBuilder. This module declares NO classTweakerCompile, and that is a measured absence rather than an omission: the build compiles all nine sources against the deployed patched Minecraft with the overlay unapplied and succeeds, because the source only IMPLEMENTS that interface through AdvancementBuilderMixin and never CALLS an injected member through javac. A compile-time overlay would be a claim about what the source means that the source does not make.",
+                                          "mixins":  "FOUR mixin classes in ONE config, shipped BYTE FOR BYTE: ServerAdvancementManagerMixin, SimpleJsonResourceReloadListenerMixin, SimplePreparableReloadListenerMixin and AdvancementBuilderMixin, required true, defaultRequire 1, compatibilityLevel JAVA_25, overwrites.requireAnnotations true. This module uses MORE of MixinExtras than any other in this tree - @ModifyExpressionValue once, @WrapOperation once, @ModifyReceiver once and @Local once - which is why the compile class path declares mixinextras from the annotation and import census rather than from habit.",
+                                          "verification":  "BUILD-TIME, measured rather than claimed: ContractCheck compares this module against the exact upstream jar the ledger names, recomputes that jar SHA-256 (221DDBA7FF60AC669394E04EDFAEAE21D60844A2C093EC4929539E20403A6222, matched) and covers its public and protected members through the shared coverage check. The build that first shipped it reported 600 classes and 2035 public/protected members across 34 modules, against 594 and 2011 across 33 immediately before. All four mixins are required true with injectors.defaultRequire = 1, so a mixin whose target or injector stopped resolving is a launch abort rather than a silent divergence - and the six @Shadow fields and methods this module declares are checked against the deployed class by ContractCheck own @SHADOW check, which reported 109 fields and 27 methods verified across the tree before this module landed.",
+                                          "not-yet-verified":  "Stated plainly, because a manifest that lists only what went well is the thing this project discipline exists to prevent. (1) NO BESPOKE RUNTIME GUARD was written for this module: it ships no NativeBootstrap and no named runtime assertion, so nothing measures from inside the game that AdvancementEvents callbacks actually fire or that FabricAdvancementBuilder reaches a real builder. (2) The class tweaker transitive-inject-interface is required at RUNTIME for the published contract to work at all - a mod casting an Advancement.Builder to FabricAdvancementBuilder would fail with ClassCastException if the injection did not land - and nothing in this repository measures that from inside a loaded game for THIS module; PV-G1 does that job for fabric-particles-v1 and there is no equivalent here. (3) THE COMPILE-AND-CHECK HALF IS NOT THE RUNTIME HALF, and this round is the one that proved it: fabric-dimensions-v1 compiled, packaged and passed CONTRACT-CHECK on 2026-10-08 and still turned two acceptance harnesses red, because a required mixin interface injection never landed at DataFixers initialisation. The acceptance run for THIS module is what decides whether that lesson was learned; its result belongs in the evidence document rather than in this field."
+                                      }
+               }
+}

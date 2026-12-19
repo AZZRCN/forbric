@@ -1,0 +1,22 @@
+{
+    "schema":  "forbric-native-module/1",
+    "release":  25,
+    "releaseWhy":  "MEASURED from the artefact, not copied from a neighbour. Upstream\u0027s own mixin config declares \"compatibilityLevel\": \"JAVA_25\", and the upstream jar\u0027s class files are major 69 - the same reading that set every other module in this tree to 25. Compiling at 25 means this module\u0027s classes are no less readable than the artefact they stand in for.",
+    "dependsOn":  [
+                      "fabric-api-base",
+                      "fabric-lifecycle-events-v1"
+                  ],
+    "dependsWhy":  "The two modules upstream\u0027s build.gradle names in moduleDependencies, and both are implemented in this tree and present in api-surface.txt. Upstream\u0027s own fabric.mod.json declares the same set against Fabric ids.",
+    "compileClasspath":  [
+                             {
+                                 "group":  "net.fabricmc",
+                                 "artifact":  "sponge-mixin",
+                                 "version":  "0.17.3+mixin.0.8.7",
+                                 "why":  "ONE of the thirteen sources is a mixin class and it needs org.spongepowered.asm.mixin.Mixin only - the annotation census over all thirteen files reports @Mixin once and NOTHING else: no @Inject, no @Redirect, no @WrapOperation, no @Accessor, no @Shadow, no @Overwrite. It is the same jar Forbric\u0027s bootstrap and Mixin service already ship. MixinExtras is deliberately NOT declared: there is no injector in this module for it to serve, and the mixins.json carries no mixinextras block either."
+                             }
+                         ],
+    "classTweakerCompile":  {
+                                "resource":  "src/main/resources/fabric-convention-tags-v2.classtweaker",
+                                "why":  "MEASURED, and this module cannot be built without it. Its classtweaker carries ONE directive, transitive-inject-interface net/minecraft/tags/TagKey -\u003e net/fabricmc/fabric/api/tag/FabricTagKey, and the module\u0027s own source CALLS members of the injected interface through receivers whose static type is the DEPLOYED TagKey: FabricTagKey.java lines 49 and 76 fail with \u0027incompatible types: FabricTagKey cannot be converted to TagKey\u003c?\u003e\u0027 and TranslationConventionLogWarnings.java line 88 fails with \u0027cannot find symbol\u0027. Without the overlay javac reports three errors, each naming a call site and none naming the missing injection. This is the FOURTH module in this tree to make this claim and it is now a diagnosed shape rather than a discovery: fabric-renderer-api-v1 and fabric-loot-api-v3 declare classTweakerCompile because their sources CALL an injected member, where fabric-advancement-api-v1 and fabric-debug-api-v1 do not because their sources only IMPLEMENT the injected interface. A one-look diagnosis this time, against half a round on the first occurrence."
+                            }
+}

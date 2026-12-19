@@ -1,0 +1,30 @@
+{
+  "schema": "forbric-native-module/1",
+  "release": 22,
+  "releaseWhy": "22, MEASURED - and the measurement is the compiler, not a reading. The first javac at release 21 failed with 'unnamed variables are not supported in -source 21' at SimpleConfiguredFluidBehavior.java:62, i.e. the source uses the unnamed variable '_' (Java 22, JEP 456, final in 22). 22 is therefore the FLOOR, not a guess. It is still below the 25 upstream's mixin config names, and nothing in the module needs 23-25: the compiler at 22 accepts all 58 sources (see the build log of the same date). Fifty-eight sources Fifty-eight sources (fifty-six main, two client; upstream ships the client pair under src/client/java and this build has one source root). Read for every construct above 21: no java.lang.ScopedValue, no unnamed variable '_', no foreign-function use, no markdown doc comment; the above-16 constructs are records and instanceof deconstruction patterns, both FINAL in 21. Upstream's mixin config declares compatibilityLevel JAVA_25, which is the Mixin processor level rather than a language requirement - the same distinction fabric-biome-api-v1 records.",
+  "dependsOn": [
+    "fabric-api-base",
+    "fabric-lifecycle-events-v1",
+    "fabric-resource-loader-v1"
+  ],
+  "dependsWhy": "Upstream's own edge, from fabric-content-registries-v0/build.gradle moduleDependencies(project, ['fabric-api-base', 'fabric-lifecycle-events-v1', 'fabric-resource-loader-v1']) and the same three in its fabric.mod.json. All three are implemented in this tree. The lifecycle and resource-loader edges are load-bearing rather than ceremonial: this module's mixins rebuild registries from datapack content and its fuel/compost families are consumed during resource reload, so a build that dropped either edge would compile against a tree that cannot deliver the events it registers for.",
+  "compileClasspath": [
+    {
+      "group": "net.fabricmc",
+      "artifact": "sponge-mixin",
+      "version": "0.17.3+mixin.0.8.7",
+      "why": "Upstream's own mixin configs are shipped verbatim (26 common mixins plus a 2-class client config), so the module needs @Mixin, @Shadow, @Inject, @At, @Accessor and the callback types. Same artefact the game already loads."
+    },
+    {
+      "group": "io.github.llamalad7",
+      "artifact": "mixinextras-neoforge",
+      "version": "0.5.4",
+      "why": "Upstream's own config declares mixinextras.minVersion 0.5.0, and the sources use @WrapOperation / @ModifyExpressionValue. Declared at 0.5.4 because that is the artefact the deployed game actually loads (mixinextras.neoforge 0.5.4); declaring the minimum would put a different build on the compile classpath than the one that runs."
+    }
+  ],
+  "classTweakerCompile": {
+    "resource": "src/main/resources/fabric-content-registries-v0.classtweaker",
+    "why": "Upstream's own file, byte-for-byte, three directives, and each is a compile-time requirement rather than bookkeeping. (1) `accessible method PotionBrewing$Mix <init>` - the module constructs Mix instances directly when a mod registers a brew recipe, so without the overlay javac reports the constructor is not accessible. (2) `transitive-inject-interface PotionBrewing$Builder FabricPotionBrewingBuilder` - the module's own registry code casts the builder to that interface, exactly the shape fabric-tag-api-v1 uses. (3) `transitive-inject-interface Entity EntityFluidExtension` - the fluid family reads the extension off every Entity it inspects, so a build that silently stopped applying the tweaker would fail here rather than produce a jar whose casts throw at runtime. Runtime applies the same directives through dev.forbric.bootstrap.InterfaceInjectionIndex before Mixin.",
+    "resolveConflictingDefaults": []
+  }
+}

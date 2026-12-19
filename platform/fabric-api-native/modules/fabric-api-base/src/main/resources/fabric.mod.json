@@ -1,0 +1,32 @@
+{
+    "schemaVersion":  1,
+    "id":  "fabric-api-base",
+    "name":  "Fabric API Base (Forbric native)",
+    "version":  "2.0.4+ece063239c",
+    "environment":  "*",
+    "license":  "Apache-2.0",
+    "authors":  [
+                    "FabricMC"
+                ],
+    "depends":  {
+                    "fabricloader":  "\u003e=0.18.4"
+                },
+    "description":  "Contains the essentials for Fabric API modules. Native Forbric reimplementation; no Fabric API jar is loaded.",
+    "custom":  {
+                   "fabric-api:module-lifecycle":  "stable",
+                   "forbric:native":  {
+                                          "implementation":  "forbric-native-1.0.0",
+                                          "stands-in-for":  "fabric-api-base:2.0.4+ece063239c",
+                                          "bundle":  "0.161.0+26.2",
+                                          "source-sha256":  "ED2828C21A41E1DE67438A0740D5F61ECC1C12258ACDB4133938500DE79E78E9",
+                                          "mixins":  "none: this module has zero mixin configs upstream (measured), so the native implementation is the whole module",
+                                          "not-reproduced":  [
+
+                                                             ],
+                                          "moved-from":  {
+                                                             "fabric-content-registries-v0":  "net.fabricmc.fabric.api.util.Block2ObjectMap, net.fabricmc.fabric.api.util.Item2ObjectMap"
+                                                         },
+                                          "moved-from-why":  "net.fabricmc.fabric.api.util is exported by BOTH this module and fabric-content-registries-v0 upstream. Once each module is its own top-level jar the JPMS layer refuses the launch: \u0027Modules fabric_content_registries_v0 and fabric_api_base export package net.fabricmc.fabric.api.util\u0027. The tree\u0027s own rule (SplitPackageCheck) says a cross-top-level-mod collision has no honest owner and must not be repaired automatically; the human asked for complete API support over packaging fidelity, so this module is declared the single owner. Both classes moved byte-for-byte and keep their fully-qualified names; nothing was dropped, renamed or rewritten. MEASURED EFFECT: with content-registries landed and this ownership in place, every split-package-summary line read \u0027collisions=0 resolved=0 refused=0 movedClasses=0\u0027 - the JPMS blocker is gone. content-registries itself is currently NOT landed because it introduced a separate mixin injection conflict on Entity (see probe/evidence/cr-injection-conflict-20261018.log); the ownership move is kept because it is correct either way and was verified byte-for-byte."
+                                      }
+               }
+}

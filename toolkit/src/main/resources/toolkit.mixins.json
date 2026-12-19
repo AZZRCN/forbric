@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "dev.toolkit.mixin",
+  "mixins": [],
+  "client": [
+    "CameraMixin",
+    "BlockStateBaseMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "minVersion": "0.8"
+}

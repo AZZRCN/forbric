@@ -1,0 +1,8 @@
+# Forbric mixin anchor retargets. Each row rewrites ONE mixin class so its injection follows a call edge
+# that moved to another method of the same target class.
+# Format (tab separated):
+#   modId  config  mixinClass  oldSelector  newSelector  newDescriptor  slotMap  expectedNames  reason
+# slotMap is "oldNewSlot=newSlot"; expectedNames is "oldSlot=hostName" and is verified against the host
+# method's own LocalVariableTable. That name check is what catches a mapping that is type-correct but
+# semantically swapped.
+lithium	lithium-fabric.mixins.json	block.hopper.LevelMixin	setBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;II)Z	markAndNotifyBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/chunk/LevelChunk;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;II)V	(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/chunk/LevelChunk;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;IILorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V	1=1,3=5,6=2,8=3,9=4	1=pos,3=updateFlags,6=chunk,8=oldState,9=blockState	anchor moved: 26.2 calls Level.updatePOIOnBlockStateChange from markAndNotifyBlock instead of setBlock. The handler only reads parameters (pos, the int flags, the chunk, and the old/new BlockState captures), and each maps to a parameter of the new method; expectedNames is keyed by OLD slot and checked against the host own LocalVariableTable, which is what tells oldState from blockState when both are BlockState.

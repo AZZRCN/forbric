@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "fabric-biome-api-v1",
+  "name": "Fabric Biome API (v1) (Forbric native)",
+  "version": "18.0.6+c7bd5b8e9e",
+  "environment": "*",
+  "license": "Apache-2.0",
+  "icon": "assets/fabric-biome-api-v1/icon.png",
+  "contact": {
+    "homepage": "https://fabricmc.net",
+    "irc": "irc://irc.esper.net:6667/fabric",
+    "issues": "https://github.com/FabricMC/fabric/issues",
+    "sources": "https://github.com/FabricMC/fabric"
+  },
+  "authors": [
+    "FabricMC"
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "minecraft": ">=1.16.2"
+  },
+  "description": "Hooks for adding biomes to the default world generator. Native Forbric reimplementation: upstream's twenty-seven sources (one edited only in its four weather setters), upstream's own nine mixins, three Forbric implementation classes and one NeoForge event hook, compiled against the NeoForge host with no Fabric API jar.",
+  "mixins": [
+    "fabric-biome-api-v1.mixins.json"
+  ],
+  "accessWidener" : "fabric-biome-api-v1.classtweaker",
+  "custom": {
+    "fabric-api:module-lifecycle": "stable",
+    "forbric:native": {
+      "implementation": "forbric-native-1.0.0",
+      "stands-in-for": "fabric-biome-api-v1:18.0.6+c7bd5b8e9e",
+      "bundle": "0.161.0+26.2",
+      "source-sha256": "BE7EB427937567CEBBEBB08921C9BD9108632EF30C3596F0A8CC05401C028311",
+      "mixins": "Upstream's own config, unchanged: 9 mixins, required=true, defaultRequire=1, overwrites.requireAnnotations=true. Seven of them touch worldgen classes (BiomeSource, NoiseChunk, MultiNoiseBiomeSource, ClimateSampler, NetherBiomePreset, RandomState, TheEndBiomeSource) and two are under mixin.biome.modification. Forbric adds NO mixin of its own: the R9 weather bridge commits from a NeoForge EVENT_BUS listener (ServerAboutToStartEvent), because the only public host hook between NeoForge's biome-modifier pass and loadLevel is that event. Whether the anchors survive in the patched host is what MixinScope over this jar measures; it is recorded in probe/evidence/ and not asserted here.",
+      "access-widener": "upstream's own fabric-biome-api-v1.classtweaker, byte-for-byte: forty-odd accessible/mutable directives across Biome, Biome$ClimateSettings, BiomeSpecialEffects and MobSpawnSettings. This file is the module's KNOWN HAZARD rather than bookkeeping - the tree recorded on 2026-10-08 that widening Biome.climateSettings here killed this module's own BiomeMixin with `Field climateSettings in net/minecraft/world/level/biome/Biome is not private and an instance field`, because a @Shadow field must be private on the target unless the mixin shares its package. Whether that still happens on the deployed host is measured at launch, not assumed. NOTE: after the R9 weather bridge, the module no longer writes Biome.climateSettings; the widening is retained because it is upstream's file and because Biome.attributes, BiomeSpecialEffects' fields and the other widened members are still written by the module.",
+      "divergences": [
+        "UPSTREAM FILE EDITED. Exactly one of upstream's twenty-seven source files is modified: net/fabricmc/fabric/impl/biome/modification/BiomeModificationContextImpl.java, and only inside its WeatherContextImpl (the four setters now record into an overlay instead of assigning Biome.climateSettings) plus one added `weather.freeze()` call in BiomeModificationContextImpl.freeze(). The other twenty-six upstream sources are byte-for-byte. Three Forbric classes are added in net.fabricmc.fabric.impl.biome.modification: BiomeWeatherBridge, PendingBiomeWeather and BiomeWeatherGuard.",
+        "WEATHER WRITE TARGET. Upstream's WeatherContextImpl writes `biome.climateSettings = new Biome.ClimateSettings(...)`. On this host that write is provably inert (probe/evidence/R7-BIOME-WEATHER-INERT-2026-10-23.md): NeoForge's field_to_getter coremod rewrites Biome's own reads of the field to getModifiedClimateSettings(), which returns modifiableBiomeInfo().get().climateSettings() - a record built at Biome construction. This module therefore records the four weather components and installs a replacement BiomeInfo into ModifiableBiomeInfo's modifiedBiomeInfo record (the exact field get() reads) via a VarHandle in net.fabricmc.fabric.impl.biome.modification.BiomeWeatherBridge. The raw field is deliberately NOT written: keeping it would preserve a write nothing reads.",
+        "COMMIT TIMING AND HOST HOOK. The install is deferred to the NeoForge ServerAboutToStartEvent, which ServerLifecycleHooks.handleServerAboutToStart() posts immediately after runModifiers() has built every biome's modified record and before the caller's loadLevel(). Delegated to net.fabricmc.fabric.impl.biome.modification.PendingBiomeWeather, which registers a NeoForge.EVENT_BUS listener at EventPriority.HIGHEST on first weather use. Committing earlier would make ModifiableBiomeInfo.applyBiomeModifiers() take its `modifiedBiomeInfo != null` early return and silently skip every NeoForge data-pack biome modifier; committing later (e.g. after initServer returns) would let loadLevel's initial chunk generation, initial spawn selection and snow/ice placement read the old temperature and cache it. No mixin is added for this; it is a public NeoForge event listener.",
+        "MERGE SEMANTICS. Each of the four setters owns only its component. At commit time the recorded components are applied on top of the climate settings the host produced, so the four setters stay order-insensitive and independent (last write per component wins, as upstream's record-replacement did), while components Fabric did not set keep any value a NeoForge data-pack biome modifier wrote. Upstream, having no other modifier system to coexist with, replaced the whole record.",
+        "RUNTIME GUARD. net.fabricmc.fabric.impl.biome.modification.BiomeWeatherGuard runs once, on the first biome committed. It installs a distinctive four-component probe, reads it back through Biome.getBaseTemperature(), Biome.hasPrecipitation() and Biome.getModifiedClimateSettings(), restores the previous record, and aborts startup with a named refusal (BASE_TEMPERATURE_NOT_BRIDGED, PRECIPITATION_NOT_BRIDGED, MODIFIED_CLIMATE_SETTINGS_NOT_BRIDGED, MODIFIED_INFO_FIELD_UNREACHABLE, NEOFORGE_MODIFIER_PASS_NOT_RUN, RESTORE_FAILED) if the host does not answer with the installed value. The guard can fail; it is the evidence that this bridge is not a no-op. The EventBus rethrows listener throwables after logging them, so the refusal propagates out of handleServerAboutToStart and startup fails."
+      ]
+    }
+  }
+}

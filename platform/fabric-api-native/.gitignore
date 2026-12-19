@@ -1,0 +1,3 @@
+# Build output and the private game directory. Neither is source.
+bin/
+game/

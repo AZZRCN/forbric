@@ -1,0 +1,44 @@
+{
+  "schema": "forbric-native-module/1",
+  "release": 21,
+  "releaseWhy": "21, the project's floor for guest code, and MEASURED rather than inherited from upstream's 25. Upstream's deployed fabric-resource-loader-v1-2.0.13+9edec1269e.jar ships class files at major 69 (Java 25) - javap -v on net/fabricmc/fabric/mixin/resource/PackMixin.class of that jar reports 'major version: 69' - but that is a property of Loom compiling at the JDK it runs on, not a language requirement of this module's source. The source was read for every feature above 21 and there is none: the only SequencedCollection use is List.getFirst() in ModPackResourcesSorter (Java 21), there is no ScopedValue, no unnamed variable '_', no record pattern and no foreign-function use anywhere in the 53 sources. 21 is therefore what this module declares, and it is deliberately NOT an escalation over the host's own floor.",
+  "dependsOn": ["fabric-api-base"],
+  "dependsWhy": "Declared rather than discovered, and it is upstream's own edge: fabric-resource-loader-v1/build.gradle says moduleDependencies(project, ['fabric-api-base']). It is not visible in upstream's fabric.mod.json, because the types it is needed for are IMPL types in a package no mod is meant to name: net.fabricmc.fabric.impl.base.toposort.{NodeSorting, SortableNode} (ResourceLoaderImpl, ResourceReloaderPhaseData, ModPackResourcesSorter) and net.fabricmc.fabric.api.util.TriState (ResourceLoaderImpl). MEASURED: with dependsOn empty, javac reports 13 errors, of which 6 are 'package net.fabricmc.fabric.impl.base.toposort does not exist' and 1 is 'package net.fabricmc.fabric.api.util does not exist'. fabric-api-base is already implemented here and already ships the toposort classes, so the edge resolves. Note the runtime consequence, which is the reason this is a DECLARED edge and not decoration: a mod that demands ONLY fabric-resource-loader-v1 needs fabric-api-base's classes present too, because our RLV1 jar links NodeSorting from it - see the guard, which checks that this module's own links resolve.",
+  "classTweakerCompile": {
+    "resource": "src/main/resources/fabric-resource-loader-v1.classtweaker",
+    "why": "MEASURED, and this module cannot be built without it - the same fact the renderer module recorded, reached from the other direction. A Fabric mod that ships a class tweaker compiles against a Minecraft in which that class tweaker has ALREADY been applied. Two of this module's four `accessible` directives are named directly in this module's own source: PackRepositoryMixin reads FolderRepositorySource.packSource (declared private in the deployed jar) and CreateWorldScreenMixin and PackRepositoryMixin write PackRepository.sources (declared private in the deployed jar). ModPackResourcesUtil calls PackMetadataSection.codecForPackType, which is not public in the deployed jar. Without the overlay javac reports these at the call sites, as 'packSource has private access in FolderRepositorySource' and 'sources has private access in PackRepository', i.e. the diagnostics name the call site and not the missing access widening. The transformation is not invented here: dev.forbric.bootstrap.InterfaceInjectionIndex performs it at RUNTIME before Mixin, and tools/ClassTweakerOverlay.java reproduces exactly that algorithm for the compile-time view, so the source that compiles is the source that runs. The overlay is derived on every build from THIS file and the deployed patched Minecraft jar, and it is placed FIRST on this module's compile class path.",
+    "resolveConflictingDefaults": []
+  },
+  "compileClasspath": [
+    {
+      "group": "net.fabricmc",
+      "artifact": "sponge-mixin",
+      "version": "0.17.3+mixin.0.8.7",
+      "why": "A module's OWN choice: this module ships upstream's 24 mixins across two configs, so it needs org.spongepowered.asm.mixin.* and the injection annotation types (@Inject, @Redirect, @ModifyArg, @ModifyVariable, @WrapOperation, @Shadow, @Unique, @At, @Final, @Mutable) to compile. Proven rather than assumed: before this entry the build fails with 'package org.spongepowered.asm.mixin does not exist'. It is the same artefact the game already loads (sponge-mixin 0.17.3+mixin.0.8.7)."
+    },
+    {
+      "group": "io.github.llamalad7",
+      "artifact": "mixinextras-neoforge",
+      "version": "0.5.4",
+      "why": "A module's OWN choice, and it is upstream's own choice: five of this module's mixins use MixinExtras directly - @Local(name = ...) and @Local(argsOnly = true) in PackRepositoryMixin, DataPackCommandMixin, ReloadableServerResourcesMixin, SimpleReloadInstanceMixin and GameOptionsWriteVisitorMixin, @WrapOperation in DataPackCommandMixin and OptionsMixin, and @ModifyReturnValue in KnownPacksManagerMixin. These are not optional refinements of the port: without @Local the injected handlers cannot name the locals they read, and without @WrapOperation the two stream-filter wrap sites cannot be expressed as classic Mixin injectors at all. Measured: before this entry javac fails with 'package com.llamalad7.mixinextras.sugar does not exist'. It is the same artefact the game already loads (mixinextras.neoforge 0.5.4)."
+    },
+    {
+      "group": "org.ow2.asm",
+      "artifact": "asm",
+      "version": "9.10.1",
+      "why": "A module's OWN choice, forced by upstream's published source: CreateWorldScreenMixin and DedicatedServerPropertiesMixin write `opcode = Opcodes.GETSTATIC` / `Opcodes.PUTSTATIC` in @At, importing org.objectweb.asm.Opcodes. MEASURED: without this entry javac reports 'package org.objectweb.asm does not exist' at CreateWorldScreenMixin.java:22 and DedicatedServerPropertiesMixin.java:19. The alternative - substituting the literals 178 and 179 - would be a source adaptation with no benefit, and the project's rule is that upstream's own text stands unless the host forces otherwise. It is the same asm the game already loads (FML resolves org.ow2.asm:asm:9.10.1), and fabric-rendering-v1 already declares exactly this coordinate and version."
+    },
+    {
+      "group": "commons-io",
+      "artifact": "commons-io",
+      "version": "2.20.0",
+      "why": "A module's OWN choice, forced by upstream's published source: ModPackResourcesUtil.getMetadataPack returns IOUtils.toInputStream(metadata, StandardCharsets.UTF_8), importing org.apache.commons.io.IOUtils. MEASURED: without this entry javac reports 'package org.apache.commons.io does not exist' at ModPackResourcesUtil.java:39 and 'cannot find symbol: variable IOUtils' at :190. commons-io is Minecraft 26.2's own dependency - net.neoforged:minecraft-dependencies:26.2 pins commons-io:commons-io strictly to 2.20.0, and build.ps1 already resolves it into the harness class path for that reason - so this is not a new dependency."
+    },
+    {
+      "group": "com.mojang",
+      "artifact": "logging",
+      "version": "1.7.12",
+      "why": "A module's OWN choice, forced by upstream's published source: DefaultResourcePackStorage and ResourceLoaderImpl both call LogUtils.getLogger(), importing com.mojang.logging.LogUtils. MEASURED: without this entry javac reports 'package com.mojang.logging does not exist' at DefaultResourcePackStorage.java:32 and ResourceLoaderImpl.java:36. com.mojang:logging is Minecraft 26.2's own dependency - net.neoforged:minecraft-dependencies:26.2 pins com.mojang:logging strictly to 1.7.12 - and it is on the game's runtime class path, so this is not a new dependency. It is deliberately NOT promoted to the platform class path: a module that does not log through Mojang's facade should not be able to name it by accident."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "id": "fabric-screen-api-v1",
+  "name": "Fabric Screen API (v1) (Forbric native)",
+  "version": "5.2.1+5087f8249e",
+  "environment": "client",
+  "license": "Apache-2.0",
+  "icon": "assets/fabric-screen-api-v1/icon.png",
+  "authors": [
+    "FabricMC"
+  ],
+  "entrypoints": {
+    "client": [
+      "net.fabricmc.fabric.impl.client.screen.NativeBootstrap"
+    ]
+  },
+  "mixins": [
+    "fabric-screen-api-v1.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "fabric-api-base": "*"
+  },
+  "description": "Adds screen related hooks. Native Forbric reimplementation: the published API is upstream's verbatim, the host integration is this module's own mixins, and custom.forbric:native records by name every injector whose selector the host patch re-homed.",
+  "custom": {
+    "fabric-api:module-lifecycle": "stable",
+    "forbric:native": {
+      "implementation": "forbric-native-1.0.0",
+      "stands-in-for": "fabric-screen-api-v1:5.2.1+5087f8249e",
+      "bundle": "0.161.0+26.2",
+      "source-sha256": "0BF94CE0587497D3FCA425C5BBD82B22836A77B49F717DDC507B943677F0FA36",
+      "api-package": "net.fabricmc.fabric.api.client.screen.v1: ScreenEvents (+BeforeInit, AfterInit, Remove, BeforeExtract, AfterBackground, AfterForeground, AfterExtract, BeforeTick, AfterTick), ScreenKeyboardEvents (+AllowKeyPress, BeforeKeyPress, AfterKeyPress, AllowKeyRelease, BeforeKeyRelease, AfterKeyRelease, AllowCharType, BeforeCharType, AfterCharType), ScreenMouseEvents (+AllowMouseClick, BeforeMouseClick, AfterMouseClick, AllowMouseRelease, BeforeMouseRelease, AfterMouseRelease, AllowMouseDrag, BeforeMouseDrag, AfterMouseDrag, AllowMouseScroll, BeforeMouseScroll, AfterMouseScroll), Screens. Copied from the read-only upstream clone E:\\forbric\\fabric-api, which is at exactly tag 0.161.0+26.2 (commit 6a8ed6bc5a15a01cd6979998fc950f32a67010dc, gradle.properties fabric-screen-api-v1-version=5.2.1), so they are verbatim rather than decompiled; the deployed jar's SHA-256 in api-surface.txt is what ContractCheck compares the compiled result against.",
+      "source-version-check": "The clone is at the same tag the deployed bundle was built from, and the module version there (5.2.1) is the version inside fabric-screen-api-v1-5.2.1+5087f8249e.jar, extracted from probe/analysis/fapi-bundle/fabric-api-0.161.0+26.2.jar. No network was used.",
+      "identity": "This module needs NO class tweaker, NO access widener and NO interface injection. Upstream ships none for it either: every published type is a plain interface or final class, the screen instances carry their per-screen event objects as @Unique mixin fields added by ScreenMixin, and the host members this module reads (@Shadow Screen.narratables/children/renderables, @Shadow Gui.screen/minecraft, @Shadow Minecraft.gui, @Accessor(Screen.minecraft)) are all reachable without widening anything. It therefore has no classtweaker and no accessWidener key.",
+      "mixins": "NINE mixin classes in ONE config, against upstream's EIGHT. The ninth, HostScreenRenderMixin, is upstream's GuiMixin.@WrapOperation retargeted onto net.neoforged.neoforge.client.ClientHooks because the host patch re-homed the call it names. The other eight are upstream's: GuiMixin keeps its setScreen and tick injectors and loses only the WrapOperation that moved.",
+      "mixin-side-gate": "Every class in this module's mixin list targets a client-only Minecraft class, so the list is under Mixin's own \"client\" key rather than \"mixins\". Upstream lists them under \"mixins\" and relies on Fabric Loader's \"environment\": \"client\". MEASURED on this host: two independent gates are active, and they are recorded separately because they are different mechanisms. (1) MIXIN'S OWN KEY - the shared mixin-layout preflight counted the same five configs on both sides but 26 mixin classes / 39 injector bindings / 18 Minecraft classes on the CLIENT and 14 / 10 / 8 on the DEDICATED SERVER; the 12 absent classes are exactly the 9 in this module's client list plus fabric-item-api-v1's 3, so Mixin really does drop a \"client\" list when the environment is SERVER. (2) THE RUNTIME'S ENVIRONMENT CHECK - the server's Fabric compat report prints \"mods=10 excluded=1\" and excludes this handle by name with \"environment=CLIENT, side=SERVER\", so no class of this module is loaded on a dedicated server at all. Gate (2) would have covered upstream's \"mixins\" list too; gate (1) is what keeps the mixin-layout index honest, and it is how fabric-item-api-v1's client half is gated in this project. One measured detail is why the gate is written in the config rather than in the metadata: platform/bootstrap's FabricModJson (readMixins) accepts the {\"config\":..., \"environment\":...} shape and then keeps only the config NAME, so a mod whose mixins are listed that way has no metadata-level side gate on this host.",
+      "entrypoint-side-gate": "The module declares a CLIENT entrypoint only. FabricEntrypointKind.CLIENT is Side.CLIENT and FabricRuntimeHooks.sideMatches drives it only when the runtime environment really is a client, so a dedicated server never loads a class of this module. Measured on a live client: the fusion trace prints \"seq=7 node=P10 hook=ClientModInitializer.onInitializeClient side=CLIENT\" for it, and on a dedicated server the mod is excluded outright (see mixin-side-gate).",
+      "not-reproduced": [],
+      "not-reproduced-methods": [],
+      "why-there-are-no-refusals": "Measured, not assumed. Upstream's fabric-screen-api-v1 ships 26 injectors in this build: 18 classic injectors (10 with an @At selector, 8 at HEAD/TAIL/RETURN) and 8 MixinExtras @WrapOperations. Each one was resolved against the deployed patched game with javap -p -c and its owning method counted: 25 of the 26 resolve exactly once inside the method upstream names, and the 26th - GuiMixin's @WrapOperation of Screen.extractRenderStateWithTooltipAndSubtitles inside Gui.extractRenderState - resolves ZERO times because NeoForge re-homed that call into ClientHooks.extractScreenInternal, where the identical callee and descriptor occur exactly once; it is REPRODUCED there. Nothing in this module's contract has no firing point on this host, so there is nothing to refuse. What is refused is the alternative to the retarget: leaving the injector where upstream wrote it is a launch failure under required:true plus injectors.defaultRequire=1, not a divergence.",
+      "retargeted-injectors": [
+        "upstream: @WrapOperation(method = \"extractRenderState\", at = @At(INVOKE, target = \"Lnet/minecraft/client/gui/screens/Screen;extractRenderStateWithTooltipAndSubtitles(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V\")) in net.fabricmc.fabric.mixin.screen.GuiMixin, targeting net.minecraft.client.gui.Gui -- deployed: Gui.extractRenderState(DeltaTracker,ZZ) contains ZERO calls to that descriptor and calls invokestatic ClientHooks.extractScreen(Screen,Stack,GuiGraphicsExtractor,IIF)V at offset 250 instead. The identical callee and descriptor occur exactly once in net.neoforged.neoforge.client.ClientHooks.extractScreenInternal(Screen,GuiGraphicsExtractor,IIF)V at offset 36, reached only from ClientHooks.extractScreen. THIS MODULE: net.fabricmc.fabric.mixin.screen.HostScreenRenderMixin wraps the call inside ClientHooks.extractScreenInternal with require = 1. Same callee, same descriptor, same four arguments, same pair of moments, and - as upstream's did - it fires only when the extraction really happens, which is why bridging NeoForge's ScreenEvent.Render.Pre/Post was NOT used.",
+        "observable consequence of the retarget, stated exactly: the wrap fires once per screen the host extracts through ClientHooks.extractScreenInternal, which on this host is once per entry of Gui.screenLayers plus once for the active screen, where upstream's single call site was reached once per Gui.extractRenderState call (the active screen). The event's own contract - beforeExtract/afterExtract bracket one screen's extraction - is met for whichever screen is being extracted."
+      ],
+      "guard": "net.fabricmc.fabric.impl.client.screen.NativeBootstrap.verifyBridgesArmed(), called from install() at the CLIENT entrypoint (P10). Most of this module's 26 injectors cannot fail silently: the config is required:true with injectors.defaultRequire=1, so a selector that resolves zero times fails the launch and names itself. Two things are nevertheless invisible at startup and are what the guard measures on the LOADED classes: (i) Screen must really implement ScreenExtensions and Gui must really implement GuiExtensions, or a mod's cast fails at the mod's own call site; (ii) ScreenEvents.BEFORE_INIT/AFTER_INIT must really fire, because those two are the entry point to every other event in this module and their injections are at HEAD and TAIL of Screen.init(II)V - selector-less injectors that can never fail to resolve. The guard therefore drives a real Screen.init(320,240) and measures BOTH directions: before init, ScreenEvents.beforeTick(screen) must throw IllegalStateException (upstream's own precondition); after init, it must return a non-null Event, BEFORE_INIT and AFTER_INIT must each have fired exactly once on THAT screen with the dimensions passed, and Screens.getWidgets/getMinecraft must work. It then drives the retargeted extract wrap through ClientHooks.extractScreen with an inert screen and an inert extractor and requires exactly one beforeExtract and one afterExtract with the host call's own mouse coordinates; if the extractor cannot be built at that moment the reason is printed as NOT DRIVEN rather than folded into a pass. A failure throws IllegalStateException named FORBRIC-SCREEN-BRIDGE-NOT-ARMED out of the client entrypoint, which Forbric reports as FORBRIC_FABRIC_FAILURE phase=entrypoint key=client.",
+      "divergences-reported-at-runtime": [],
+      "runtime-divergences-not-event-constants": [
+        "extract-hook-fires-for-screen-layers: the retargeted HostScreenRenderMixin fires ScreenEvents.beforeExtract/afterExtract for every screen ClientHooks.extractScreen extracts, which includes each screen on Gui.screenLayers as well as the active one; upstream's Gui-local wrap fired only for the active screen's extraction. This is a consequence of the host having moved the call, not a choice, and it is printed at install time."
+      ]
+    }
+  }
+}

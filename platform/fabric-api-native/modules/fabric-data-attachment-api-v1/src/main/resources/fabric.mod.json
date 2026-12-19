@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "id": "fabric-data-attachment-api-v1",
+  "name": "Fabric Data Attachment API (v1) (Forbric native)",
+  "version": "2.2.19+515ac5339e",
+  "environment": "*",
+  "license": "Apache-2.0",
+  "icon": "assets/fabric-data-attachment-api-v1/icon.png",
+  "contact": {
+    "homepage": "https://fabricmc.net",
+    "irc": "irc://irc.esper.net:6667/fabric",
+    "issues": "https://github.com/FabricMC/fabric/issues",
+    "sources": "https://github.com/FabricMC/fabric"
+  },
+  "authors": [
+    "FabricMC"
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "fabric-entity-events-v1": "*",
+    "fabric-object-builder-api-v1": "*",
+    "fabric-networking-api-v1": "*"
+  },
+  "description": "Allows conveniently attaching data to existing game objects. Native Forbric reimplementation: upstream's sources and upstream's own twenty mixins (eighteen common, two client), compiled against the NeoForge host with no Fabric API jar and no Fabric loader.",
+  "mixins": [
+    "fabric-data-attachment-api-v1.mixins.json",
+    {
+      "config": "fabric-data-attachment-api-v1.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "entrypoints": {
+    "main": [
+      "net.fabricmc.fabric.impl.attachment.AttachmentEntrypoint",
+      "net.fabricmc.fabric.impl.attachment.sync.AttachmentSync"
+    ],
+    "client": [
+      "net.fabricmc.fabric.impl.attachment.client.AttachmentSyncClient"
+    ]
+  },
+  "accessWidener": "fabric-data-attachment-api-v1.classtweaker",
+  "custom": {
+    "fabric-api:module-lifecycle": "stable",
+    "forbric:native": {
+      "implementation": "forbric-native-1.0.0",
+      "stands-in-for": "fabric-data-attachment-api-v1:2.2.19+515ac5339e",
+      "bundle": "0.161.0+26.2",
+      "source-sha256": "D4669CB34E150E023018FCA95EBDC0CBB3A829895DF63F6F652D1AE8C62E2840",
+      "mixins": "upstream's own two configs, unchanged: 18 common mixins plus 2 client mixins (the client config lists ClientPacketListenerMixin under client and ClientLevelMixin under mixins), both required=true with defaultRequire=1. This is the first Forbric-native module whose mixin list is upstream's own rather than a reduced one, so the mixin-scope measurement over this jar is what decides whether shipping upstream's mixins unmodified is viable, and that measurement is recorded in probe/evidence/ rather than asserted here.",
+      "access-widener": "upstream's own fabric-data-attachment-api-v1.classtweaker, byte-for-byte: four transitive-inject-interface directives making BlockEntity, ChunkAccess, Entity and Level an AttachmentTarget, and two making MinecraftServer and Level a GlobalAttachmentsProvider. All six are LOAD-BEARING at runtime rather than bookkeeping: without them the mixins cannot cast their targets to AttachmentTarget and no host object would be one.",
+      "divergences": [
+        "shared-payload-id-framing: this module registers fabric:accepted_attachments_v1 in BOTH configuration directions with two different payload classes, which Fabric allows (two independent registries) and the host cannot hold (one registration per protocol and identifier). fabric-networking-api-v1 carries the fix - one host registration with a multiplexing codec that selects the payload class from the direction of the packet being handled - and this module is unmodified by it. The WIRE format is Fabric's and nothing else: [identifier][body], no direction byte and no version change, because the direction is a property of the packet (NeoForge's Clientbound/ServerboundCustomPayloadPacket codecs pass their own PacketFlow to NetworkRegistry.getCodec) and Fabric never writes it. This was NOT true until 2026-11-23: the codec used to add one direction byte and bump the channel to version 1+forbric-bidir, and a real Fabric peer rejected exactly that byte (client: custom_payload ... found 1 bytes extra whilst reading; server->our client: our decoder read a byte Fabric never wrote). Measured 2026-10-24: NATIVE-EVENT-DIVERGENCE shared-id:fabric:accepted_attachments_v1 in the run log; measured 2026-11-23: the crossed client/server pairs now complete configuration against real Fabric peers (probe/evidence/WIRE-PARITY-2026-11-23.md).",
+        "configuration-connect-event: AttachmentSync registers a listener on ServerConfigurationConnectionEvents.CONFIGURE, which was a refusing constant until 2026-10-24 with the recorded reason that this platform has no mod-event-bus facility. That reason was about FML's MOD event bus, not about reachability: the constant is now fired from a method hook at runConfiguration HEAD, the first moment canSend(handler, id) can answer correctly. This module is unmodified by that change; it is the reason the module can install at all.",
+        "persistence-path-unexercised: the module now stores and reads back an attachment on a live LevelChunk (testmod AttachmentDrive: write to chunk [0,0], read back, and a second chunk must answer null), but persistence ACROSS a save is still unproven: the harness performs no chunk unload/reload, so SerializableChunkDataMixin, PlayerChunkSenderMixin and DimensionStorageFileFixMixin have never been driven. Stated here rather than left implicit."
+      ]
+    }
+  }
+}

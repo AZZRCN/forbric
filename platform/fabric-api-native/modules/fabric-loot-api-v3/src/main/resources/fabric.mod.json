@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "fabric-loot-api-v3",
+  "name": "Fabric Loot API (v3) (Forbric native)",
+  "version": "3.0.17+06488ac19e",
+  "environment": "*",
+  "license": "Apache-2.0",
+  "icon": "assets/fabric-loot-api-v3/icon.png",
+  "contact": {
+    "homepage": "https://fabricmc.net",
+    "irc": "irc://irc.esper.net:6667/fabric",
+    "issues": "https://github.com/FabricMC/fabric/issues",
+    "sources": "https://github.com/FabricMC/fabric"
+  },
+  "authors": [
+    "FabricMC"
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "fabric-api-base": "*",
+    "fabric-resource-loader-v1": "*"
+  },
+  "description": "Hooks for manipulating loot tables. Native Forbric reimplementation: upstream's fifteen sources and its own eight mixins, compiled against the NeoForge host with no Fabric API jar.",
+  "mixins": [
+    "fabric-loot-api-v3.mixins.json"
+  ],
+  "accessWidener": "fabric-loot-api-v3.classtweaker",
+  "custom": {
+    "fabric-api:module-lifecycle": "stable",
+    "forbric:native": {
+      "implementation": "forbric-native-1.0.0",
+      "stands-in-for": "fabric-loot-api-v3:3.0.17+06488ac19e",
+      "bundle": "0.161.0+26.2",
+      "source-sha256": "8BD58904A3582E3CCBE41B533CC7A50B6734EAD684A02E41F6546A93994B6ECD",
+      "mixins": "upstream's own config, unchanged: 8 mixins, required=true, defaultRequire=1, overwrites.requireAnnotations=true. Its ReloadableServerRegistriesMixin and SimpleJsonResourceReloadListenerMixin are the interesting ones: they hang off the server data-pack reload, which is the lifecycle point probe/evidence records as NOT-WIRED in fabric-lifecycle-events-v1. Whether they resolve in the patched host is measured by MixinScope over this jar, and whether the reload fires them is measured in the game.",
+      "access-widener": "upstream's own fabric-loot-api-v3.classtweaker, byte-for-byte: two transitive-inject-interface directives making LootTable$Builder and LootPool$Builder implement FabricLootTableBuilder / FabricLootPoolBuilder. Load-bearing at compile time (the module's API casts to them) and at runtime (a mod's cast must succeed), not bookkeeping.",
+      "divergences": [
+        "loot-table-provider-recovery: on the deployed host the @Local named `ops` in lambda$scheduleRegistryLoad$0 is NeoForge's ConditionalOps (javap -l: slot 7, built at offsets 59-62), not the RegistryOps that createSerializationContext returned, so the upstream WRAPPERS map lookup misses and every REPLACE/MODIFY listener would receive a NULL HolderLookup.Provider. This module recovers it through CommonHooks.extractLookupProvider(ops), the host's own helper (the patched lambda calls it itself at offset 25). Observable result: LootTableEvents listeners get a usable provider; upstream never needed the recovery because there the local IS the ops. Measured 2026-10-24; a run shows REPLACE=2710 MODIFY=2710 nullProviders=0 after one /reload.",
+        "forEach-injection-ordinal: the host's lambda$scheduleRegistryLoad$0 contains TWO Map.forEach invokes (offsets 66 and 80) where upstream has one, so the unqualified @Inject would fire at both sites and the first (over the condition map, while `elements` is still empty) is a silent no-op today and a double REPLACE/MODIFY the moment anything pre-fills the map. This module pins ordinal = 1, the site that walks `elements`. That is a bytecode-order promise: if a future host moves it, defaultRequire=1 turns it into a hard failure rather than a silent miss.",
+        "handler-parameter-order: both @Inject handlers declare (LootDataType, RegistryOps, ResourceManager, ...) because the patched lambda's argument list is ordered ops-before-manager, while upstream's Yarn-shaped sources had manager first. Bodies are unchanged; the variables were re-bound to the right parameters. Measured with javap -v (descriptor + LocalVariableTable).",
+        "loot-source-fml-mod-packs: LootUtil.determineSource is upstream's logic plus one host adaptation. Upstream recognises PackSource.BUILT_IN, ModResourcePackCreator.RESOURCE_PACK_SOURCE and BuiltinModPackSource. On this host a mod's own resources are carried by FML's mod-file pack, whose id is mod/<modid> and whose source is an anonymous PackSource that RLV1's PackSourceTracker does not know; upstream's verbatim check answered DATA_PACK for the test mod's own loot tables, which is observably wrong. The adaptation classifies resources whose sourcePackId() starts with mod/ as MOD before the upstream PackSource comparisons, exactly as fabric-item-api-v1's EnchantmentUtil already does for this host layout. It is keyed on the host's pack-id convention, not on a mod id. Measured 2026-11-06 by LootTableDrive: the test mod's probe replace/table resources were DATA_PACK before the fix and MOD after it; the dedicated-server report records VANILLA/MOD/DATA_PACK/REPLACED and fails by name if any regresses."
+      ]
+    }
+  }
+}

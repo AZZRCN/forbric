@@ -1,0 +1,77 @@
+Forbric — third-party notices
+=============================
+
+Forbric is licensed under the Apache License, Version 2.0 (see LICENSE).
+Copyright 2026 79257161862, QAZWSX233343, AZZR.
+
+This repository is a reimplementation of the Fabric API module surface on top of
+NeoForge. It contains original code plus source files copied from, or derived
+from, the projects below. Read this file together with LICENSE and
+DEBT-REGISTER-2026-10-24.md (known gaps).
+
+The packaged module jars produced by the build are self-checked to contain no
+`net/minecraft`, `net/neoforged`, `com/mojang` or `assets/minecraft` entries
+(the build prints this as "N packaged jar(s) carry no ... entry - measured, not
+assumed"), so no Mojang or NeoForge binaries are redistributed here.
+
+
+1. Fabric API  — Apache License 2.0
+----------------------------------
+Source files under fabric-api-native/modules/<id>/src/ are Fabric API's own
+sources (whole packages are copied verbatim), and the API surface, module
+identifiers and `fabric.mod.json` fragments follow Fabric API.
+Upstream: https://github.com/FabricMC/fabric   (see fabric-api/LICENSE)
+
+Modules whose sources are Fabric's verbatim include, but are not limited to:
+biome, recipe, loot-api-v3, data-attachment, model-loading, content-registries,
+tag, transfer, lookup, screen, key-mapping, rendering, object-builder,
+command, message, registry-sync, resource-loader, resource-conditions,
+serialization, particles, permission, game-rule, menu, item, entity-events,
+lifecycle-events, networking, events-interaction, creative-tab, advancement,
+convention-tags, crash-report-info, api-base.
+
+
+2. NeoForge / FancyModLoader / ModLauncher  — LGPL 2.1
+------------------------------------------------------
+platform/neoforge/ is a Forbric-side integration layer that compiles against,
+and is loaded by, NeoForge's FancyModLoader. It vendors no NeoForge code, but it
+links against it at build and run time.
+Upstream: https://github.com/neoforged/NeoForge   (see neoforge/LICENSE.txt)
+
+
+3. Fabric Loader  — Apache License 2.0
+--------------------------------------
+fabric-loader/ is a read-only reference checkout used to match loader
+behaviour (mod discovery, `fabric.mod.json` semantics, entrypoint ordering).
+Upstream: https://github.com/FabricMC/fabric-loader  (see fabric-loader/LICENSE)
+
+
+4. Fabric Loom  — MIT License
+-----------------------------
+fabric-loom/ is a read-only reference checkout used to understand how upstream
+generates per-module class tweakers.
+Upstream: https://github.com/FabricMC/fabric-loom   (see fabric-loom/LICENSE)
+
+
+5. SpongePowered Mixin / MixinExtras  — MIT License
+---------------------------------------------------
+Loaded by the game at run time; declared on module compile class paths.
+  - net.fabricmc:sponge-mixin:0.17.3+mixin.0.8.7
+  - io.github.llamalad7:mixinextras-neoforge:0.5.4
+
+
+6. Mojang libraries (not redistributed, compile/run time only)
+--------------------------------------------------------------
+  - com.mojang:datafixerupper (MIT)
+  - com.mojang:logging (MIT)
+  - Minecraft / Java Edition (Mojang Studios) — used as the host game under the
+    Minecraft EULA; no game code is packaged into this repository's jars.
+
+Other build-time libraries resolved from Maven (all permissive licences):
+ASM (BSD-3-Clause), Guava and failureaccess (Apache-2.0), Gson (Apache-2.0),
+JOML (MIT), fastutil (Apache-2.0), log4j (Apache-2.0), jspecify and
+JetBrains annotations (Apache-2.0 / MIT), gson-extras where used.
+
+If you redistribute a built artifact, keep this NOTICE with it and also ship the
+licence texts of the components above; the Apache-2.0 and LGPL-2.1 texts are
+already present in this repository at fabric-api/LICENSE and neoforge/LICENSE.txt.

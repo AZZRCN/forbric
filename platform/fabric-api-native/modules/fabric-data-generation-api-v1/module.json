@@ -1,0 +1,41 @@
+{
+    "schema":  "forbric-native-module/1",
+    "release":  25,
+    "releaseWhy":  "25, MEASURED by compiling this module\u0027s 28 non-mixin sources against the deployed host with javac --release 25. The upstream module is a datagen tool, not game code: its API classes are abstract providers built on the host\u0027s own DataProvider/DataGenerator types, so the language level is decided by the sources\u0027 own constructs (records, pattern instanceof, switch patterns) and by the host class file version (65). The module\u0027s generic signatures reference host types compiled at that level, which is why the same 25 is used here; if a future edit introduces a 21-compatible subset this number can drop, and the build fails loudly if the sources stop compiling at the declared level.",
+    "dependsOn":  [
+                      "fabric-api-base",
+                      "fabric-convention-tags-v2",
+                      "fabric-recipe-api-v1",
+                      "fabric-registry-sync-v0",
+                      "fabric-resource-conditions-api-v1",
+                      "fabric-tag-api-v1"
+                  ],
+    "dependsWhy":  "Upstream own list, from fabric-data-generation-api-v1/build.gradle moduleDependencies(project, [fabric-convention-tags-v2, fabric-recipe-api-v1, fabric-registry-sync-v0, fabric-resource-conditions-api-v1, fabric-tag-api-v1]), plus fabric-api-base which every module in this tree depends on for the shared event and identifier plumbing. All six are implemented here; five of them are load-bearing at COMPILE time because the datagen API provider classes take their types (RecipeProvider, TagAppender, ConditionalOps, registry-sync) in their own signatures.",
+    "compileClasspath":  [
+                             {
+                                 "group":  "net.fabricmc",
+                                 "artifact":  "sponge-mixin",
+                                 "version":  "0.17.3+mixin.0.8.7",
+                                 "why":  "The two mixins this module DOES ship are pure @Accessor interfaces (BlockLootSubProviderAccessor, EntityLootSubProviderAccessor) - no injection points, so they cannot fail to match; upstream impl classes import them to reach private fields. Compiling them needs @Mixin and @Accessor. Same artefact the game already loads."
+                             },
+                             {
+                                 "group":  "com.mojang",
+                                 "artifact":  "logging",
+                                 "version":  "1.7.12",
+                                 "why":  "MEASURED: the first javac failed with package com.mojang.logging does not exist at FabricDataGenHelper.java:32, which uses com.mojang.logging.LogUtils to print the datagen entry decision. Same artefact fabric-model-loading-api-v1 and fabric-resource-loader-v1 already declare."
+                             },
+                             {
+                                 "group":  "io.github.llamalad7",
+                                 "artifact":  "mixinextras-neoforge",
+                                 "version":  "0.5.4",
+                                 "why":  "Added 2026-10-24 with the module client mixins: ModelProviderMixin and ModelProviderItemInfoCollectorMixin use @WrapOperation, which is MixinExtras sugar. The same artefact the game loads."
+                             }
+                         ],
+    "classTweakerCompile":  {
+                                "resource":  "src/main/resources/fabric-data-generation-api-v1.classtweaker",
+                                "why":  "Upstream own file, byte-for-byte (80610 bytes, 408 directives), taken from the deployed upstream jar rather than re-derived: the jar entry and the source-tree copy are identical (sha256 F49CBD79...EAFD) and every directive resolves against minecraft-patched-26.2.0.88.jar (408/408, verified with javap). It is a COMPILE-time requirement here for the same reason the tag module TagAppender directive is: this module API classes call and cast members that only exist because the tweaker injects interfaces and widens members, so a build that silently stopped applying the tweaker would fail here instead of producing a jar whose calls throw at runtime. The runtime applies the same directives through dev.forbric.bootstrap.InterfaceInjectionIndex before Mixin.",
+                                "resolveConflictingDefaults":  [
+
+                                                               ]
+                            }
+}

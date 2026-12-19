@@ -1,0 +1,19 @@
+{
+  "schema": "forbric-native-module/1",
+  "release": 21,
+  "releaseWhy": "Nothing in this module uses a preview API, so it compiles at the project default.",
+  "dependsOn": ["fabric-api-base"],
+  "classTweakerCompile": {
+    "resource": "src/main/resources/fabric-networking-api-v1.classtweaker",
+    "why": "MEASURED on 2026-10-23 with javap against minecraft-patched-26.2.0.88.jar, because two published members of this module are only expressible through the transformed view of the host. (1) FabricServerConfigurationPacketListenerImpl is an interface upstream makes the host class implement via a mixin; it is injected here instead, and it is LOAD-BEARING at compile time rather than decorative - this module's own ServerConfigurationNetworking.Context.packetListener() returns ServerConfigurationPacketListenerImpl, and data-attachment/recipe call handler.addTask(...) and packetListener().completeTask(...) on that static type, which javac can only resolve if the overlay makes the host class implement the interface. (2) PacketContextProvider is injected into ServerCommonPacketListenerImpl, the superclass, for the same reason: data-attachment's AttachmentSync calls context.packetListener().getPacketContext(), and ServerConfigurationPacketListenerImpl inherits the declaration from that superclass rather than declaring it. (3) The accessible field ServerConfigurationPacketListenerImpl.configurationTasks is what lets addTask append to the host's own queue; without the overlay javac reports 'configurationTasks has private access in ServerConfigurationPacketListenerImpl'. Eight of the nine inject-interface lines are upstream's OWN file, verbatim and in upstream's order; the ninth (the accessible field) is the one line added on top, and it is why this module needs an overlay at all. The transformation is not invented here: dev.forbric.bootstrap.InterfaceInjectionIndex performs it at RUNTIME before Mixin, and tools/ClassTweakerOverlay.java reproduces the same algorithm for the compile-time view.",
+    "resolveConflictingDefaults": []
+  },
+  "compileClasspath": [
+    {
+      "group": "net.fabricmc",
+      "artifact": "sponge-mixin",
+      "version": "0.17.3+mixin.0.8.7",
+      "why": "Added 2026-10-24 with the module's FIRST mixin config (fabric-networking-api-v1.mixins.json, one class). It hooks ServerConfigurationPacketListenerImpl at three method anchors so that BEFORE_CONFIGURE / CONFIGURE / DISCONNECT can be observed at the moments their Fabric originals fire: startConfiguration HEAD, runConfiguration HEAD (NOT startConfiguration - startConfiguration does not call it; handlePong does, after the peer's channel list is settled, which is the first moment canSend() can answer correctly), and onDisconnect HEAD. The host has the methods and no events, so a method hook is the faithful route. Same artefact the game already loads."
+    }
+  ]
+}

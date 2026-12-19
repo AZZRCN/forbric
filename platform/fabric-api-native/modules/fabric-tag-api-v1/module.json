@@ -1,0 +1,28 @@
+{
+  "schema": "forbric-native-module/1",
+  "release": 21,
+  "releaseWhy": "21, the project's floor for guest code, and MEASURED rather than inherited. Upstream's deployed fabric-tag-api-v1-2.1.4+515ac5339e.jar ships class files at major 69 (Java 25), and upstream's TagRemovalInternals used java.lang.ScopedValue, which does not exist in 21 - so upstream genuinely needed 25. This module does NOT, because that class is not shipped here (see the module's fabric.mod.json, not-reproduced): the only thing left of it is a codec wrapper that uses Codec, MapCodec and RecordCodecBuilder. Read for every feature above 21 in the fifteen sources actually compiled: there is no ScopedValue, no unnamed variable '_', no foreign-function use and no markdown-doc-comment use. The only above-16 constructs are record patterns and switch pattern matching (TagAliasLoader), both FINAL in 21. 21 is therefore what this module declares; escalating to 25 would be an escalation the source does not need.",
+  "dependsOn": [
+    "fabric-resource-loader-v1"
+  ],
+  "dependsWhy": "Upstream's own edge, and it is load-bearing rather than decorative: fabric-tag-api-v1/build.gradle says moduleDependencies(project, ['fabric-api-base', 'fabric-resource-loader-v1']). Of those two, only fabric-resource-loader-v1 is actually named by the source compiled here - TagInit calls net.fabricmc.fabric.api.resource.v1.ResourceLoader.get(PackType.SERVER_DATA).registerReloadListener(...) and TagAliasLoader extends net.fabricmc.fabric.api.resource.v1.reloader.SimpleReloadListener and reads ResourceLoader.REGISTRY_LOOKUP_KEY. The fabric-api-base edge is NOT declared, because it is not measured: unlike fabric-resource-loader-v1, whose impl really does link net.fabricmc.fabric.impl.base.toposort.*, nothing in this module's fifteen sources names a fabric-api-base type, and grep over the module's own sources finds none. Declaring an edge nothing uses would be exactly the unmeasured claim this tree refuses to make.",
+  "classTweakerCompile": {
+    "resource": "src/main/resources/fabric-tag-api-v1.classtweaker",
+    "why": "MEASURED, and this module cannot be built without it - the same fact fabric-renderer-api-v1 and fabric-registry-sync-v0 recorded. Two of the three remaining directives are named directly in this module's own source: MappedRegistryMixin declares `@Shadow private MappedRegistry.TagSet<T> allTags`, and the deployed type is `private interface net.minecraft.core.MappedRegistry$TagSet` (probe/analysis/tmp/mc-patched-src/net/minecraft/core/MappedRegistry.java), so without the overlay javac reports 'TagSet has private access in MappedRegistry'; and fabric_applyPendingTagAliases writes `entryList.contents = entriesAsList`, where the deployed field is `private java.util.List<Holder<T>> contents` in net.minecraft.core.HolderSet$Named. The third directive, transitive-inject-interface TagFile -> FabricTagFile, is also compile-visible here: TagRemovalInternals passes `FabricTagFile::remove` as the codec field's getter, which javac can only accept if TagFile implements FabricTagFile. That last one is a deliberate choice rather than a convenience - it makes the overlay's interface injection a COMPILE-TIME requirement, so a build that silently stopped applying the tweaker fails at the module instead of producing a jar whose codec getter would ClassCastException at runtime. The transformation is not invented here: dev.forbric.bootstrap.InterfaceInjectionIndex performs it at RUNTIME before Mixin, and tools/ClassTweakerOverlay.java reproduces exactly that algorithm for the compile-time view.",
+    "resolveConflictingDefaults": []
+  },
+  "compileClasspath": [
+    {
+      "group": "net.fabricmc",
+      "artifact": "sponge-mixin",
+      "version": "0.17.3+mixin.0.8.7",
+      "why": "A module's OWN choice: this module ships six mixins, so it needs org.spongepowered.asm.mixin.* and the injection annotation types (@Mixin, @Shadow, @Unique, @Final, @Mutable, @Inject, @At, @Accessor) to compile. Proven rather than assumed: before this entry javac fails with 'package org.spongepowered.asm.mixin does not exist'. It is the same artefact the game already loads (sponge-mixin 0.17.3+mixin.0.8.7), so no new dependency enters the game."
+    },
+    {
+      "group": "io.github.llamalad7",
+      "artifact": "mixinextras-neoforge",
+      "version": "0.5.4",
+      "why": "A module's OWN choice, and it is upstream's own choice: upstream's TagFileMixin uses @ModifyExpressionValue to replace the TagFile codec, and this module keeps that injector. Measured: without this entry javac reports 'package com.llamalad7.mixinextras.injector does not exist' at TagFileMixin.java:19. The alternative - a @Redirect or a @ModifyReturnValue - is not equivalent here: @ModifyExpressionValue is what upstream used and what the target's single RecordCodecBuilder.create call in <clinit> accepts without an ordinal. It is the same artefact the game already loads (mixinextras.neoforge 0.5.4)."
+    }
+  ]
+}

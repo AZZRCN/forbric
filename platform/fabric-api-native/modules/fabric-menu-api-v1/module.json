@@ -1,0 +1,21 @@
+{
+  "schema": "forbric-native-module/1",
+  "release": 21,
+  "releaseWhy": "Nothing in this module uses a preview API, so it compiles at the project default.",
+  "dependsOn": ["fabric-api-base", "fabric-networking-api-v1", "fabric-registry-sync-v0"],
+  "dependsWhy": "Declared rather than discovered. The module ships a client receiver on the networking module's channel registry, and it borrows Networking.CODEC_BY_ID, which the deployed cyclopscore reads directly (MinecraftHelpersFabric$1.createMenu does a getstatic followed by Map.get). fabric-registry-sync-v0 is declared because net.fabricmc.fabric.impl.menu.Networking.forEachEntry calls its published RegistryEntryAddedCallback.event(Registry). THAT DEPENDENCY REPLACES A BORROW: this module used to ship its own three-member copy of that type, recorded under custom.forbric:native.borrowed-from, because Forbric had not implemented that module. It has (7.1.1+c7bd5b8e9e), so the copy is deleted rather than kept - two top-level mod jars claiming net.fabricmc.fabric.api.event.registry are a JPMS split package, and dev.forbric.bootstrap.SplitPackagePlan repairs overlaps only WITHIN one mod and its nested jars, so keeping both would have failed the launch rather than merely duplicated code.",
+  "compileClasspath": [
+    {
+      "group": "net.fabricmc",
+      "artifact": "sponge-mixin",
+      "version": "0.17.3+mixin.0.8.7",
+      "why": "A module's OWN choice: this module ships mixins on both sides (MenuProviderMixin, ServerPlayerMixin, SimpleMenuProviderMixin, plus the client side), so it needs org.spongepowered.asm.mixin.* and the classic injection annotation types (@Inject, @Redirect, @Shadow, @Unique, @At) to compile. Proven rather than assumed: the refactored build failed with 32 errors naming exactly these annotations before this entry existed."
+    },
+    {
+      "group": "io.github.llamalad7",
+      "artifact": "mixinextras-neoforge",
+      "version": "0.5.4",
+      "why": "A module's OWN choice. The opening-screen hook cannot be a classic @Redirect: the deployed two-argument ServerPlayer.openMenu contains TWO send(Packet) calls with the SAME descriptor (the advanced-payload branch and the plain branch), so upstream's selector would match twice and its body would run twice while Mixin reported nothing. It is written as @WrapOperation with require = 1 and decides by the packet's RUNTIME type, so exactly one call site is wrapped; @Local(argsOnly = true) is used for the same reason. It is the same artifact the game already loads (FML resolves mixinextras.neoforge 0.5.4 from this exact cache path)."
+    }
+  ]
+}

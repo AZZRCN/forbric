@@ -1,0 +1,25 @@
+{
+  "required": true,
+  "package": "net.fabricmc.fabric.mixin.item",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "AbstractContainerMenuMixin",
+    "DataComponentInitializersMixin",
+    "DataComponentInitializersPendingComponentsMixin",
+    "DataComponentMapBuilderMixin",
+    "EnchantmentBuilderAccessor",
+    "EnchantmentBuilderMixin",
+    "ItemMixin",
+    "ItemPropertiesMixin",
+    "ItemStackMixin",
+    "ItemTooltipHandlerMixin",
+    "LivingEntityMixin",
+    "ResourceManagerRegistryLoadTaskMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

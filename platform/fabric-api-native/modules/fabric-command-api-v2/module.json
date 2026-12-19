@@ -1,0 +1,19 @@
+{
+  "schema": "forbric-native-module/1",
+  "release": 21,
+  "releaseWhy": "Nothing in this module uses a preview API. Upstream's own mixin configs declare compatibilityLevel JAVA_25, but this module ships ONE client mixin and no upstream mixin at all (see custom.forbric:native in fabric.mod.json), so the JAVA_25 floor that forced fabric-registry-sync-v0 and fabric-renderer-api-v1 to release 25 does not apply here: the mixin config declares JAVA_21 and the module's own sources use no scoped values and no preview type. Release 21 is the project default and the guest-code floor.",
+  "dependsOn": ["fabric-api-base"],
+  "dependsWhy": "Upstream's own dependency, and it is FORCED by the published surface rather than chosen: CommandRegistrationCallback and ClientCommandRegistrationCallback each declare a public static final Event<...> field built by EventFactory.createArrayBacked, so every one of this module's event constants names net.fabricmc.fabric.api.event.Event and net.fabricmc.fabric.api.event.EventFactory. The class files cannot be linked without them, and upstream's own fabric.mod.json declares the same edge.",
+  "compileClasspath": [
+    {
+      "group": "net.fabricmc",
+      "artifact": "sponge-mixin",
+      "version": "0.17.3+mixin.0.8.7",
+      "why": "A module's OWN choice, and the smallest one any module here has declared: this module ships exactly ONE mixin, net.fabricmc.fabric.mixin.command.client.ClientCommandSourceStackMixin, so it needs org.spongepowered.asm.mixin.Mixin to compile. It declares no injector, no accessor and no @Shadow, so sponge-mixin is the whole requirement: no mixinextras-neoforge (there is no @WrapOperation, @ModifyReturnValue or @Local) and no org.ow2.asm (no mixin names an ASM constant). The same artifact the game already loads."
+    }
+  ],
+  "classTweakerCompile": {
+    "resource": "src/main/resources/fabric-command-api-v2.classtweaker",
+    "why": "Upstream's own class tweaker, unchanged, and it is REQUIRED TO COMPILE, which is why this module declares classTweakerCompile at all. Its third directive is `transitive-inject-interface net/minecraft/commands/arguments/selector/EntitySelectorParser net/fabricmc/fabric/api/command/v2/FabricEntitySelectorParser`, and EntitySelectorOptionRegistry.registerNonRepeatable calls `parser.setCustomFlag(id, true)` and `parser.getCustomFlag(id)` on a receiver whose deployed static type is EntitySelectorParser. javac's answer without the overlay is exactly the diagnostic this project has recorded twice already: 'cannot find symbol: method getCustomFlag(...)', naming the call site and never the missing injection - measured by removing the line and compiling: 2 errors in EntitySelectorOptionRegistry.java, at the two call sites. The remaining two directives are `transitive-accessible field Commands$CommandSelection includeDedicated/includeIntegrated`, which this module's own source does not read; they are shipped because upstream ships them and because they are the documented way for OTHER mods to check the environment, and their presence in the compiled overlay is asserted rather than assumed. The overlay is derived on every build from this file and the DEPLOYED patched Minecraft jar by tools/ClassTweakerOverlay.java, which is the same transformation dev.forbric.bootstrap.InterfaceInjectionIndex applies at runtime. Neither half is taken on trust: ContractCheck's CMD-CT check re-reads the shipped classtweaker and the deployed jar, and the module's entrypoint guard measures FabricEntitySelectorParser.class.isAssignableFrom(EntitySelectorParser.class) on the LOADED class, because a class tweaker can be logged as applied while being absent on the loaded class."
+  }
+}

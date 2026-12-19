@@ -1,0 +1,2 @@
+classTweaker	v1	official
+transitive-inject-interface	net/minecraft/world/entity/Entity	net/fabricmc/fabric/api/event/lifecycle/v1/EntityLoadData

@@ -1,0 +1,49 @@
+{
+    "schemaVersion": 1,
+    "id": "fabric-data-generation-api-v1",
+    "name": "Fabric Data Generation API (v1) (Forbric native)",
+    "version": "25.6.0+c0da0b829e",
+    "environment": "*",
+    "license": "Apache-2.0",
+    "icon": "assets/fabric-data-generation-api-v1/icon.png",
+    "contact": {
+        "homepage": "https://fabricmc.net",
+        "irc": "irc://irc.esper.net:6667/fabric",
+        "issues": "https://github.com/FabricMC/fabric/issues",
+        "sources": "https://github.com/FabricMC/fabric"
+    },
+    "authors": [
+        "FabricMC"
+    ],
+    "depends": {
+        "fabricloader": ">=0.18.4",
+        "fabric-api-base": "*",
+        "fabric-convention-tags-v2": "*",
+        "fabric-recipe-api-v1": "*",
+        "fabric-registry-sync-v0": "*",
+        "fabric-resource-conditions-api-v1": "*",
+        "fabric-tag-api-v1": "*"
+    },
+    "description": "Allows for automatic data generation. Native Forbric reimplementation of the module's 28 non-mixin sources with the classtweaker shipped unchanged; the 19 server datagen mixin sources are refused by name because this host's datagen entry is NeoForge's, not Fabric's. A generic host bridge now runs fabric-datagen entrypoints from NeoForge GatherDataEvent and transfers their providers into the host DataGenerator.",
+    "mixins": [
+        "fabric-data-generation-api-v1.mixins.json",
+        "fabric-data-generation-api-v1.client.mixins.json"
+    ],
+    "accessWidener": "fabric-data-generation-api-v1.classtweaker",
+    "custom": {
+        "fabric-api:module-lifecycle": "stable",
+        "forbric:native": {
+            "implementation": "forbric-native-1.0.0",
+            "stands-in-for": "fabric-data-generation-api-v1:25.6.0+c0da0b829e",
+            "bundle": "0.161.0+26.2",
+            "source-sha256": "857C428B1481AF2D29B05A7C0E1840A14FB3FC37E6317E669C43F45F36A9E6FF",
+            "divergences": [
+                "source-sha256-meaning: the source-sha256 above is the sha256 of the deployed upstream jar this module stands in for (fabric-data-generation-api-v1-25.6.0+c0da0b829e.jar, 147836 bytes, computed with Get-FileHash on 2026-10-24). This tree keeps no separate sources artefact for the module, and naming the file the number describes is better than leaving a reader to guess.",
+                "mixins-omitted-by-name: the 19 SERVER-SIDE datagen mixin sources are still omitted, and so is upstream's single server config. They are refused because the host's datagen entry point is a different call graph, not because the code is hard: Fabric datagen is launched by Loom runDatagen through Fabric own DataGenerator main, so those mixins hook classes that exist only in that JVM (DataProvider, TagAppender, the tag/loot/recipe/advancement generators, the reproducibility markers and the client screens). On this host the entry is NeoForge DataServer -> net.minecraft.data.Main -> DatagenModLoader.begin -> GatherDataEvent, so each anchor would have to be re-derived. WHAT IS SHIPPED since 2026-10-24, correcting an earlier entry that said the module ships no mixin config at all: two pure @Accessor mixins (loot.BlockLootSubProviderAccessor, loot.EntityLootSubProviderAccessor) in fabric-data-generation-api-v1.mixins.json, and the four client mixins (MinecraftMixin, ModelProviderMixin, ModelProviderBlockStateGeneratorCollectorMixin, ModelProviderItemInfoCollectorMixin) in fabric-data-generation-api-v1.client.mixins.json, together with the client API and impl sources they belong to (SoundTypeBuilder, FabricModelProvider, FabricSoundsProvider and three impl classes). The module therefore covers its whole published API surface, verified class by class. The host bridge below now runs a datagen pass; the omitted mixins are implementation detail of Fabric's old launch path, not API gaps.",
+                "server-main-mixin-obsoleted: upstream's mixin/datagen/server/MainMixin targets net.minecraft.server.Main, because Fabric's datagen JVM starts the server main class and hijacks it. This host never runs net.minecraft.server.Main for datagen: the entry is net.neoforged.fml.startup.DataServer, which calls net.minecraft.data.Main. That mixin is OBSOLETED rather than merely absent, and porting it as-is would be wrong.",
+                "entrypoint-driver-implemented-by-host-bridge: Fabric's datagen contract is that a mod's fabric-datagen entrypoint runs. NeoForge's datagen JVM does not run the normal P09/P10 lifecycle, so the ordinary Fabric entrypoint dispatcher cannot reach it. Forbric now registers FabricDataGenBridge on each FML mod event bus; the bridge resolves the event's Fabric handle, loads FabricDataGenHelper from the Fabric mod class loader, constructs FabricDataGenerator for the host-selected output, and transfers the entrypoint's DataProvider instances to the NeoForge DataGenerator so that the host cache runs them in the same pass. Exercised by clientData run: forbric-native-check's DatagenEntrypoint generated assets/forbric-native-check/lang/en_us.json (54 bytes, sha256 F4CA45BBED8A825F72343BADD203AB28B3A7A85D6A57F1732AD97B96F85DE1DA) through runClientData, with Caching written=1 and removed stale=0. The bridge is generic and contains no mod-id branch.",
+                "classtweaker-carried-unmodified: the 80610-byte, 408-directive classtweaker is shipped byte-for-byte from the upstream jar (the jar entry and the source-tree copy are identical), and all 408 directives resolve against the deployed host (javap sweep, 0 missing). It is listed under classTweakerCompile as well, because the module's non-mixin sources call members that exist only through it."
+            ]
+        }
+    }
+}

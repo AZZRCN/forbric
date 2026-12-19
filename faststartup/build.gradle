@@ -1,0 +1,145 @@
+plugins {
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+
+version = '0.1.0'
+group = 'dev.faststartup'
+
+// A standalone NeoForge client/server mod. It deliberately has NO dependency on
+// anything under platform/ or forbric/: it must be installable next to a stock
+// NeoForge 26.2 client with no Forbric host present. Everything below is either
+// the NeoForge API or the JDK.
+neoForge {
+    version = project.neoforge_version
+
+    runs {
+        client {
+            client()
+        }
+    }
+
+    mods {
+        faststartup {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+tasks.named('processResources', ProcessResources) {
+    var replaceProperties = [
+            mod_version: project.version
+    ]
+    inputs.properties(replaceProperties)
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand(replaceProperties)
+    }
+}
+
+// Offline proof of the warm/prefetch/pool/cds logic. It never loads a Minecraft
+// class: the class-warming proof compiles a throw-away canary with a static
+// initialiser and shows Class.forName(name, false, loader) does not run it.
+tasks.register('selfTest', JavaExec) {
+    group = 'verification'
+    description = 'Run the class-warming/prefetch/pool/CDS self-test without a game.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'dev.faststartup.selftest.SelfTest'
+    javaLauncher = javaToolchains.launcherFor {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+// Print the same CDS plan the in-game /faststartup cds command prints, without
+// starting a game. Used by the README reproduction section.
+tasks.register('cdsPlan', JavaExec) {
+    group = 'verification'
+    description = 'Print the AppCDS generate/use command lines for this JVM.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'dev.faststartup.cds.CdsPlanMain'
+    javaLauncher = javaToolchains.launcherFor {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+// Measurement only: count from -Xlog:class+load how many candidate classes
+// were still loaded cold after the warm phase ended. Never loads a game class.
+//   gradlew coldLoadReport -Pxlog=<file> -PwarmEndMs=<n> -PgameJar=<jar> -PmodsDir=<dir>
+tasks.register('coldLoadReport', JavaExec) {
+    group = 'verification'
+    description = 'Count cold candidate loads after the warm phase from an -Xlog:class+load file.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'dev.faststartup.selftest.ColdLoadReport'
+    javaLauncher = javaToolchains.launcherFor {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+    args = [
+            (project.findProperty('xlog') ?: ''),
+            (project.findProperty('warmEndMs') ?: '0'),
+            (project.findProperty('gameJar') ?: ''),
+            (project.findProperty('modsDir') ?: ''),
+            'true'
+    ]
+}
+
+// Offline rehearsal of the real warm phase against the real game jar: reads the
+// classpath from a launch-command.txt, warms through a URLClassLoader, then
+// forces the canary initialiser as the positive control. Not a game launch.
+//   gradlew warmProbe -PlaunchCommand=<file> -PmodsDir=<dir> [-Pcap] [-PbudgetMs] [-Pthreads]
+tasks.register('warmProbe', JavaExec) {
+    group = 'verification'
+    description = 'Warm the real candidate list offline through the real classpath.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'dev.faststartup.selftest.WarmProbe'
+    javaLauncher = javaToolchains.launcherFor {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+    args = [
+            (project.findProperty('launchCommand') ?: ''),
+            (project.findProperty('modsDir') ?: ''),
+            (project.findProperty('cap') ?: '6000'),
+            (project.findProperty('budgetMs') ?: '3000'),
+            (project.findProperty('threads') ?: '4'),
+            (project.findProperty('selfJar') ?: '')
+    ]
+}
+
+// Discovery denominator without a game: what the candidate list would contain
+// for a real game jar + mods directory.
+//   gradlew discoveryProbe -PgameJar=<jar> -PmodsDir=<dir>
+tasks.register('discoveryProbe', JavaExec) {
+    group = 'verification'
+    description = 'Print candidate counts/ordering for a game jar and mods dir, no game.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'dev.faststartup.selftest.DiscoveryProbe'
+    javaLauncher = javaToolchains.launcherFor {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+    args = [
+            (project.findProperty('gameJar') ?: ''),
+            (project.findProperty('modsDir') ?: ''),
+            'true'
+    ]
+}
+
+tasks.named('check') {
+    dependsOn 'selfTest'
+}
+
+jar {
+    archiveBaseName = 'faststartup'
+    manifest {
+        attributes(
+                'Implementation-Title': 'FastStartup',
+                'Implementation-Version': project.version,
+                'Specification-Version': '26.2')
+    }
+}

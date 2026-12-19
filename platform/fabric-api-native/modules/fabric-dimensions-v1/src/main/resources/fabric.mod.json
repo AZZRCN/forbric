@@ -1,0 +1,48 @@
+{
+    "schemaVersion":  1,
+    "id":  "fabric-dimensions-v1",
+    "name":  "Fabric Dimensions API (v1) (Forbric native)",
+    "version":  "5.1.12+515ac5339e",
+    "license":  "Apache-2.0",
+    "icon":  "assets/fabric-dimensions-v1/icon.png",
+    "contact":  {
+                    "homepage":  "https://fabricmc.net",
+                    "irc":  "irc://irc.esper.net:6667/fabric",
+                    "issues":  "https://github.com/FabricMC/fabric/issues",
+                    "sources":  "https://github.com/FabricMC/fabric"
+                },
+    "authors":  [
+                    "FabricMC"
+                ],
+    "entrypoints":  {
+                        "main":  [
+                                     "net.fabricmc.fabric.impl.dimension.DimensionModificationImpl"
+                                 ]
+                    },
+    "depends":  {
+                    "fabricloader":  "\u003e=0.18.4",
+                    "minecraft":  "\u003e=1.16-rc.3",
+                    "fabric-api-base":  "*"
+                },
+    "description":  "Fabric Dimension API. Native Forbric reimplementation: upstream\u0027s thirteen sources, four of its seven mixins, and its modern fail-soft level-stem codec path; the legacy DataFixer schema half is refused by name - see custom.forbric:native.not-reproduced.",
+    "mixins":  [
+                   "fabric-dimensions-v1.mixins.json"
+               ],
+    "custom":  {
+                   "fabric-api:module-lifecycle":  "stable",
+                   "forbric:native":  {
+                                          "implementation":  "forbric-native-1.0.0",
+                                          "stands-in-for":  "fabric-dimensions-v1:5.1.12+515ac5339e",
+                                          "bundle":  "0.161.0+26.2",
+                                          "source-sha256":  "B09397E9BBDCB8BD5CC1384400AE4DC7076A858D42CE39DEF2D0D326BE13D56C",
+                                          "mixins":  "FOUR of upstream\u0027s seven classes, deliberately. Kept: WorldDimensionsMixin (the modern fail-soft level-stem codec plus the stability relaxation for modded dimensions), DimensionTypeAccessor, MappedRegistryAccessor and RegistryAccessImmutableRegistryAccessMixin. Removed: V2832Mixin, TaggedChoiceMixin and TaggedChoiceTaggedChoiceTypeMixin - see not-reproduced. Upstream\u0027s config was otherwise unchanged, and the four kept classes still carry requireAnnotations/defaultRequire 1.",
+                                          "divergences":  [
+                                                              "removed-mixin-v2832: V2832Mixin is not shipped. Its only job was to mark the tagged choice built inside the V2832 schema as fail-soft, which is meaningless without the two DFU mixins it depends on. Keeping it would have converted a missing feature into a startup crash: measured 2026-10-24, the ClassCastException in redirectTaggedChoiceLazy is thrown from DataFixers\u0027 static initialiser, so the failure mode is \u0027server will not start\u0027, not \u0027feature missing\u0027.",
+                                                              "modern-fail-soft-verified-not-assumed: the half that WAS kept is behaviourally proven, not merely applied. The testmod\u0027s DimensionsDrive encodes the live WorldDimensions, injects an undecodable level-stem entry, and parses it back through WorldDimensions.CODEC with RegistryOps: the run reports \u0027parse SUCCEEDED - surviving dimensions=3 unknownKeyKept=false\u0027. Vanilla\u0027s UnboundedMapCodec fails the whole decode in that situation, so success is the discriminator. Note the probe uses RegistryOps, not JsonOps: plain JsonOps refuses to resolve the biome and dimension-type references inside LevelStem (\u0027Can\u0027t access registry ... worldgen/biome\u0027), which is itself a measurement recorded in the drive\u0027s source.",
+                                                              "entrypoint-side-effect: DimensionModificationImpl registers ServerLifecycleEvents.SERVER_STARTING and calls finalizeWorldGen, which casts the server\u0027s RegistryAccess to DimensionModificationMarker - an interface this module injects via RegistryAccessImmutableRegistryAccessMixin. If that injection ever silently stopped, the cast would throw at server start rather than degrade quietly, which is the property we want from it.",
+                                                              "dimensions.datafixer-tagged-choice-fail-soft: the legacy half of upstream\u0027s fail-soft work. Upstream makes DataFixerUpper\u0027s TaggedChoice (and its TaggedChoiceType) carry a fail-soft flag, marks the tagged choice created inside Minecraft\u0027s V2832 datafixer schema, and then lets TaggedChoiceType.getMapCodec answer Codec.PASSTHROUGH for an unknown key. On this host that is unreachable and the reason is measured: the ClassCastException that killed the 2026-10-08 run and the 2026-10-24 feasibility run says the DFU type is \u0027in unnamed module of loader \u0027app\u0027\u0027 - DataFixerUpper is a LIBRARY on the system class path, loaded by the JDK app class loader, and it therefore never passes through Mixin\u0027s transforming class loader. The two DFU mixins are never requested at all (not \u0027apply and fail\u0027 - never requested), and V2832Mixin, which IS transformable, then cast an un-injected object and killed DataFixers\u0027 static initialiser, taking the whole server with it. TaggedChoice is final, so an interface cannot be supplied by a wrapper either. Removing those three classes is what makes the server start (measured 2026-10-24: NATIVE-FABRIC-E2E FAIL -\u003e PASS across exactly that change). WHAT IS LOST, named precisely: upgrading a level.dat written by an old version whose schema passes through V2832, where a dimension\u0027s generator type comes from a mod that is no longer installed, will hard-fail the datafixer instead of being carried through untouched.",
+                                                              "dimensions.modded-stability-rollback-boundary: WorldDimensionsMixin.checkStability consults the ScopedValue registry that WorldDimensionsMixin.bake binds, so the relaxation only applies inside bake\u0027s call. A caller that reaches checkStability outside that scope gets vanilla\u0027s lifecycle answer. This is upstream\u0027s own shape, not a host divergence, and it is listed so the boundary is written down rather than discovered later."
+                                                          ]
+                                      }
+               }
+}

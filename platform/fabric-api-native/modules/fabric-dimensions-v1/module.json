@@ -1,0 +1,24 @@
+{
+  "schema": "forbric-native-module/1",
+  "release": 25,
+  "releaseWhy": "25, MEASURED and non-negotiable: WorldDimensionsMixin.java:47 uses java.lang.ScopedValue, which is a PREVIEW API in 21/22 and FINAL in 25. javac at any lower release rejects it, so 25 is the floor - the same fact probe/evidence/P4-DIMENSIONS-REFUSAL-2026-10-08.md section 1 recorded. Upstream's mixin config declares compatibilityLevel JAVA_25, which happens to agree here for once.",
+  "dependsOn": [
+    "fabric-api-base",
+    "fabric-lifecycle-events-v1"
+  ],
+  "dependsWhy": "Upstream's own edge, from fabric-dimensions-v1/build.gradle moduleDependencies(project, ['fabric-api-base', 'fabric-lifecycle-events-v1']). Both are implemented in this tree. The lifecycle edge is load-bearing: DimensionEvents is expressed on ServerLifecycleEvents, and a build that dropped it would compile against a tree that cannot deliver the events this module registers for.",
+  "compileClasspath": [
+    {
+      "group": "net.fabricmc",
+      "artifact": "sponge-mixin",
+      "version": "0.17.3+mixin.0.8.7",
+      "why": "Upstream's own mixin config is shipped verbatim (7 classes), so the module needs @Mixin, @Shadow, @Inject, @At, @Accessor, @WrapMethod and the callback types. Same artefact the game already loads."
+    },
+    {
+      "group": "io.github.llamalad7",
+      "artifact": "mixinextras-neoforge",
+      "version": "0.5.4",
+      "why": "The sources use @WrapMethod (WorldDimensionsMixin), which is a MixinExtras injector. Same artefact and version the game loads."
+    }
+  ]
+}

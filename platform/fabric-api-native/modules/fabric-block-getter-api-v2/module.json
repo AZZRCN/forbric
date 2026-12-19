@@ -1,0 +1,25 @@
+{
+  "schema": "forbric-native-module/1",
+  "release": 21,
+  "releaseWhy": "MEASURED, not defaulted. This module's eleven upstream sources were compiled at release 21 with the deployed class path and produced no diagnostic, which is the whole claim: nothing in them needs a newer source level. The two features that forced 25 elsewhere in this tree are both ABSENT here, and their absence is checkable rather than asserted - `grep -c ScopedValue` over this module's sources is 0 (upstream's block-getter module carries no render context), and `grep -c '_'` finds no unnamed variable (JEP 456, a Java 22 feature). Keeping 21 is the deliberate choice, not a copied one: this is guest code, and a module that can run on a Java 21 VM must not require a newer one. The deployed host is Java 25 (minecraft-patched-26.2.0.88.jar's MinecraftServer.class is major 69), so a class file at major 65 is strictly more readable than the host it runs on.",
+  "dependsOn": [],
+  "dependsWhy": "Declared rather than discovered, and the answer is that this module has NO native module dependency. Upstream's fabric.mod.json declares exactly one dependency and it is not a Fabric API module: `fabricloader: >=0.18.4`, which on this host is the shim, always present. Measured: a scan of every `net.fabricmc.fabric.api.*` import across this module's eleven sources finds only types this module itself publishes (net.fabricmc.fabric.api.blockgetter.v2.FabricBlockGetter and RenderDataBlockEntity) - no Event, no EventFactory, no TriState, nothing from fabric-api-base. Declaring a dependency that no source names would widen the module closure without widening the code, and the closure check exists to make that kind of claim fail rather than pass.",
+  "classTweakerCompile": {
+    "resource": "src/main/resources/fabric-block-getter-api-v2.classtweaker",
+    "why": "MEASURED, and this module cannot be built without it. Upstream's class tweaker is two `transitive-inject-interface` lines - BlockGetter += FabricBlockGetter and BlockEntity += RenderDataBlockEntity - and four of this module's own files are written against a Minecraft in which those injections have already happened: LevelReaderMixin declares `@Override default boolean hasBiomes()` and `@Override default Holder<Biome> getBiomeFabric(BlockPos)` on `interface ... extends BlockAndLightGetter`, where the only source of those two members is FabricBlockGetter arriving through BlockGetter; MovingBlockRenderStateMixin and RenderSectionRegionMixin do the same from the client BlockAndTintGetter; and RenderRegionCacheMixin calls `entry.getValue().getRenderData()` on a receiver whose static type is the DEPLOYED BlockEntity, which has no such method until RenderDataBlockEntity is injected. Without the overlay javac rejects those as 'method does not override or implement a method from a supertype' and 'cannot find symbol', naming the call sites and never the missing injection. The transformation is not invented here: it is the same one Forbric already applies at RUNTIME (dev.forbric.bootstrap.InterfaceInjectionIndex, run by InterfaceInjectionProcessor before Mixin), applied to the compile-time view, so the source that compiles is the source that runs. The overlay is derived on every build from THIS file and the deployed patched Minecraft jar, is placed first on this module's compile class path, and is shared with no other module. There are NO conflicting default methods to resolve: `ClassTweakerOverlay` reports 'resolving 0 conflicting default method(s)' for this module, because FabricBlockGetter's three methods and RenderDataBlockEntity's one are names NeoForge does not declare on any of these targets - measured against the deployed jars rather than eyeballed."
+  },
+  "compileClasspath": [
+    {
+      "group": "net.fabricmc",
+      "artifact": "sponge-mixin",
+      "version": "0.17.3+mixin.0.8.7",
+      "why": "A module's OWN choice: this module ships upstream's six mixins (three common, three client), so it needs org.spongepowered.asm.mixin.Mixin, @Shadow, @Final, @Unique and the classic injection annotations (@Inject, @At, CallbackInfoReturnable) to compile. Proven rather than assumed: javac fails with 'package org.spongepowered.asm.mixin does not exist' before this entry exists."
+    },
+    {
+      "group": "io.github.llamalad7",
+      "artifact": "mixinextras-neoforge",
+      "version": "0.5.4",
+      "why": "A module's OWN choice, and it is upstream's own choice: upstream's RenderRegionCacheMixin cannot be expressed with classic Mixin at all - it carries one render-data map across two separate @Inject points with `@Share(\"dataMap\") LocalRef<Long2ObjectOpenHashMap<Object>>` and reads three locals of the target method by NAME with `@Local(name = \"regionSectionX\")` (and Y, Z), none of which a @Redirect or a CallbackInfo can reach. Measured: javac fails with 'package com.llamalad7.mixinextras.sugar does not exist' before this entry exists. It is the same artifact the game already loads (FML resolves mixinextras.neoforge 0.5.4)."
+    }
+  ]
+}

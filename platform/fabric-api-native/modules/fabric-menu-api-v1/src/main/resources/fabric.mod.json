@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "id": "fabric-menu-api-v1",
+  "name": "Fabric Menu API (v1) (Forbric native)",
+  "version": "2.0.17+086d547a9e",
+  "environment": "*",
+  "license": "Apache-2.0",
+  "icon": "assets/fabric-menu-api-v1/icon.png",
+  "authors": [
+    "FabricMC"
+  ],
+  "entrypoints": {
+    "main": [
+      "net.fabricmc.fabric.impl.menu.NativeBootstrap"
+    ],
+    "client": [
+      "net.fabricmc.fabric.impl.menu.client.ClientNetworking"
+    ]
+  },
+  "mixins": [
+    "fabric-menu-api-v1.mixins.json"
+  ],
+  "accessWidener": "fabric-menu-api-v1.classtweaker",
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "fabric-api-base": "*",
+    "fabric-networking-api-v1": "*",
+    "fabric-registry-sync-v0": "*"
+  },
+  "description": "Hooks and extensions for creating menus. Native Forbric reimplementation: the API types and the wire format are upstream's, the host integration is written against NeoForge 26.2's real signatures, and custom.forbric:native records by name every semantic that could not be reproduced.",
+  "custom": {
+    "fabric-api:module-lifecycle": "stable",
+    "forbric:native": {
+      "implementation": "forbric-native-1.0.0",
+      "stands-in-for": "fabric-menu-api-v1:2.0.17+086d547a9e",
+      "bundle": "0.161.0+26.2",
+      "source-sha256": "6F1B81C71BDF4E5FC2FB2485F127D537FD1D6EC8FA2AD507E773310F1CFE7161",
+      "api-package": "net.fabricmc.fabric.api.menu.v1: ExtendedMenuProvider, ExtendedMenuType (+ExtendedFactory), FabricMenuProvider. Copied from the read-only upstream clone E:\\forbric\\fabric-api, which is at exactly tag 0.161.0+26.2 (commit 6a8ed6bc5a15a01cd6979998fc950f32a67010dc, gradle.properties fabric-menu-api-v1-version=2.0.17), so they are verbatim rather than decompiled; the deployed jar's SHA-256 in api-surface.txt is what ContractCheck compares the compiled result against.",
+      "source-version-check": "The clone is at the same tag the deployed bundle was built from, and the module version there (2.0.17) is the version inside fabric-menu-api-v1-2.0.17+086d547a9e.jar, extracted from probe/analysis/fapi-bundle/fabric-api-0.161.0+26.2.jar. No network was used.",
+      "api-package-second": "net.fabricmc.fabric.api.event.registry: RegistryEntryAddedCallback. STILL NOT this module's upstream surface - it belongs to fabric-registry-sync-v0 - but as of that module's implementation (7.1.1+c7bd5b8e9e) this module DECLARES it as a dependency and no longer ships a copy. See retired-borrow.",
+      "retired-borrow": "forbric used to borrow fabric-registry-sync-v0:7.1.1's RegistryEntryAddedCallback here: this module shipped three members of it (onEntryAdded, event(Registry), allEntries(Registry, Consumer)) under the key borrowed-from, recording that they were 'not implemented and not claimed to be covered'. fabric-registry-sync-v0 is now implemented, so that copy is DELETED and the dependency is declared instead. The borrow was not merely untidy: it bridged the event onto net.neoforged.neoforge.registries.BaseMappedRegistry.addCallback, whereas the real module drives it from MappedRegistryMixin, and two top-level mod jars claiming net.fabricmc.fabric.api.event.registry are a JPMS split package - dev.forbric.bootstrap.SplitPackagePlan repairs overlaps only WITHIN one mod and its nested jars, so shipping both would have failed the launch with a ResolutionException rather than quietly duplicating a class. The runner's own dependency on the type is unchanged; only the implementation behind it is upstream's now.",
+      "mixins": "TWO mixins, both upstream's, against upstream's two. MenuProviderMixin is the interface injection AND this module's one conflicting-default-method resolution; ServerPlayerMixin carries the two injectors that survive. There is no client mixin config and no client mixin: upstream's own client half (ClientNetworking) is a ClientModInitializer, not a mixin, and the client side of this module is therefore an entrypoint plus the module's own payload receiver.",
+      "access-widener": "fabric-menu-api-v1.classtweaker, upstream's own, unchanged. Every line is kept deliberately, including the two that mark already-public members (MenuScreens$ScreenConstructor, MenuType's constructor): they are upstream's, an excess accessibility grant changes no answer, and dropping one would make this module's classtweaker differ from the deployed upstream jar's for no measured reason. MenuScreens.getConstructor is made public by it but this module does not call it - the deployed method is private, so ClientNetworking uses the host's public MenuScreens.getScreenFactory, which is the same lookup through the same private method.",
+      "not-reproduced": [],
+      "not-reproduced-methods": [],
+      "why-there-are-no-refusals": "Both of upstream's lost hook mechanisms were found on the host with the same name category, the same concept and the same moment, so this module refuses nothing. (1) Upstream's @Redirect of ServerPlayer.closeContainer in openMenu is OBSOLETED: the deployed two-argument openMenu already asks MenuProvider.shouldTriggerClientSideContainerClosingOnOpen() and then chooses closeContainer() or doCloseContainer() itself (javap -c, offsets 8-38), which is the same question at the same moment as Fabric's shouldCloseCurrentScreen(); MenuProviderMixin makes the host ask Fabric's. Retargeting the redirect there would ask the same question twice. (2) Upstream's two injectors on ServerGamePacketListenerImpl.send are REPRODUCED by moving them one overload up, onto the openMenu(MenuProvider, Consumer) method the deployed one-argument openMenu forwards to. Both facts are measured against the deployed bytecode in probe/evidence/menu-api-deployed-callsites-20261006.txt.",
+      "guard": "net.fabricmc.fabric.impl.menu.NativeBootstrap.verifyBridgesArmed(), called from install(). The two rules whose violation would be silent are (i) the interface really is implemented - if the class tweaker's transitive-inject-interface MenuProvider FabricMenuProvider did not take effect, a mod's 'provider instanceof FabricMenuProvider' is simply false and its shouldCloseCurrentScreen() override is never consulted - and (ii) the concrete declaration on the target really is the one that resolves this module's conflicting default methods, so MenuProvider.shouldTriggerClientSideContainerClosingOnOpen() is declared by MenuProvider itself rather than inherited from NeoForge's IMenuProviderExtension, AND a call to it on a plain MenuProvider does not throw IncompatibleClassChangeError, AND a provider that returns false from Fabric's method is observed to answer false through the host's method. A failure throws IllegalStateException named FORBRIC-MENU-BRIDGE-NOT-ARMED out of the module's main entrypoint. FALSIFIED: see probe/evidence/NATIVE-FABRIC-API-MODULES-MENU-2026-10-06.md.",
+      "divergences-reported-at-runtime": [],
+      "runtime-divergences-not-event-constants": [
+        "registry-entry-added-event-late: RegistryEntryAddedCallback.event(registry) fires only for entries measured after it is first called. Mechanism, corrected now that the type is fabric-registry-sync-v0's own: the event is created by that module's MappedRegistryMixin at RETURN of MappedRegistry's constructor and fired at RETURN of register, so it can only see registrations made after the Event exists AND after a listener is registered on it - and neither exists before the first call to event(registry). Forbric runs a main entrypoint at P09 while NeoForge's own RegisterEvent - where mods add their static registry entries - is P08, so this module's forEachEntry, which walks the registry and then registers the callback, can never observe a P08 addition. Nothing this module does depends on that: the codec table cyclopscore reads directly is filled from the registry walk, not from the callback, and RegistryEntryAddedCallback.allEntries does the same walk. A mod that instead expected to observe a P08 registration would miss it, and that is stated here rather than approximated. Measured in game: menu-api.registry-entry-added-callback. It is not an event constant, so it is listed in this array rather than in divergences-reported-at-runtime, which ContractCheck requires to name a public field of a class in this module's packages.",
+        "open-screen-needs-the-plain-packet-suppressed: for an ExtendedMenuProvider the module suppresses the host's plain ClientboundOpenScreenPacket and sends fabric-menu-api-v1:open_screen after the host method returns. It does NOT touch the host's AdvancedOpenScreenPayload branch, because that branch is a mod using the HOST's facility and the host's packet is that mod's answer. Measured from the deployed bytecode: the plain send is at offset 171 and is reached only when the data writer produced zero bytes; the advanced send is at offset 140."
+      ]
+    }
+  }
+}

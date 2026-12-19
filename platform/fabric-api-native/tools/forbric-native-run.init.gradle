@@ -1,0 +1,63 @@
+// Gradle init script: point ONE of a project's NeoForge run configurations at a game directory of
+// our choosing, without editing that project's build.gradle.
+//
+// Why an init script and not a build.gradle change: the platform project belongs to another
+// workstream, and editing its build files while three workstreams are building would be a
+// gratuitous way to break someone. An init script is per-invocation, is not committed, and cannot
+// change the default behaviour of anyone else's build.
+//
+// Why it is needed at all: FML takes its game directory from the `--gameDir` PROGRAM argument
+// (verified from the deployed fancymodloader 11.0.16: `net.neoforged.fml.startup.Entrypoint`
+// -> `getGameDir(String[])` -> `getArg(args, "gameDir", ...)`, then requires the directory to
+// exist), and moddevgradle sets that argument from `RunModel.gameDirectory`. The repository's
+// rule is that each workstream uses its own game directory, and a shared run/ has corrupted two
+// workstreams already.
+//
+// Usage:
+//   gradlew --init-script <this> -Pforbric.native.run=server -Pforbric.native.gameDir=... runServer
+//
+// Both properties must be present or the script does nothing, so an accidental application is a
+// no-op rather than a silent retarget of someone's run.
+
+def targetRun = providers.gradleProperty('forbric.native.run').orNull
+def targetDir = providers.gradleProperty('forbric.native.gameDir').orNull
+
+if (targetRun == null || targetDir == null) {
+    logger.lifecycle("[forbric-native] init script present but no target requested; nothing changed")
+    return
+}
+
+gradle.projectsEvaluated {
+    rootProject.allprojects { p ->
+        def ext = p.extensions.findByName('neoForge')
+        if (ext == null) {
+            return
+        }
+        def run = ext.runs.findByName(targetRun)
+        if (run == null) {
+            return
+        }
+
+        def dir = new File(targetDir)
+        if (!dir.isDirectory() && !dir.mkdirs()) {
+            throw new GradleException("[forbric-native] cannot create game directory " + dir)
+        }
+
+        run.gameDirectory.set(dir)
+        logger.lifecycle("[forbric-native] run '" + targetRun + "' gameDirectory -> " + dir)
+
+        // JVM-argument passthrough, added 2026-10-24 while diagnosing the lithium mixin failure.
+        // Without it there is no way to turn on mixin's own diagnostics (-Dmixin.debug.verbose=true) for a
+        // run, which means every mixin question has to be answered by guessing from a stack trace.
+        //   gradlew ... -Pforbric.native.jvmArgs="-Dmixin.debug.verbose=true;-Dmixin.debug.export=true"
+        // The separator is ';' (or a newline), because a comma would be split by Gradle itself.
+        def rawArgs = p.findProperty('forbric.native.jvmArgs')
+        if (rawArgs != null && !rawArgs.trim().isEmpty()) {
+            def parts = rawArgs.split(/\s*[;\n]\s*/).findAll { it != null && !it.trim().isEmpty() }
+            parts.each { a ->
+                run.jvmArguments.add(a.trim())
+                logger.lifecycle("[forbric-native] run '" + targetRun + "' += jvmArg " + a.trim())
+            }
+        }
+    }
+}

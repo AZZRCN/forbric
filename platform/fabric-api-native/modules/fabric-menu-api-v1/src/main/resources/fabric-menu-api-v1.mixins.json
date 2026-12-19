@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "package": "net.fabricmc.fabric.mixin.menu",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "MenuProviderMixin",
+    "PlayerMixin",
+    "ServerPlayerMixin",
+    "SimpleMenuProviderMixin"
+  ],
+  "client": [
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

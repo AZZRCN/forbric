@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "package": "net.fabricmc.fabric.mixin.networking.play",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "ServerPlayListenerInit"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

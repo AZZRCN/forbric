@@ -1,0 +1,21 @@
+{
+  "schema": "forbric-native-module/1",
+  "release": 25,
+  "releaseWhy": "MEASURED, and this module cannot be built below it. java.lang.ScopedValue is the module's own mechanism, not an incidental import: FluidRenderingImpl carries `CURRENT_DEFAULT_RENDERER` and `IS_RENDERING_VANILLA_DEFAULT` as ScopedValue instances and drives both with `ScopedValue.where(...).run(...)` - one for the DefaultRenderer a handler asks for, one as the re-entrancy flag that stops FluidRenderer.tesselate calling itself forever. ScopedValue was a PREVIEW API in 21-24 and became final only in Java 25 (JEP 506); javac says so by name: at release 21 the build fails with 'ScopedValue is a preview API and is disabled by default (use --enable-preview to enable preview APIs)' in FluidRenderingImpl.java. The alternative, --enable-preview, would make the module unloadable by a non-preview VM - strictly worse, and it would also be a lie about the host floor. 25 is not an escalation over the host: this module's own stand-in artefact, fabric-rendering-fluids-v1-6.0.4+06488ac19e.jar, ships class files at major 69 and the deployed minecraft-patched-26.2.0.88.jar is major 69, so this module's class files are no less readable than either.",
+  "dependsOn": [],
+  "dependsWhy": "Declared rather than discovered. Upstream's fabric.mod.json declares `fabric-api-base: *` besides fabricloader, and the honest measurement is that NOTHING in this module names a type from it: a scan of every `net.fabricmc.fabric.api.*` import across the module's seven sources finds only the four types this module itself publishes (FluidRenderHandler, FluidRendering, FluidRendering$DefaultRenderer, FluidRenderingRegistry). fabric-api-base is where Fabric's Event/EventFactory/TriState live and this module uses none of them - it is a registry and a ScopedValue, not an event. Declaring it would widen the module closure on a claim the code does not make, and the closure check exists to make that fail rather than pass. Upstream's `>=2.0.0` version bound on this module, which Sodium's metadata repeats, is about the module's own API version and is recorded in api-surface.txt and in this module's fabric.mod.json, not expressed as a native dependency edge.",
+  "compileClasspath": [
+    {
+      "group": "net.fabricmc",
+      "artifact": "sponge-mixin",
+      "version": "0.17.3+mixin.0.8.7",
+      "why": "A module's OWN choice: this module ships both of upstream's client mixins, so it needs org.spongepowered.asm.mixin.Mixin, @Mixin, @Inject and @At to compile. Proven rather than assumed: javac fails with 'package org.spongepowered.asm.mixin does not exist' before this entry exists."
+    },
+    {
+      "group": "io.github.llamalad7",
+      "artifact": "mixinextras-neoforge",
+      "version": "0.5.4",
+      "why": "A module's OWN choice, and it is upstream's own choice: FluidStateModelSetMixin is a MixinExtras `@WrapMethod` - it must see the host's own return value before splicing this module's registered models into it, which no classic injector can do - and FluidRendererMixin's overlay bridge is a MixinExtras `@WrapOperation` over the host's BlockState.shouldDisplayFluidOverlay call. The upstream expression injector that this wrap replaces needed mixinextras too. Measured: javac fails with 'package com.llamalad7.mixinextras.injector.wrapmethod does not exist' before this entry exists. It is the same artifact the game already loads (FML resolves mixinextras.neoforge 0.5.4)."
+    }
+  ]
+}

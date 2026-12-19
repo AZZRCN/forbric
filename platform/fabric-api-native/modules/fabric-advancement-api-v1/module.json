@@ -1,0 +1,24 @@
+{
+  "schema": "forbric-native-module/1",
+  "release": 25,
+  "releaseWhy": "MEASURED from the artefact, not copied from a neighbour. Upstream's own mixin config declares \"compatibilityLevel\": \"JAVA_25\", and the upstream jar's class files are major 69 - the same reading that set every other module in this tree to 25. Compiling at 25 means this module's classes are no less readable than the artefact they stand in for.",
+  "dependsOn": [
+    "fabric-api-base",
+    "fabric-resource-loader-v1"
+  ],
+  "dependsWhy": "The two modules upstream's build.gradle names in moduleDependencies, and both are implemented in this tree and present in api-surface.txt. Upstream's fabric.mod.json declares exactly the same two under their Fabric ids, so the gradle file and the manifest agree here - unlike fabric-debug-api-v1, where the manifest declared more, and fabric-dimensions-v1, where it declared less.",
+  "compileClasspath": [
+    {
+      "group": "net.fabricmc",
+      "artifact": "sponge-mixin",
+      "version": "0.17.3+mixin.0.8.7",
+      "why": "Four of the nine sources are mixin classes - @Mixin four times, @Inject three, @Shadow seven and @Unique four - all from org.spongepowered.asm.mixin. It is the same jar Forbric's bootstrap and Mixin service already ship."
+    },
+    {
+      "group": "io.github.llamalad7",
+      "artifact": "mixinextras-neoforge",
+      "version": "0.5.4",
+      "why": "MEASURED, and this module needs more of it than any other in the tree: @ModifyExpressionValue once, @WrapOperation once, @ModifyReceiver once and @Local once, plus six imports under com.llamalad7.mixinextras.injector and one under com.llamalad7.mixinextras.sugar. The config declares no mixinextras block, so the metadata would NOT have told us; the annotation census did."
+    }
+  ]
+}

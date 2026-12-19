@@ -1,0 +1,53 @@
+{
+    "schemaVersion":  1,
+    "id":  "fabric-debug-api-v1",
+    "name":  "Fabric Debug API (v1)",
+    "version":  "1.0.2+c792624d9e",
+    "environment":  "*",
+    "license":  "Apache-2.0",
+    "icon":  "assets/fabric-debug-api-v1/icon.png",
+    "contact":  {
+                    "homepage":  "https://fabricmc.net",
+                    "irc":  "irc://irc.esper.net:6667/fabric",
+                    "issues":  "https://github.com/FabricMC/fabric/issues",
+                    "sources":  "https://github.com/FabricMC/fabric"
+                },
+    "authors":  [
+                    "FabricMC"
+                ],
+    "depends":  {
+                    "fabricloader":  "\u003e=0.18.4",
+                    "fabric-api-base":  "*",
+                    "fabric-registry-sync-v0":  "*"
+                },
+    "description":  "A toolkit for registering and using debug subscriptions and other debug tools Mojang have created.",
+    "mixins":  [
+                   "fabric-debug-api-v1.mixins.json",
+                   {
+                       "config":  "fabric-debug-api-v1.client.mixins.json",
+                       "environment":  "client"
+                   }
+               ],
+    "accessWidener":  "fabric-debug-api-v1.accesswidener",
+    "custom":  {
+                   "fabric-api:module-lifecycle":  "stable",
+                   "forbric:native":  {
+                                          "implementation":  "forbric-native-1.0.0",
+                                          "stands-in-for":  "fabric-debug-api-v1:1.0.2+c792624d9e",
+                                          "bundle":  "0.161.0+26.2",
+                                          "source-sha256":  "6906961485754447AA5CF149FC42E4EAE55F7B977C132D8E9BC98F3A7D22029A",
+                                          "api-package":  "net.fabricmc.fabric.api.debug.v1: DebugValueFactory, EntityDebugSubscriptionRegistry. net.fabricmc.fabric.api.client.debug.v1: ClientDebugSubscriptionRegistry. net.fabricmc.fabric.api.client.debug.v1.renderer: DebugRendererFactory, DebugRendererRegistry. All TWELVE source files are byte-for-byte upstream text, verified by SHA-256 against the read-only upstream clone E:\\forbric\\fabric-api at tag 0.161.0+26.2, and the move is non-trivial because upstream keeps them in TWO source roots - src/main/java (5 files) and src/client/java (7) - while build.ps1 compiles modules\\\u003cmodule\u003e\\src\\main\\java and no other root, so both were merged there with the byte-for-byte check re-run over all seventeen copied files. The upstream jar implemented against is fabric-debug-api-v1-1.0.2+c792624d9e.jar, 26,956 B, extracted from probe/analysis/fapi-bundle/fabric-api-0.161.0+26.2.jar at META-INF/jars/.",
+                                          "class-files":  "FOURTEEN shipped, against upstream\u0027s TWENTY-TWO. Upstream carries fourteen real classes plus eight generated package-info classes, and the difference is exactly those eight generated ones - the same shape fabric-serialization-api-v1 (4), fabric-particles-v1 (6) and fabric-renderer-indigo (7) already record, and the same eight package names this module\u0027s own source roots produce. Measured with the JDK\u0027s jar tool against the upstream jar, not inferred. NOTE, because this field was written wrong first: its first version said TWENTY shipped, which was the upstream total of twenty-two minus a guess, not the fourteen this build actually emits. A manifest that states a count must compute it.",
+                                          "not-reproduced":  [
+
+                                                             ],
+                                          "not-reproduced-methods":  [
+
+                                                                     ],
+                                          "identity":  "Both mixin configs and the access widener are shipped BYTE FOR BYTE, verified by SHA-256 over all seventeen copied files. The access widener is a PLACEHOLDER in upstream too, and that is worth stating rather than passing over: fabric-debug-api-v1.accesswidener is 26 bytes and contains only the header line `accessWidener v1 official`, with no directive at all, so it transforms nothing at run time and this module declares NO classTweakerCompile - there would be nothing for an overlay to do. The compile-time need is covered by MixinExtras instead, which two of the sources import directly.",
+                                          "mixins":  "FOUR mixin classes in TWO configs. fabric-debug-api-v1.mixins.json is the common config and is shipped BYTE FOR BYTE - EntityMixin and ServerDebugSubscribersMixin, required true, defaultRequire 1, compatibilityLevel JAVA_25. fabric-debug-api-v1.client.mixins.json is the CLIENT config and is shipped BYTE FOR BYTE as well - ClientDebugSubscriberMixin and DebugRendererMixin under a client key. Upstream declares the client config in fabric.mod.json as an OBJECT inside the mixins ARRAY ({ \"config\": ..., \"environment\": \"client\" }), not as a bare string, which is the side-scoped form; that array is reproduced exactly as upstream wrote it rather than flattened.",
+                                          "verification":  "BUILD-TIME, and measured rather than claimed: ContractCheck compares this module against the exact upstream jar the ledger names, recomputes that jar SHA-256 (6906961485754447AA5CF149FC42E4EAE55F7B977C132D8E9BC98F3A7D22029A, matched) and covers its public and protected members through the shared coverage check. The build that first shipped it reported 594 classes and 2011 public/protected members across 33 modules, against 589 and 2000 across 32 immediately before. Both mixin configs are required true with injectors.defaultRequire = 1, so a mixin whose target or injector stopped resolving is a launch abort rather than a silent divergence.",
+                                          "not-yet-verified":  "Stated plainly, because a manifest that lists only what went well is the thing this project discipline exists to prevent. (1) NO BESPOKE RUNTIME GUARD was written for this module - unlike fabric-particles-v1, fabric-sound-api-v1 and a dozen others it ships no NativeBootstrap and prints no named assertion, so nothing measures from inside the game that its two debug-subscription registries actually answer. (2) The client mixin config is declared as an OBJECT inside the mixins array with environment client, which is upsream exact form; whether the loader honours the side-scoped form has not been measured from the mod list, only that the launch succeeds with both configs present. (3) fabric.mod.json declares fabric-registry-sync-v0 and neither the gradle file nor any source references it - recorded because it is upstream own declaration, not because this module was shown to need it."
+                                      }
+               }
+}

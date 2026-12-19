@@ -1,0 +1,183 @@
+# fabric-api-native/api-surface.txt
+# coverage-schema: forbric-api-coverage/1
+# coverage-upstream-members: 3411
+# coverage-provided-members: 3411
+# coverage-refused-members: 0
+# coverage-missing-unrefused: 0
+# coverage-status: PASS
+# coverage-refusal-row: # refusal<TAB>module-id<TAB>binary-class-name<TAB>member-key<TAB>evidence-path
+#
+# The module ledger. The acceptance harness reads this file; a module absent from it is NOT
+# implemented, and the harness says so by name rather than assuming.
+#
+# Column layout (tab separated), one row per implemented module:
+#
+#   id <TAB> upstream-version <TAB> upstream-sha256 <TAB> java-package-prefixes (comma separated)
+#
+# RULES
+#  1. A row is only added once the module's FULL contract is implemented, not when the sample
+#     mods pass. The list of things deliberately not reproduced lives in the module's
+#     fabric.mod.json under custom.forbric:native.not-reproduced, and the acceptance harness
+#     prints it.
+#  2. upstream-version and upstream-sha256 identify the exact deployed jar the implementation
+#     was written against, so a later batch can prove which upstream it followed.
+#  3. The bundle version is recorded once, below.
+#  4. "Full contract" means the compiled surface. Coverage of that surface at RUNTIME is a
+#     separate claim and is recorded per module in probe/evidence/. For
+#     fabric-lifecycle-events-v1 the server half is exercised end-to-end by
+#     probe/run-native-fabric-e2e.ps1; the client half is compiled and ledgered but has not been
+#     run on a live client, and saying otherwise would be exactly the kind of overclaim this
+#     ledger exists to prevent.
+#
+# bundle: 0.161.0+26.2 (fabric-api-0.161.0+26.2.jar)
+# bundle-sha256: (see probe/analysis/BUNDLE_MEASUREMENT.txt for the measured inventory)
+
+fabric-api-base	2.0.4+ece063239c	ED2828C21A41E1DE67438A0740D5F61ECC1C12258ACDB4133938500DE79E78E9	net.fabricmc.fabric.api.event,net.fabricmc.fabric.api.util
+fabric-lifecycle-events-v1	4.1.3+4575b05f9c	1FC939EF019B78F21527FB468C63127218269BD92334B268BF9396A03D140200	net.fabricmc.fabric.api.event.lifecycle.v1,net.fabricmc.fabric.api.client.event.lifecycle.v1
+fabric-events-interaction-v0	5.2.8+515ac5339e	2ADC42C9E1072DEDD0EABCFD9E6A858CBAB451CDFC9BF8FF195F3403ADD7BDA2	net.fabricmc.fabric.api.block,net.fabricmc.fabric.api.entity,net.fabricmc.fabric.api.event.player,net.fabricmc.fabric.api.event.client.player
+fabric-networking-api-v1	6.3.4+2989c6a09e	10B88A11D0C534810BEE2CE10B3E70482200F20BA92F1FA5457CE81B6649B923	net.fabricmc.fabric.api.networking.v1,net.fabricmc.fabric.api.client.networking.v1
+fabric-api-lookup-api-v1	2.0.18+11e1c9a39e	319E6BAD3A47BA64A3DF19E460A029CC21AE23AB47F4703693EDCC0AA0A9906A	net.fabricmc.fabric.api.lookup.v1
+fabric-transfer-api-v1	8.0.13+11dbb7d79e	546E5DC5F364C65A9F1F011D589514B9807059D107FB55FCCC13DD377BF88C26	net.fabricmc.fabric.api.transfer.v1
+fabric-resource-conditions-api-v1	6.1.0+10e9a28b9e	BEDF189C0FC5A1314EFAB58EC1B168F236740DDFCFE54F766AA204A260F369B8	net.fabricmc.fabric.api.resource.conditions.v1
+fabric-item-api-v1	14.5.0+c68f6cbe9e	074DC670B3D862345F3B7823D47AD0B0FA559C04760A353673D7F36C29A4957E	net.fabricmc.fabric.api.item.v1,net.fabricmc.fabric.api.client.item.v1
+fabric-menu-api-v1	2.0.17+086d547a9e	6F1B81C71BDF4E5FC2FB2485F127D537FD1D6EC8FA2AD507E773310F1CFE7161	net.fabricmc.fabric.api.menu.v1
+fabric-renderer-api-v1	14.1.4+2b0d8a229e	CAF1BE7DBC73479618C689D3F2161F500822E4A0EBFFD9B3836641E1874F2B0E	net.fabricmc.fabric.api.client.renderer.v1
+fabric-screen-api-v1	5.2.1+5087f8249e	0BF94CE0587497D3FCA425C5BBD82B22836A77B49F717DDC507B943677F0FA36	net.fabricmc.fabric.api.client.screen.v1
+fabric-rendering-v1	25.3.3+515ac5339e	13F4E84559E2FA7C1220C8AA12B1D6F3B5463692C8C1E8840B7B5E0A057B8A5C	net.fabricmc.fabric.api.client.rendering.v1
+fabric-block-getter-api-v2	2.0.7+ec56b6019e	1DFE5F51DC614910BDF419DAB2AC73C46D10FB7F29CFB21B49263333BB149749	net.fabricmc.fabric.api.blockgetter.v2
+fabric-rendering-fluids-v1	6.0.4+06488ac19e	392935F1E49D5C52E94556046B42566BCC39637274B35C19B4BE79371A69C593	net.fabricmc.fabric.api.client.render.fluid.v1
+fabric-resource-loader-v1	2.0.13+9edec1269e	A0825A89EB44F9BD1AC7E237757ADB230DC31D4202CCF5C638AA22376BEFB738	net.fabricmc.fabric.api.resource.v1
+# The package column below is "-" because this module publishes NO Java package: upstream's own jar
+# carries zero class files and this module is data-only. Its whole surface is the classtweaker its
+# fabric.mod.json names in accessWidener. ContractCheck compares 0 classes against upstream's 0, and
+# its checkTransitiveAccessWidenersSemantics checks the file itself instead. A trailing empty field is
+# NOT usable here: the ledger parser splits on tabs and Java's String.split drops trailing empties, so
+# an empty fourth column would make the row 3 fields long and the row would be skipped in silence.
+fabric-transitive-access-wideners-v1	8.1.4+67c847259e	8D1AA1E30AEBF6ACB255BD93F1FCAC897331068B61CE1CA11F34A4102996210A	-
+fabric-resource-loader-v0	3.3.20+4fc5413f9e	9C62B5B85E903A07542ED4825890AFB70FE533795E791DC6515A9484F8221654	net.fabricmc.fabric.api.resource
+fabric-registry-sync-v0	7.1.1+c7bd5b8e9e	4C0D4B6E81B872AC63396D99EBB45BC83CE955C1234E55D53E744A26CDE4DF9C	net.fabricmc.fabric.api.event.registry
+fabric-entity-events-v1	5.0.5+06488ac19e	D9912622F0AE615EC4DF8AADA79309B0B52DBADE87CF70A7BE21536CFC1FC916	net.fabricmc.fabric.api.entity.event.v1,net.fabricmc.fabric.api.entity.event.v1.effect
+# The row below names 2.0.5+e2bdee789e - the bundle's own build - and NOT the 2.0.5+e2bdee789c that
+# probe/analysis/fapi-jars/ carries from the sodium/iris measurement. The two differ only in the
+# trailing MC-digest character (16,007 B against 16,009 B) and the assessment recorded them as
+# structurally identical, but the ledger names the exact artefact implemented against, so the jar it
+# names lives in this tree's own upstream/ directory and sha256 is checked against it.
+fabric-key-mapping-api-v1	2.0.5+e2bdee789e	66CBF2A36CAA5202E1D9776C0833AEA2DDADF14BFC40053FD2C4685C69272F8F	net.fabricmc.fabric.api.client.keymapping.v1
+#     ledger exists to prevent. For fabric-block-api-v1 the ledger records the COMPILED surface
+#     plus the in-game entrypoint guard; no live game run of this module has been made by this
+#     workstream, and the module says so where it matters.
+fabric-block-api-v1	3.1.0+53515aab9e	74DB9DB9E1315231598C1E6BBABA1F4F8FCB85A329253C4771B6B19A68B28A0C	net.fabricmc.fabric.api.block.v1
+# The package column lists BOTH of this module's published packages, including the client one, and
+# that is deliberate even though the client half is refused. The type is shipped and its whole
+# published member set is verbatim upstream's, so coverage over it is a real claim; what is refused
+# is the ARMING of it (the class-tweaker injection and the client mixin), which is recorded by name
+# in the module's own fabric.mod.json under custom.forbric:native.not-reproduced and client-refusal.
+# Listing only the common package would let a later change to the interface go unnoticed.
+fabric-creative-tab-api-v1	5.0.15+6468574f9e	B126DBAC5CFC4B07568609089C23EAEB1E9DC968E9C04A336E2995A12DF3D7BA	net.fabricmc.fabric.api.creativetab.v1,net.fabricmc.fabric.api.client.creativetab.v1
+# fabric-object-builder-api-v1 records the COMPILED surface plus the in-game entrypoint guard; no live
+# game run of this module has been made by this workstream, and the module says so where it matters.
+# THREE of upstream's fourteen mixins are deleted here and all three are OBSOLETED rather than refused:
+# the two client sign-texture @WrapOperations (their at-target, Identifier.withDefaultNamespace, is
+# present 1x in vanilla and 0x in the patched jar inside each screen's <init>) and
+# AttributeSupplierBuilderAccessor (the host retyped the field it reads from ImmutableMap$Builder to
+# Map, so Mixin's own accessor selector resolves zero times). None of the three is a published member,
+# so the package column below names only what this module actually publishes.
+fabric-object-builder-api-v1	24.1.1+6fcd5f039e	DD335D64EC99B68EE64C661287058E307593A9352E8590205FA2C951E7EBECB5	net.fabricmc.fabric.api.object.builder.v1
+# The row below is the first module whose HOST FACILITY was found rather than refused: NeoForge's
+# RegisterCommandsEvent is a plain net.neoforged.bus.api.Event on NeoForge.EVENT_BUS, posted from
+# EventHooks.onCommandRegister at offset 789 of the deployed Commands.<init> - eighteen bytes before
+# the CommandDispatcher.setConsumer call at offset 799 that upstream's own CommandsMixin injects
+# against. Both published packages are listed even though the client half's refresh method is
+# refused by name, because the types are shipped and coverage over them is a real claim.
+fabric-command-api-v2	3.1.0+00cb03469e	008F9F7A3A4AF755CE8272BA623A20D94EF5CCCA870FCFD37F25BE899A65F64A	net.fabricmc.fabric.api.command.v2,net.fabricmc.fabric.api.client.command.v2
+# The row below names the bundle's own build of this module (14,615 B) and NOT any copy under
+# probe/analysis/fapi-jars/, which holds OLDER builds of the same module ids; the jar it names lives in
+# this tree's own upstream/ directory and sha256 is checked against it.
+fabric-sound-api-v1	2.0.5+11a26f319e	AEB638538FB25E2B442CF2DFA41231DE14600C2E9599DDC57D2BFFA235C4D699	net.fabricmc.fabric.api.client.sound.v1
+# The two package columns below are BOTH listed although the client half is measured only by its
+# config being applied at launch and by ContractCheck reading the shipped class files: the two client
+# types are shipped with their whole published member set verbatim upstream's, so coverage over them
+# is a real claim. What is NOT claimed is that a run has driven their injectors - four of this
+# module's seven injectors need a real player connection, and the module's own guard says so on every
+# run rather than leaving the absence to be read as a pass.
+fabric-message-api-v1	7.0.8+bb2ed3f79e	E28C594DA6E871328C84E5D597D3E99CAC3745ACF23179924E97229AD574D26F	net.fabricmc.fabric.api.message.v1,net.fabricmc.fabric.api.client.message.v1
+# The row below names the bundle's own build of this module (47,238 B, 28 class files) extracted from
+# probe/analysis/fapi-bundle/fabric-api-0.161.0+26.2.jar, NOT any copy under probe/analysis/fapi-jars/.
+# Both published packages are listed. The client half (ClientTags) is shipped with its whole published
+# member set verbatim upstream's and the impl behind it is upstream's too, so coverage over it is a real
+# claim; what is NOT claimed is that a live CLIENT run has driven it - the module's own fabric.mod.json
+# says so, and the run recorded in probe/evidence is a dedicated SERVER run.
+# TWO of upstream's eight mixins are OBSOLETED by the host rather than refused, which is why the module
+# records them under custom.forbric:native.not-reproduced: NeoForge 26.2 already implements tag-entry
+# removal in TagFile/TagLoader (see deployed_patches/net/minecraft/tags/TagFile.java.patch). See also the
+# one KNOWN DIVERGENCE recorded there: the host's removal key is `remove`, Fabric's is `fabric:remove`,
+# and the shipped codec answers to both on DECODE but emits both on ENCODE.
+fabric-tag-api-v1	2.1.4+515ac5339e	8E5EAE826343ACAC61219DE8B0077B2180C35DD34301F32B3BC107EFC8965207	net.fabricmc.fabric.api.tag.v1,net.fabricmc.fabric.api.tag.client.v1
+fabric-game-rule-api-v1	4.0.8+46a6d00c9e	244106CE11032EBA15485C6E84A866AB974707420BAA956D16E87E41914C9896	net.fabricmc.fabric.api.gamerule.v1
+# The row below is the FIRST module in this ledger whose published surface is NOT an
+# net.fabricmc.fabric.api.* package, because upstream has none: fabric-crash-report-info-v1 ships
+# only net.fabricmc.fabric.impl.crash.report.info.* and net.fabricmc.fabric.mixin.crash.report.info.*,
+# and its whole contract is BEHAVIOUR (a "Fabric Mods" line in a crash report's System Details, and a
+# full thread dump in a watchdog crash report). The package column therefore names the ONE package in
+# which upstream ships a class this module reproduces in full - the impl package, holding
+# ThreadPrinting and its javac-generated ThreadPrinting$1 - so that coverage over it is a real,
+# falsifiable claim rather than the empty set. It deliberately does NOT name the mixin package, and
+# that is the honest consequence of an OBSOLETED verdict rather than a gap in this list: upstream's
+# ServerWatchdogMixin is DELETED (MixinScope measures its @ModifyArg as LOST fatal=yes, "at target
+# present 1x in vanilla, 0x in NeoForge-patched Minecraft"; shipping it unmodified would abort the
+# launch), so naming that package would demand a class file this module must not contain. The mixin
+# half is instead measured by the module's own ContractCheck section, CR-CC-1 and CR-CC-5, which
+# compare the shipped mixin list against upstream's own config and re-measure the obsoletion in both
+# directions - a strictly stronger claim than the generic coverage pass would make.
+fabric-crash-report-info-v1	1.0.5+086d547a9e	D8C17E57D942B44B0FB8FBB56BB963B280C9B89FDC5BBFAA12975912BFEA2080	net.fabricmc.fabric.impl.crash.report.info
+
+# Added by the fabric-particles-v1 workstream. The upstream jar was extracted from
+# probe/analysis/fapi-bundle/fabric-api-0.161.0+26.2.jar at META-INF/jars/fabric-particles-v1-5.0.19+d1756aa99e.jar
+# (51,429 B, 41 class files, 2 mixin configs, 1 classtweaker - the measured inventory matches).
+# probe/analysis/fapi-jars/ was NOT read: it holds older builds of the same ids.
+fabric-particles-v1	5.0.19+d1756aa99e	2FB8820EA89D5821D12BAA2C95633098F083A49614BF292001478D80100CC806	net.fabricmc.fabric.api.particle.v1,net.fabricmc.fabric.api.client.particle.v1
+
+# Added by the fabric-serialization-api-v1 workstream. The upstream jar was extracted from
+# probe/analysis/fapi-bundle/fabric-api-0.161.0+26.2.jar at META-INF/jars/fabric-serialization-api-v1-2.0.4+11a26f319e.jar
+# (19,272 B, 10 class files including 4 generated package-info and 2 anonymous,
+#  1 mixin config with 4 mixins, 1 classtweaker with 2 transitive-inject-interface directives).
+fabric-serialization-api-v1	2.0.4+11a26f319e	BFE2D8D7C5B4120DDB0B0598857DEB2FC875D47633C33FFCA8FE394CA5063E0E	net.fabricmc.fabric.api.serialization.v1,net.fabricmc.fabric.api.serialization.v1.value
+fabric-renderer-indigo	9.1.4+2b0d8a229e	EE92B7CF1895F5EABE95ED288AFE531A9B3A941713B340020482B41977115DEA	net.fabricmc.fabric.impl.client.indigo
+fabric-debug-api-v1	1.0.2+c792624d9e	6906961485754447AA5CF149FC42E4EAE55F7B977C132D8E9BC98F3A7D22029A	net.fabricmc.fabric.api.debug.v1,net.fabricmc.fabric.api.client.debug.v1
+fabric-advancement-api-v1	1.0.0+58719a3b9e	221DDBA7FF60AC669394E04EDFAEAE21D60844A2C093EC4929539E20403A6222	net.fabricmc.fabric.api.advancement.v1
+fabric-convention-tags-v2	4.7.1+1f023a9e9e	DDFCE65CAD99011B13A993714F8F07AEB8A964A73DDBD09139C5857152D2313D	net.fabricmc.fabric.api.tag.convention.v2,net.fabricmc.fabric.api.tag
+fabric-permission-api-v1	1.0.5+e442d8d09e	D334FF3AF4E641255D444558E847F68DFB923FCC5D5C5C9CFBD5D25310E3FEFB	net.fabricmc.fabric.api.permission.v1
+
+
+
+# Added 2026-10-23 by the fabric-biome-api-v1 workstream. Upstream jar from the bundle at
+# META-INF/jars/fabric-biome-api-v1-18.0.6+c7bd5b8e9e.jar (76,336 B, 46 class entries, 1 mixin config,
+# 1 classtweaker), extracted to upstream/ so the sha256 above names the exact artefact.
+# The two mixin packages are deliberately NOT listed, the same convention fabric-data-attachment
+# uses: coverage over a mixin package asserts that upstream's mixin classes exist, which MixinScope
+# measures far more directly by resolving their @At targets against the deployed jar.
+
+
+
+
+
+
+fabric-biome-api-v1	18.0.6+c7bd5b8e9e	BE7EB427937567CEBBEBB08921C9BD9108632EF30C3596F0A8CC05401C028311	net.fabricmc.fabric.api.biome.v1,net.fabricmc.fabric.impl.biome,net.fabricmc.fabric.impl.biome.modification
+
+
+fabric-recipe-api-v1	9.0.22+11e1c9a39e	9A3B476FFCE2F9A9C05DCAE50ED8AA5448D23DE746483BFDFF82F534DE95F7DF	net.fabricmc.fabric.api.recipe.v1,net.fabricmc.fabric.api.recipe.v1.ingredient,net.fabricmc.fabric.api.recipe.v1.sync,net.fabricmc.fabric.api.client.recipe.v1.sync,net.fabricmc.fabric.impl.recipe.ingredient,net.fabricmc.fabric.impl.recipe.ingredient.builtin,net.fabricmc.fabric.impl.recipe.ingredient.client,net.fabricmc.fabric.impl.recipe.sync,net.fabricmc.fabric.impl.recipe.sync.client
+
+
+fabric-loot-api-v3	3.0.17+06488ac19e	8BD58904A3582E3CCBE41B533CC7A50B6734EAD684A02E41F6546A93994B6ECD	net.fabricmc.fabric.api.loot.v3
+
+fabric-data-attachment-api-v1	2.2.19+515ac5339e	D4669CB34E150E023018FCA95EBDC0CBB3A829895DF63F6F652D1AE8C62E2840	net.fabricmc.fabric.api.attachment.v1
+
+
+fabric-model-loading-api-v1	8.0.17+c80601bb9e	3FDB571624F6B5CDE0085EFA29E59F95AA828ADE504C93016D13C69EB7605CFF	net.fabricmc.fabric.api.client.model.loading.v1
+
+
+fabric-content-registries-v0	11.3.2+37b1aa249e	1E7AD0DB5CF0CA5FFA505185CCD94FDBC29573ED85CF157A3514EB4F60D7D986	net.fabricmc.fabric.api.registry,net.fabricmc.fabric.api.registry.fluid
+
+fabric-dimensions-v1	5.1.12+515ac5339e	B09397E9BBDCB8BD5CC1384400AE4DC7076A858D42CE39DEF2D0D326BE13D56C	net.fabricmc.fabric.api.dimension.v1
+
+fabric-data-generation-api-v1	25.6.0+c0da0b829e	857C428B1481AF2D29B05A7C0E1840A14FB3FC37E6317E669C43F45F36A9E6FF	net.fabricmc.fabric.api.client.datagen.v1.builder,net.fabricmc.fabric.api.client.datagen.v1.provider,net.fabricmc.fabric.api.datagen.v1,net.fabricmc.fabric.api.datagen.v1.advancement,net.fabricmc.fabric.api.datagen.v1.loot,net.fabricmc.fabric.api.datagen.v1.provider,net.fabricmc.fabric.api.datagen.v1.recipe

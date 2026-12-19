@@ -1,0 +1,41 @@
+{
+  "schema": "forbric-native-module/1",
+  "release": 21,
+  "releaseWhy": "21, MEASURED. Thirty-one sources, all client-side (upstream ships them under src/client/java and its manifest declares environment=client; this build has one source root, so they are compiled here). Read for every construct above 21: no java.lang.ScopedValue, no unnamed variable '_', no foreign-function use, no markdown doc comment; the above-16 constructs are records and instanceof deconstruction patterns, both FINAL in 21. Upstream's mixin config declares compatibilityLevel JAVA_25, which is the Mixin processor level, not a language requirement.",
+  "dependsOn": [
+    "fabric-api-base",
+    "fabric-renderer-api-v1"
+  ],
+  "dependsWhy": "Upstream's own edge: fabric-model-loading-api-v1/build.gradle moduleDependencies(project, ['fabric-api-base', 'fabric-renderer-api-v1']), and both appear in its fabric.mod.json depends. Both are implemented in this tree. The renderer-api edge is load-bearing rather than ceremonial: this module extends the model-loading hooks that fabric-renderer-api-v1's FabricBlockStateModel contract is expressed against, and its own classtweaker injects FabricModelManager into the same ModelManager that renderer-api already transforms.",
+  "compileClasspath": [
+    {
+      "group": "net.fabricmc",
+      "artifact": "sponge-mixin",
+      "version": "0.17.3+mixin.0.8.7",
+      "why": "Upstream's own mixin config is shipped verbatim, so the module needs @Mixin, @Shadow, @Inject, @At, @Accessor and the callback types. Same artefact the game already loads."
+    },
+    {
+      "group": "io.github.llamalad7",
+      "artifact": "mixinextras-neoforge",
+      "version": "0.5.4",
+      "why": "Upstream's own choice, kept because the config is shipped unmodified. Same artefact the game already loads (mixinextras.neoforge 0.5.4)."
+    },
+    {
+      "group": "org.joml",
+      "artifact": "joml",
+      "version": "1.10.8",
+      "why": "MEASURED, not guessed: the first javac of this module failed with 'package org.joml does not exist' at ModelModifier.java:20, SimpleUnbakedExtraModel, WrapperUnbakedItemModel and ModelLoadingEventDispatcher - the module's public API takes and returns org.joml types (Matrix4f/AffineTransformation), so without this jar its own signatures cannot be compiled. Same artefact and version three already-landed client modules declare (fabric-renderer-api-v1, fabric-renderer-indigo, fabric-rendering-v1), and the same one the game loads."
+    },
+    {
+      "group": "com.mojang",
+      "artifact": "logging",
+      "version": "1.7.12",
+      "why": "MEASURED the same way: the first javac failed with 'package com.mojang.logging does not exist' at SimpleUnbakedExtraModel.java:23, which uses com.mojang.logging.LogUtils like the rest of the client code. Same artefact fabric-resource-loader-v1 already declares."
+    }
+  ],
+  "classTweakerCompile": {
+    "resource": "src/main/resources/fabric-model-loading-api-v1.classtweaker",
+    "why": "Upstream's own file, byte-for-byte, two directives. (1) `accessible class net/minecraft/client/resources/model/ModelBakery$ModelBakerImpl` - the module's own mixins and API host objects of this type and read its members, so without the overlay javac reports the nested class is not accessible. (2) `transitive-inject-interface ModelManager FabricModelManager` - the same shape fabric-tag-api-v1 uses: the module casts a ModelManager to FabricModelManager in its own code, which makes the injection a compile-time requirement rather than a runtime hope. Runtime applies the same directives through dev.forbric.bootstrap.InterfaceInjectionIndex before Mixin.",
+    "resolveConflictingDefaults": []
+  }
+}

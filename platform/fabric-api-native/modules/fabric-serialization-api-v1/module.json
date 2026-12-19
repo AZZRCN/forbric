@@ -1,0 +1,15 @@
+{
+  "schema": "forbric-native-module/1",
+  "release": 25,
+  "releaseWhy": "MEASURED, not copied from a neighbour. The upstream jar's own class files are major 69 - read out of net/fabricmc/fabric/api/serialization/v1/MoreCodecs.class and net/fabricmc/fabric/impl/serialization/SpecialCodecs.class, bytes 6 and 7 - and the module's mixin config declares \"compatibilityLevel\": \"JAVA_25\". Upstream's sources also use `var` (SpecialCodecs, for the ByteBuffer copy path). Compiling at 25 means this module's classes are no less readable than the artefact they stand in for, which is the same reason fabric-particles-v1, fabric-screen-api-v1 and fabric-renderer-api-v1 declare it.",
+  "dependsOn": [],
+  "dependsWhy": "NO module dependency, and that is the whole measurement: upstream's fabric.mod.json declares exactly `fabricloader` plus its own access widener, and nothing else. Nothing in these eight sources names another Fabric API module - MoreCodecs and SpecialCodecs use only com.mojang.serialization, the two FabricValue* interfaces use only net.minecraft.world.level.storage, and the four mixins use org.spongepowered.asm.mixin plus this module's own two interfaces. This is the simplest dependency graph of any module in this tree, which is exactly why it was the one taken next.",
+  "compileClasspath": [
+    {
+      "group": "net.fabricmc",
+      "artifact": "sponge-mixin",
+      "version": "0.17.3+mixin.0.8.7",
+      "why": "A module's OWN choice: four of its eight sources are mixin classes and need org.spongepowered.asm.mixin.{Mixin,Shadow,Final} plus org.spongepowered.asm.mixin.injection.callback only if a handler needs it (none here). It is the same jar Forbric's bootstrap and Mixin service already ship. MixinExtras is deliberately NOT declared: these four mixins are @Mixin/@Shadow/@Override only, and a probe for ModifyExpressionValue, WrapOperation, ModifyArg or WrapWithCondition finds zero uses - measured, because fabric-particles-v1 needs it and this module does not."
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+/*
+ * forbric-bootstrap -- the discovery-time IModFileReader that turns a Fabric mod jar
+ * into a first-class FML ModFile.
+ *
+ * This project is deliberately tiny and dependency-free:
+ *   - it links ONLY against the FML SPI (net.neoforged.fancymodloader:loader), the JDK,
+ *     and ASM (which the NeoForge host already resolves for its own class scanner).
+ *   - nothing here may be added to the runtime classpath by hand; the jar is dropped
+ *     into mods/ and FML loads it into its "FML Early Services" URLClassLoader.
+ *
+ * Compile-time dependencies are resolved out of the local Gradle module cache so that
+ * the build works fully offline against the exact artifacts the host already uses.
+ */
+
+plugins {
+    id 'java'
+}
+
+group = 'dev.forbric'
+version = '0.1.0'
+
+java {
+    // The brief pins Java 21 source. Do not raise this without re-checking
+    // java.lang.classfile / other JDK-version-gated APIs.
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+// ---------------------------------------------------------------------------
+// Offline dependency discovery from the Gradle module cache.
+// ---------------------------------------------------------------------------
+
+def moduleCache = new File(gradle.gradleUserHomeDir, 'caches/modules-2/files-2.1')
+
+/** Numeric-aware version comparison so that 9.10.1 > 9.9.1 (plain string sort gets this wrong). */
+def versionKey = { String v ->
+    v.split(/[.\-+]/).collect { part ->
+        part.isInteger() ? part.padLeft(12, '0') : part
+    }.join('.')
+}
+
+/**
+ * Finds a jar in the module cache.
+ *
+ * @param groupPath  Maven group path, e.g. "net.neoforged.fancymodloader/loader".
+ * @param nameFilter predicate on the jar file name.
+ */
+def findCachedJars = { String groupPath, Closure<Boolean> nameFilter ->
+    def root = new File(moduleCache, groupPath)
+    if (!root.isDirectory()) {
+        return []
+    }
+    def hits = []
+    root.eachDir { versionDir ->
+        if (!versionDir.isDirectory()) return
+        versionDir.eachFileRecurse { f ->
+            if (!f.isFile() || !f.name.endsWith('.jar')) return
+            if (f.name.contains('-sources') || f.name.contains('-javadoc')) return
+            if (!nameFilter(f.name)) return
+            hits << [version: versionDir.name, file: f]
+        }
+    }
+    hits.sort { a, b -> versionKey(a.version) <=> versionKey(b.version) }
+    return hits
+}
+
+def loaderHits = findCachedJars('net.neoforged.fancymodloader/loader') { it.startsWith('loader-') }
+def asmHits = findCachedJars('org.ow2.asm/asm') { it ==~ /asm-\d.*\.jar/ }
+def asmTreeHits = findCachedJars('org.ow2.asm/asm-tree') { it ==~ /asm-tree-\d.*\.jar/ }
+def asmAnalysisHits = findCachedJars('org.ow2.asm/asm-analysis') { it ==~ /asm-analysis-\d.*\.jar/ }
+
+if (loaderHits.isEmpty()) {
+    throw new GradleException(
+        "Could not find net.neoforged.fancymodloader:loader in ${moduleCache}.\n" +
+        "Run a build of platform/neoforge first so the FML artifacts land in the Gradle cache.")
+}
+if (asmHits.isEmpty()) {
+    throw new GradleException(
+        "Could not find org.ow2.asm:asm in ${moduleCache}.\n" +
+        "Run a build of platform/neoforge first so the ASM artifacts land in the Gradle cache.")
+}
+if (asmTreeHits.isEmpty()) {
+    throw new GradleException(
+        "Could not find org.ow2.asm:asm-tree in ${moduleCache}.\n" +
+        "Run a build of platform/neoforge first so the ASM artifacts land in the Gradle cache.")
+}
+if (asmAnalysisHits.isEmpty()) {
+    throw new GradleException(
+        "Could not find org.ow2.asm:asm-analysis in ${moduleCache}.\n" +
+        "Run a build of platform/neoforge first so the ASM artifacts land in the Gradle cache.")
+}
+
+def loaderJar = loaderHits.last()
+def asmJar = asmHits.last()
+def asmTreeJar = asmTreeHits.last()
+def asmAnalysisJar = asmAnalysisHits.last()
+
+logger.lifecycle("forbric-bootstrap: FML SPI   <- {} ({})", loaderJar.file, loaderJar.version)
+logger.lifecycle("forbric-bootstrap: ASM       <- {} ({})", asmJar.file, asmJar.version)
+logger.lifecycle("forbric-bootstrap: ASM tree  <- {} ({})", asmTreeJar.file, asmTreeJar.version)
+logger.lifecycle("forbric-bootstrap: ASM analysis <- {} ({})", asmAnalysisJar.file, asmAnalysisJar.version)
+
+// ---------------------------------------------------------------------------
+// Shared access-widener -> access-transformer translator.
+//
+// The translator is a set of dependency-free classes (JDK only) that already
+// exists in the NeoForge shim, where it was measured against the real
+// AccessTransformerEngine (6/6 real wideners, 3381 members, 0 access-flag
+// differences). The bootstrap has to run that SAME translator's *input* half at
+// discovery time, because an access transformer's contents can only be produced
+// before FML builds the class-processor set.
+//
+// It is COMPILED FROM THE SAME SOURCE FILES rather than copied or re-implemented,
+// so the two can never drift: there is exactly one .java file per class. Only the
+// six classes that the emitter path needs are included; AwAtEquivalence and
+// TransformSelfCheck are offline evidence harnesses that link ASM and the real
+// AT parser and are deliberately NOT part of the runtime bootstrap.
+// ---------------------------------------------------------------------------
+
+sourceSets {
+    main {
+        java {
+            srcDir '../neoforge/src/main/java'
+            include 'dev/forbric/bootstrap/**'
+            include 'dev/forbric/platform/neoforge/fabric/transform/AccessWidenerBridge.java'
+            include 'dev/forbric/platform/neoforge/fabric/transform/AccessWidenerFile.java'
+            include 'dev/forbric/platform/neoforge/fabric/transform/ClassTweakerFile.java'
+            include 'dev/forbric/platform/neoforge/fabric/transform/InterfaceInjectionSink.java'
+            include 'dev/forbric/platform/neoforge/fabric/transform/AccessTransformerEmitter.java'
+            include 'dev/forbric/platform/neoforge/fabric/transform/AwTranslationException.java'
+            include 'dev/forbric/platform/neoforge/fabric/transform/ClassAccessResolver.java'
+            include 'dev/forbric/platform/neoforge/fabric/transform/ClassFileAccessReader.java'
+        }
+    }
+    /*
+     * The fatal-startup recorder is a JAVA AGENT, not a mod.
+     *
+     * Measured 2026-11-22: a fatal startup can end in FML's own error display with no exception
+     * in any log, after mod scanning has already closed; no mod lifecycle hook is on that path.
+     * Only premain is present for every path that can reach the display. It is a SEPARATE jar so
+     * `-javaagent` does not append the mod jar (and therefore every dev.forbric.bootstrap.*
+     * package) to the launch class path, which would change host-provided-package answers.
+     */
+    agent {
+        java {
+            srcDir 'src/agent/java'
+        }
+    }
+}
+
+dependencies {
+    // The FML SPI: IModFileReader / IModFile / JarContents / JarModsDotTomlModFileReader.
+    // compileOnly because FML provides all of this at runtime from its own loader.
+    compileOnly files(loaderJar.file)
+    // Used only to EMIT one tiny class file (the per-mod game-layer dispatcher).
+    // ASM is already on the launch classpath: FML's own mod scanner is built on it.
+    compileOnly files(asmJar.file)
+    // ASM tree is used to READ mixin annotations and the Minecraft class Mixin is about to
+    // receive (MixinLayoutPreflight). It is already on the launch classpath for the same
+    // reason: Mixin itself is built on asm-tree.
+    compileOnly files(asmTreeJar.file)
+    // ASM analysis is used to recover the locals Mixin sees at an injection point (its own
+    // Locals.getLocalsAt falls back to an Analyzer-generated table for slots the LVT omits).
+    // It is already on the launch classpath: Mixin's Locals links it.
+    compileOnly files(asmAnalysisJar.file)
+    // The startup agent prepends a static call to FML's fatal reporter. ASM is already on the
+    // NeoForge launch class path; the agent loads that class at premain and degrades to its
+    // JDK-only half (start marker + uncaught handler + shutdown hook) if it is ever absent.
+    agentCompileOnly files(asmJar.file)
+    // The injection ledger reads the generated handler MethodNodes Mixin has already built, and
+    // prepends a counter to them. asm-tree is on the same launch class path for the same reason.
+    agentCompileOnly files(asmTreeJar.file)
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgs += ['-Xlint:all', '-Xlint:-serial']
+    // Use --release via the compiler arg so the JDK 25 toolchain emits Java 21 bytecode
+    // without linking against post-21 JDK APIs.
+    options.release = 21
+}
+
+tasks.named('jar', Jar) {
+    archiveFileName = 'forbric-bootstrap.jar'
+    // Reproducible output.
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+    manifest {
+        attributes(
+            'Implementation-Title': 'Forbric Bootstrap',
+            'Implementation-Version': project.version.toString(),
+            'Automatic-Module-Name': 'dev.forbric.bootstrap'
+        )
+    }
+}
+
+/*
+ * forbric-startup-agent.jar -- the durable fatal-startup recorder (see src/agent).
+ *
+ * Premain-Class is what makes it a Java agent. It is built as part of `jar` so that the
+ * Platform-Jars gate (which runs `:jar`) always produces the exact agent the launcher will
+ * attach: a stale agent would be the same class of defect as a stale platform jar.
+ */
+tasks.register('agentJar', Jar) {
+    group = 'build'
+    description = 'Builds the fatal-startup recorder java agent.'
+    archiveFileName = 'forbric-startup-agent.jar'
+    from sourceSets.agent.output
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+    manifest {
+        attributes(
+            'Premain-Class': 'dev.forbric.startupagent.StartupFailureAgent',
+            'Implementation-Title': 'Forbric Startup Failure Agent',
+            'Implementation-Version': project.version.toString(),
+            'Automatic-Module-Name': 'dev.forbric.startupagent'
+        )
+    }
+}
+
+tasks.named('jar') {
+    dependsOn tasks.named('agentJar')
+}
+
+tasks.named('build') {
+    dependsOn tasks.named('agentJar')
+}

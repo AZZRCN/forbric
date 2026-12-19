@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "id": "fabric-resource-conditions-api-v1",
+  "name": "Fabric Resource Conditions API (v1) (Forbric native)",
+  "version": "6.1.0+10e9a28b9e",
+  "environment": "*",
+  "license": "Apache-2.0",
+  "icon": "assets/fabric-resource-conditions-api-v1/icon.png",
+  "authors": [
+    "FabricMC"
+  ],
+  "entrypoints": {
+    "main": [
+      "net.fabricmc.fabric.impl.resource.conditions.NativeBootstrap"
+    ]
+  },
+  "mixins": [
+    "fabric-resource-conditions-api-v1.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.4"
+  },
+  "description": "Allows conditionally loading resources. Native Forbric reimplementation: the API is upstream's, the consultation is wired into NeoForge 26.2's own ConditionalOps factory by one mixin, and custom.forbric:native records what could not be reproduced and the install-time guard that refuses to let the module install if the consultation is not armed.",
+  "custom": {
+    "fabric-api:module-lifecycle": "stable",
+    "forbric:native": {
+      "implementation": "forbric-native-1.0.0",
+      "stands-in-for": "fabric-resource-conditions-api-v1:6.1.0+10e9a28b9e",
+      "bundle": "0.161.0+26.2",
+      "source-sha256": "BEDF189C0FC5A1314EFAB58EC1B168F236740DDFCFE54F766AA204A260F369B8",
+      "api-package": "net.fabricmc.fabric.api.resource.conditions.v1: ResourceCondition, ResourceConditionType (+ the anonymous type create() returns), ResourceConditions and the ten default condition types. Copied from the read-only upstream clone E:\\forbric\\fabric-api, which is at exactly tag 0.161.0+26.2 (commit 6a8ed6bc5a15a01cd6979998fc950f32a67010dc, gradle.properties fabric-resource-conditions-api-v1-version=6.1.0), so the transcription is verbatim rather than decompiled; the deployed jar's SHA-256 above is what ContractCheck compares the compiled result against.",
+      "mixins": "ONE mixin, and it is the module's whole host integration: net.fabricmc.fabric.mixin.resource.conditions.ConditionalOpsMixin, an @Inject at RETURN of net.neoforged.neoforge.common.conditions.ConditionalOps.createConditionalCodecWithConditions(Codec, String), which wraps the host's conditional codec so it first honours fabric:load_conditions. It is the first native module to ship a mixin config, and the reason is stated in that class: upstream needs EIGHT mixins because its conditional-loading logic has to be inserted into eight Minecraft methods, NeoForge 26.2 has already inserted its own conditional-loading logic into those same eight places, and every one of them obtains its codec from this ONE factory - which takes the conditions key as a parameter but is only ever called with NeoForge's own key. Upstream's eight mixins are therefore not reproduced; their EFFECT is, at the point NeoForge itself funnels through. The config is required:true with injectors.defaultRequire=1, so a target that moved fails the launch loudly.",
+      "access-widener": "none: upstream's fabric-resource-conditions-api-v1.classtweaker makes RegistryOps.lookupProvider, RegistryOps$HolderLookupAdapter, RegistryLoadTask$PendingRegistration and FileToIdConverter.prefix accessible. NONE of them needs widening on NeoForge 26.2, measured with javap against the deployed patched jar: RegistryOps.lookupProvider is 'public final', FileToIdConverter.prefix() is public record accessor, and RegistryLoadTask$PendingRegistration is a public nested record with public static methods. No access widener is shipped, so none can fail to apply.",
+      "not-reproduced": [],
+      "not-reproduced-methods": [],
+      "why-nothing-is-refused": "A refusal exists to stop a mod registering a callback that would never be called. This module has exactly one registration entry point - ResourceConditions.register(ResourceConditionType) - and its consumer, the conditional-loading path, works here: NeoForge routes the same resource loaders through ConditionalOps, this module wraps that one factory point, and the module REFUSES TO INSTALL if the wrap did not take (see \"guard\" below). Refusing register() would break every mod that legitimately registers a condition type, which is the opposite lie. The two things that are genuinely not reproduced are host integration and datagen key order, and both are named in mixin-only-divergences and printed at install.",
+      "mixin-only-divergences": [
+        "fabric-overlays-in-pack-mcmeta: upstream's PackMixin (@ModifyVariable on Pack.readPackMetadata) lets a pack.mcmeta declare \"fabric:overlays\": [{directory, condition}] and adds each directory to the pack's overlay set when its condition passes. NeoForge 26.2 has the same feature under a different key (\"neoforge:overlays\" with \"neoforge:conditions\" per entry, read by OverlayMetadataSection.forPackTypeNeoForge); its section types are a fixed list read by Minecraft's own Pack.readPackMetadata, so a package.mcmeta section named \"fabric:overlays\" is never read here. Observable consequence, stated exactly: a pack whose overlays are gated with fabric:overlays applies NONE of those overlays, rather than the wrong ones; and ResourceConditions.OVERLAYS_KEY and OverlayConditionsMetadata remain published, so a mod that asks a PackResources for that section itself still gets a real answer. Reported once, at install, because nothing at runtime can tell whether a given pack uses the key.",
+        "datagen-condition-key-order: upstream's DataProviderMixin injects map.put(\"fabric:load_conditions\", -100) at the HEAD of DataProvider's sort-order lambda so the conditions key is written FIRST in generated JSON. That ordering is not reproduced. Observable consequence, stated exactly: JSON written by Fabric's data-generation API is identical in content and differs only in the order of keys inside an object, which no parser and no game behaviour depends on. Reported once, at install."
+      ],
+      "divergences-reported-at-runtime": [],
+      "runtime-divergences-not-event-constants": [
+        "the two entries above are printed at install time by net.fabricmc.fabric.impl.resource.conditions.NativeBootstrap and again in the NATIVE-DIVERGENCE-LEDGER line at JVM exit, so they appear in every captured run rather than only in this file."
+      ],
+      "guard": "net.fabricmc.fabric.impl.resource.conditions.ResourceConditionsDivergences.verifyHostConsultation(), called from NativeBootstrap.install(). The rule whose violation would be silent is 'the host must consult fabric:load_conditions': if it does not, register() succeeds, the module loads, every coverage check passes, and every gated resource loads unconditionally with no symptom. The guard therefore builds a JSON object carrying fabric:load_conditions, pushes it through the HOST'S OWN ConditionalOps.createConditionalCodec, and requires it to decode to an EMPTY Optional for fabric:false and to a PRESENT one for fabric:true - both directions, because an always-skip wrap would be as wrong as an always-load one. A failure throws IllegalStateException named FORBRIC-CONSULTATION-NOT-ARMED / FORBRIC-CONSULTATION-WRONG-DIRECTION out of the module's main entrypoint, which Forbric reports as FORBRIC_FABRIC_FAILURE phase=entrypoint and probe/run-native-fabric-e2e.ps1 fails on. FALSIFIED: see probe/evidence/NATIVE-FABRIC-API-MODULES-RESOURCE-CONDITIONS-2026-10-06.md."
+    }
+  }
+}

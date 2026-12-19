@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "id": "fabric-item-api-v1",
+  "name": "Fabric Item API (v1) (Forbric native)",
+  "version": "14.5.0+c68f6cbe9e",
+  "environment": "*",
+  "license": "Apache-2.0",
+  "icon": "assets/fabric-item-api-v1/icon.png",
+  "authors": [
+    "FabricMC"
+  ],
+  "entrypoints": {
+    "main": [
+      "net.fabricmc.fabric.impl.item.NativeBootstrap"
+    ]
+  },
+  "mixins": [
+    "fabric-item-api-v1.mixins.json",
+    {
+      "config": "fabric-item-api-v1.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "accessWidener": "fabric-item-api-v1.classtweaker",
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "fabric-api-base": "*",
+    "fabric-resource-loader-v1": "*"
+  },
+  "description": "Hooks for items. Native Forbric reimplementation: the API is upstream's, the host integration is written against NeoForge 26.2's real signatures, and custom.forbric:native records by name every semantic that could not be reproduced.",
+  "custom": {
+    "fabric-api:module-lifecycle": "stable",
+    "forbric:native": {
+      "implementation": "forbric-native-1.0.0",
+      "stands-in-for": "fabric-item-api-v1:14.5.0+c68f6cbe9e",
+      "bundle": "0.161.0+26.2",
+      "source-sha256": "074DC670B3D862345F3B7823D47AD0B0FA559C04760A353673D7F36C29A4957E",
+      "api-package": "net.fabricmc.fabric.api.item.v1 and net.fabricmc.fabric.api.client.item.v1: CustomDamageHandler, DefaultItemComponentEvents (+ModifyContext, ModifyCallback, ModifyConsumer), EnchantingContext, EnchantmentEvents (+AllowEnchanting, Modify, ModifyWithLookup), EnchantmentSource, EquipmentSlotProvider, FabricComponentMapBuilder, FabricItem (+Properties), FabricItemStack, FabricTooltipFlag, ItemClickBehaviorCallback, ItemComponentTooltipProviderRegistry, ItemTooltipCallback. Copied from the read-only upstream clone E:\\forbric\\fabric-api, which is at exactly tag 0.161.0+26.2 (commit 6a8ed6bc5a15a01cd6979998fc950f32a67010dc, gradle.properties fabric-item-api-v1-version=14.5.0), so they are verbatim rather than decompiled; the deployed jar's SHA-256 in api-surface.txt is what ContractCheck compares the compiled result against.",
+      "source-version-check": "The clone is at the same tag the deployed bundle was built from, and the module version there (14.5.0) is the version inside fabric-item-api-v1-14.5.0+c68f6cbe9e.jar, extracted from probe/analysis/fapi-bundle/fabric-api-0.161.0+26.2.jar. No network was used.",
+      "resource-loader-dependency": "fabric-resource-loader-v1 is now DECLARED, not dropped. Upstream's fabric.mod.json and build.gradle both declare it, and the premise of the old extra-dependency-dropped note was false: that module IS implemented in this tree, with FabricResource, PackSourceTracker, ResourceMixin and the transitive-inject-interface line that makes net/minecraft/server/packs/resources/Resource a FabricResource. EnchantmentUtil.determineSource calls Resource.getFabricPackSource() and compares PackSource against BuiltinModPackSource / ModResourcePackCreator, so the two enchantment events can now be armed exactly as upstream fires them.",
+      "mixins": "TWELVE server/both mixins and three client mixins, against the nineteen main-config classes and three client ones upstream ships. Upstream's class list is not reproduced because the deployed host moved the bodies: see not-reproduced and the module's evidence document for the injector-by-injector table. The three enchantment mixins (EnchantmentBuilderAccessor, EnchantmentBuilderMixin, ResourceManagerRegistryLoadTaskMixin) are upstream's and are now applied: they carry the two EnchantmentEvents and the per-enchantment source classification. The client half is gated by Mixin's own environment through the config's \"client\" list, not by anything this project invented.",
+      "access-widener": "fabric-item-api-v1.classtweaker, the module's own, with the inject-interface directives it needs and ALL FOUR of upstream's 'accessible' directives. Kept: the Item$Properties.componentInitializer field (still private in the deployed jar, though this module now reaches it through a shadowing mixin rather than by name); the two package-private nested types DataComponentInitializers$BakedEntry / $PendingComponentBuilders that this module's mixins name; and 'accessible class RegistryLoadTask$PendingRegistration', which the enchantment mixin needs because the class's InnerClasses attribute marks the otherwise-public nested class protected (javac then reports 'PendingRegistration has protected access in RegistryLoadTask'). The module declares classTweakerCompile in module.json so javac sees that same widening. Dropped from upstream's file: only the TooltipFlag inject-interface line - see not-reproduced: injecting it would make TooltipFlag inherit two unrelated defaults for shouldDisplayAllInformation(), and the one way an interface can resolve that was measured to discard the injection itself.",
+      "not-reproduced": [
+        "FabricTooltipFlag.shouldDisplayAllInformation"
+      ],
+      "not-reproduced-methods": [],
+      "why-the-other-refusals-are-not-in-not-reproduced": "ItemComponentTooltipProviderRegistry.addBefore/addAfter are IMPLEMENTED, by handing them to the host's own component-tooltip graph at the host's own RegisterTooltipAppendersEvent. A call that arrives after that event has been posted throws FORBRIC-TOOLTIP-ANCHOR-TOO-LATE by name at the call site, which is a refusal at a moment, not a missing member; it is therefore recorded under guard rather than under not-reproduced.",
+      "mixin-only-divergences": [
+        "tooltip-flag-not-injected: FabricTooltipFlag is NOT interface-injected into net.minecraft.world.item.TooltipFlag, so no host object is an instance of it and a cast to it throws ClassCastException. Two measurements, both taken in the game. (1) The deployed TooltipFlag already extends NeoForge\u0027s TooltipFlagExtension, which declares \u0027default boolean shouldDisplayAllInformation()\u0027 with the IDENTICAL erasure and the IDENTICAL default body as FabricTooltipFlag\u0027s, so injecting FabricTooltipFlag gives the interface two unrelated maximally-specific defaults for one signature - an IncompatibleClassChangeError on the next invokeinterface, which is exactly what a mod calling flag.shouldDisplayAllInformation() compiles to - and that call WORKS today through TooltipFlagExtension. (2) Resolving it the only way an interface can be resolved, by mixing a concrete default into TooltipFlag, was tried and MEASURED to discard the class-tweaker injection entirely: the loaded interface reported interfaces=[TooltipFlagExtension], so the injection the class-tweaker translation had just reported was gone by the time the class was defined. What a mod observes: the member itself is still reachable and still answers false by default, through the host\u0027s own interface; only \u0027flag instanceof FabricTooltipFlag\u0027 and a cast to it fail, loudly and immediately.  [Moved here from not-reproduced-methods on 2026-10-26: the same gap was registered twice (once as the named method FabricTooltipFlag.shouldDisplayAllInformation and once as this prose bullet), which inflated the refusal count by one. It is ONE gap, not two.]",
+        "enchanting-book-allowance: at /enchant and in the enchant_randomly loot function an ENCHANTED_BOOK is accepted for any enchantment, where upstream Fabric's default answer would refuse. Mechanism: NeoForge's patch moved vanilla's || input.is(Items.ENCHANTED_BOOK) clause out of the anvil, and the BOOK clause out of EnchantmentHelper.getAvailableEnchantmentResults, into the two host hooks this module bridges (IItemExtension#supportsEnchantment / #isPrimaryItemFor). The clause is restored in the branches where a Fabric hook answers, because dropping it would change the ANVIL away from vanilla; at the two call sites that had no such clause on Fabric it is therefore an addition. Observable consequence, stated exactly: a player holding an enchanted book can /enchant it here, and enchant_randomly can pick an enchantment for a book it would have skipped.",
+        "component-map-builder-getOrDefault-inserts: FabricComponentMapBuilder.getOrDefault(type, value) inserts the value into the builder and returns it (upstream's documented contract). NeoForge's DataComponentGetter, which DataComponentMap.Builder already implements, declares a method with the SAME erasure and the SAME return value but no insertion, and a class may have only one concrete method for that erasure. Fabric's was chosen, because it is the contract the member this module publishes documents; the return value is identical either way. Observable consequence, stated exactly: after a call, contains(type) is true here and would be false if the host's default had been kept, and build() carries the default value explicitly."
+      ],
+      "divergences-reported-at-runtime": [],
+      "runtime-divergences-not-event-constants": [
+        "enchanting-book-allowance: printed at install by net.fabricmc.fabric.impl.item.NativeBootstrap and again in the NATIVE-DIVERGENCE-LEDGER line at JVM exit, so it appears in every captured run rather than only in this file. It is not an event constant, so it is listed here rather than in divergences-reported-at-runtime, which ContractCheck requires to name a public field of a class in this module's packages.",
+        "component-map-builder-getOrDefault-inserts: printed at install and in the ledger for the same reason.",
+        "enchantment-source-fml-mod-packs: EnchantmentUtil.determineSource is upstream's logic plus one host adaptation. Upstream recognises PackSource.BUILT_IN, ModResourcePackCreator.RESOURCE_PACK_SOURCE and BuiltinModPackSource. On this host a mod's own resources are carried by FML's mod-file pack, whose id is mod/<modid> and whose source is an anonymous PackSource that RLV1's PackSourceTracker does not know; upstream's verbatim check answered DATA_PACK for the test mod's own enchantment. The adaptation classifies resources whose sourcePackId() starts with mod/ as MOD before the upstream PackSource comparisons. It is keyed on the host's pack-id convention, not on a mod id. The server acceptance drive for the two enchantment events asserts the recorded source is MOD and fails by name if that regresses."
+      ],
+      "guard": "net.fabricmc.fabric.impl.item.NativeBootstrap.verifyBridgesArmed(), called from install(). The rule whose violation would be silent is 'the interface really is implemented, and the hook really is declared by the class that needs it': this module publishes six host types as Fabric interfaces and three host methods as Fabric hooks, and if any of them did not take effect the class still loads, still starts, still passes every member comparison, and a mod's cast simply fails somewhere unrelated - or worse, the call reaches the host's default, which is NOT Fabric's default. The guard therefore asks the loaded classes directly: isAssignableFrom for each of the five inject-interface directives, and getMethod(...).getDeclaringClass() == the target class for each of the seven methods that had to be made concrete (ItemStack.getCraftingRemainder, Item.getCraftingRemainder(ItemInstance), ItemStack.supportsEnchantment, ItemStack.isPrimaryItemFor, TooltipFlag.shouldDisplayAllInformation, DataComponentMap$Builder.getOrDefault). A failure throws IllegalStateException named FORBRIC-ITEM-BRIDGE-NOT-ARMED out of the module's main entrypoint, which Forbric reports as FORBRIC_FABRIC_FAILURE phase=entrypoint and probe/run-native-fabric-e2e.ps1 fails on. ContractCheck asserts the same two conflicting-default-method pairs from the deployed jars plus this jar's class files. The enchantment bridge is guarded too: EnchantmentUtil is present, Enchantment$Builder implements EnchantmentBuilderAccessor, and the two EnchantmentEvents are wired through ResourceManagerRegistryLoadTaskMixin; a failure is FORBRIC-ITEM-BRIDGE-NOT-ARMED like the others. FALSIFIED: see probe/evidence/NATIVE-FABRIC-API-MODULES-ITEM-2026-10-06.md."
+    }
+  }
+}

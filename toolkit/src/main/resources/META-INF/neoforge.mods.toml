@@ -1,0 +1,29 @@
+modLoader = "javafml"
+loaderVersion = "[11,)"
+license = "All-Rights-Reserved"
+
+[[mods]]
+modId = "toolkit"
+version = "0.1.0"
+displayName = "Toolkit Data Editor"
+description = '''A universal in-game data editor: reflects over live objects, exposes their fields as a path tree, edits primitives, strings, enums, arrays, lists, maps and final fields, and exports the edits as re-appliable patch sets. Spike 1: object graph, search index, GUI shell, patch sets, plus a measured block-hardness invalidation proof.'''
+
+[[dependencies.toolkit]]
+modId = "neoforge"
+type = "required"
+versionRange = "[26.2,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.toolkit]]
+modId = "minecraft"
+type = "required"
+versionRange = "[26.2]"
+ordering = "NONE"
+side = "BOTH"
+
+# The rules layer's two runtime-gated mixins (freecam camera offset, x-ray
+# render-shape override). Loaded by NeoForge from this mod jar; no per-mod logic.
+[[mixins]]
+config = "toolkit.mixins.json"
+

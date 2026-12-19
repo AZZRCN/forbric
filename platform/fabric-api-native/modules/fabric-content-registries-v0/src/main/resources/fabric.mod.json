@@ -1,0 +1,46 @@
+{
+    "schemaVersion":  1,
+    "id":  "fabric-content-registries-v0",
+    "name":  "Fabric Content Registries (v0) (Forbric native)",
+    "version":  "11.3.2+37b1aa249e",
+    "environment":  "*",
+    "license":  "Apache-2.0",
+    "icon":  "assets/fabric-content-registries-v0/icon.png",
+    "contact":  {
+                    "homepage":  "https://fabricmc.net",
+                    "irc":  "irc://irc.esper.net:6667/fabric",
+                    "issues":  "https://github.com/FabricMC/fabric/issues",
+                    "sources":  "https://github.com/FabricMC/fabric"
+                },
+    "authors":  [
+                    "FabricMC"
+                ],
+    "depends":  {
+                    "fabricloader":  "\u003e=0.18.4",
+                    "fabric-api-base":  "*",
+                    "fabric-lifecycle-events-v1":  "*",
+                    "fabric-resource-loader-v1":  "*"
+                },
+    "description":  "Adds registries for vanilla mechanics that are missing them.",
+    "mixins":  [
+                   "fabric-content-registries-v0.mixins.json"
+               ],
+    "accessWidener":  "fabric-content-registries-v0.classtweaker",
+    "custom":  {
+                   "fabric-api:module-lifecycle":  "stable",
+                   "loom:provided_javadoc":  "fabric-content-registries-v0.mapping",
+                   "forbric:native":  {
+                                          "implementation":  "forbric-native-1.0.0",
+                                          "stands-in-for":  "fabric-content-registries-v0:11.3.2+37b1aa249e",
+                                          "bundle":  "0.161.0+26.2",
+                                          "source-sha256":  "1E7AD0DB5CF0CA5FFA505185CCD94FDBC29573ED85CF157A3514EB4F60D7D986",
+                                          "mixins":  "upstream\u0027s own two configs, unchanged: 26 common mixin classes plus a 2-class client config (environment=client). The 26 touch the families this module owns - compostable, fuel, waxable/oxidizable, brewable, sculk-vibration, villager-gift, path types - and the whole family is listed here because the survey on 2026-10-24 verified that every one of those targets exists at the package the sources already import (WorkAtComposter, HoneycombItem, DecoratedPotPatterns, FuelValues with the 3-arg vanillaBurnTimes and Builder.remove(TagKey), PathfindingContext.getPathTypeFromState). No anchor-level blocker was found; whether each anchor APPLIES is measured by self-mixin-scope over this jar, and whether each fires is measured by the game run.",
+                                          "access-widener":  "upstream\u0027s own fabric-content-registries-v0.classtweaker, byte-for-byte: accessible PotionBrewing$Mix \u003cinit\u003e, transitive-inject-interface PotionBrewing$Builder -\u003e FabricPotionBrewingBuilder, and Entity -\u003e EntityFluidExtension. All three are load-bearing at compile time.",
+                                          "divergences":  [
+                                                              "strippable-non-pillar-refusal: 26.2\u0027s AxeItem.getAxeStrippingState consults NeoForge\u0027s STRIPPABLES data map first and then falls back to vanilla\u0027s map with stripped.defaultBlockState().setValue(RotatedPillarBlock.AXIS, state.getValue(AXIS)) - it reads AXIS from the input and writes it to the output unconditionally, and a runtime registration cannot reach the data map. Fabric allows any block pair, so a mod registering a non-pillar pair would compile, register, and then throw IllegalArgumentException the first time an axe is used on it. Measured twice on 2026-10-24 (SPONGE -\u003e WET_SPONGE and DIRT -\u003e COARSE_DIRT both threw: Cannot get property EnumProperty{name=axis} ... does not exist). This module therefore REFUSES a non-pillar pair at registration with that reason, turning a delayed crash into an attributed error at the mod init. Measured working pair: STRIPPED_OAK_LOG -\u003e OAK_LOG through AxeItem.getAxeStrippingState.",
+                                                              "behaviourally-proven-families: NINE families are read back through the vanilla method the game itself consults, each with a negative control - flammable (FireBlock.getIgniteOdds/getBurnOdds), compostable (ComposterBlock.COMPOSTABLES), strippable (AxeItem.getAxeStrippingState), waxable (HoneycombItem.getWaxed), weathering (WeatheringCopper.getNext), flattenable (ShovelItem.getShovelPathingState), decorated pot (DecoratedPotPatterns.itemToPatternMappings), potion brewing (server.potionBrewing().isIngredient after a FabricPotionBrewingBuilder.BUILD registration), land path type (WalkNodeEvaluator.getPathTypeStatic). Still WITHOUT a behavioural probe, named with the reason rather than omitted: tillable (its consumer is HoeItem.useOn and needs a real UseOnContext), vibration frequency (GameEvent exposes only notificationRadius, so the only reader would be this module own map - a producer-side read, which this project does not count as evidence), villager gift (Villager.wantsToPickUp is not public in 26.2).",
+                                                              "tillable-implemented-through-the-tool-action-seam: the upstream-style write into HoeItem.TILLABLES is a dead no-op on this host - measured 2026-10-24 in a live server, same call path, two blocks: vanilla dirt returned InteractionResult.Success and became minecraft:farmland, while a block registered by the old code returned InteractionResult.Pass and stayed minecraft:sponge. Disassembling HoeItem.useOn shows why: it starts with BlockState.getToolModifiedState(context, ItemAbilities.HOE_TILL, false) and never reads that map. This module therefore keeps its own registry and hooks NeoForge IBlockStateExtension.getToolModifiedState (the default method every block tool-action query passes through) via IBlockStateExtensionTillableMixin: it consults the registry, runs the registered consumer, and returns the state the world now holds so the caller writes that same state back instead of overwriting it. Measured after the hook: HoeItem.useOn(registered sponge) returns Success and the block becomes minecraft:farmland, with vanilla dirt as the control. The first version of the hook returned the ORIGINAL state and was wrong in a way only a run shows: Success plus the block back to sponge, because the caller re-applied the state it was handed."
+                                                          ]
+                                      }
+               }
+}

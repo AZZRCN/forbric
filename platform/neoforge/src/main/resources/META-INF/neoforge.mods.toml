@@ -1,0 +1,41 @@
+# AZZR 鈥?Fabric API, reimplemented natively on NeoForge.
+
+modLoader = "javafml"
+loaderVersion = "[11,)"
+license = "All-Rights-Reserved"
+
+[[mods]]
+modId = "forbric"
+version = "0.1.0"
+displayName = "AZZR"
+iconFile = "azzr-icon.png"
+description = '''AZZR reimplements the Fabric API module surface on top of NeoForge's own
+mechanisms (access transformers, Mixin, the event bus, interface injection) so that Fabric mods
+run unmodified. It does not patch Minecraft and does not ship a Fabric loader.
+Early access 0.1.0. Fabric API portions are Apache-2.0 (see LICENSE-fabric-api and NOTICE);
+the rest is (c) the AZZR authors, all rights reserved.'''
+
+[[dependencies.forbric]]
+modId = "neoforge"
+type = "required"
+versionRange = "[26.2,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.forbric]]
+modId = "minecraft"
+type = "required"
+versionRange = "[26.2]"
+ordering = "NONE"
+side = "BOTH"
+
+# The ONE mixin this host ships, and the reason it is not a Fabric mod's job.
+#
+# Fabric Loader raises no event for ClientModInitializer: its own patcher inserts the call into
+# Minecraft.<init> immediately before the Thread.currentThread() instruction (the offsets are in the
+# mixin class's own javadoc). NeoForge has no event inside that window - measured, all five of its
+# calls in Minecraft.<init> are later - so the only way to be where Fabric is, is to put the call
+# where Fabric puts it. A mod whose Minecraft.<init> mixin reads its own config depends on that
+# ordering; Sodium is one.
+[[mixins]]
+config = "forbric-platform.mixins.json"

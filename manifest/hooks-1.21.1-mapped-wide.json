@@ -1,0 +1,75 @@
+{
+  "schema": "forbric-hook-manifest/1",
+  "host": {"path": "C:\\temp\\host-1.21.1\\client-mapped.jar", "sha256": "6420AF5BB15C52F1243D4AD19004574FF576A8B15BCE4E2FF95C45842E6132B7", "classes": 8269},
+  "altHost": {"path": "E:\\forbric\\platform\\neoforge\\build\\moddev\\artifacts\\minecraft-patched-26.2.0.88.jar", "sha256": "66F8DFDEE1919CEECD444ACABD9B1DD61DE4C4726F17C10087DF326A6A106EEB", "classes": 13050},
+  "inputs": {
+    "altHost": "E:\\forbric\\platform\\neoforge\\build\\moddev\\artifacts\\minecraft-patched-26.2.0.88.jar",
+    "altHostSha256": "66F8DFDEE1919CEECD444ACABD9B1DD61DE4C4726F17C10087DF326A6A106EEB",
+    "altLib1": "E:\\MC\\.minecraft\\libraries\\net\\neoforged\\neoforge\\26.2.0.88\\neoforge-26.2.0.88-universal.jar sha256=FEBBA20109C82832BD2FAB6197AE8563F0D9CA84B0E5ABEAB0302ED4E736533C",
+    "altLib2": "E:\\MC\\.minecraft\\libraries\\net\\neoforged\\fancymodloader\\loader\\11.0.16\\loader-11.0.16.jar sha256=73A5CC860B452E80CF0A9789F32AE08A43BE180221819B7D339B84391E1E5A97",
+    "altLib3": "E:\\MC\\.minecraft\\libraries\\net\\neoforged\\bus\\8.0.5\\bus-8.0.5.jar sha256=705E24F37752809499A5CD0C7DD31EAABF3D933C5D3B2060168E94E9EF62593A",
+    "atModules": "E:\\forbric\\platform\\fabric-api-native\\modules",
+    "decisionLedger": "E:\\forbric-scratch-tb\\run-tb3\\cells\\enhanced-repaired\\forbric-game\\.forbric\\mixin-decisions.txt",
+    "decisionLedgerSha256": "CC39156123BADD4A7BD207DA750F7DF84E6878A07FB8E5221A56E0017A61201D",
+    "host": "C:\\temp\\host-1.21.1\\client-mapped.jar",
+    "hostSha256": "6420AF5BB15C52F1243D4AD19004574FF576A8B15BCE4E2FF95C45842E6132B7",
+    "mixinConfig": "E:\\forbric\\platform\\neoforge\\src\\main\\resources\\forbric-platform.mixins.json",
+    "mixinConfigSha256": "49C8076A2C252C487F6A7CA010E225DF98DC05BE6B721C1B3ECB749103975433",
+    "reflectiveSources": "E:\\forbric\\platform"
+  },
+  "counts": {
+    "total": 3752,
+    "byKind": {
+      "at": 592,
+      "contract": 110,
+      "decision": 2969,
+      "mixin": 7,
+      "reflective": 74
+    },
+    "byStatus": {
+      "AMBIGUOUS": 460,
+      "MISSING": 1544,
+      "RESOLVED": 1748
+    },
+    "byPortCost": {
+      "HOST-ONLY": 2,
+      "NAME-LEVEL": 130,
+      "SAME-SHAPE": 1650,
+      "SHAPE-DRIFT": 426,
+      "UNRESOLVABLE": 40,
+      "VANILLA-ONLY": 1504
+    },
+    "bySource": {
+      "AT-staleness": 592,
+      "ContractCheck-accessor": 58,
+      "ContractCheck-shadow": 52,
+      "MixinDecisionLedger": 2969,
+      "platform-mixin-source": 7,
+      "platform-source": 74
+    },
+    "selfCheckResolvedInHostNotAlt": 3,
+    "selfCheckResolvedInAltNotHost": 1961
+  },
+  "topExpensive": [
+    {"kind": "decision", "identity": "sodium/workarounds.context_creation.WindowMixin#wrapGlfwCreateWindowForge(Ljava/util/function/IntSupplier;Ljava/util/function/IntSupplier;Ljava/util/function/Supplier;Ljava/util/function/LongSupplier;Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;)J@com.mojang.blaze3d.platform.Window", "predicate": "owner=net/neoforged/fml/loading/ImmediateWindowHandler; name=setupMinecraftWindow; desc=(Ljava/util/function/IntSupplier;Ljava/util/function/IntSupplier;Ljava/util/function/Supplier;Ljava/util/function/LongSupplier;)J; member=method", "status": "MISSING", "portCost": "UNRESOLVABLE", "why": "does not resolve in either jar (class net/neoforged/fml/loading/ImmediateWindowHandler is absent from this host)"},
+    {"kind": "mixin", "identity": "BarrierProbeMixin#forbric$probeBarrier @Inject -> net.minecraft.server.packs.resources.SimpleReloadInstance|selector=createBarrierForListener", "predicate": "owner=net/minecraft/server/packs/resources/SimpleReloadInstance; name=createBarrierForListener; member=method", "status": "MISSING", "portCost": "UNRESOLVABLE", "why": "does not resolve in either jar (no member named createBarrierForListener in net/minecraft/server/packs/resources/SimpleReloadInstance hierarchy)"},
+    {"kind": "mixin", "identity": "EarlyFabricPayloadMixin#forbric$classifyOtherPeerBeforePayload @Inject -> net.neoforged.neoforge.client.network.registration.ClientNetworkRegistry|selector=handleModdedPayload", "predicate": "owner=net/neoforged/neoforge/client/network/registration/ClientNetworkRegistry; name=handleModdedPayload; member=method", "status": "MISSING", "portCost": "UNRESOLVABLE", "why": "does not resolve in either jar (class net/neoforged/neoforge/client/network/registration/ClientNetworkRegistry is absent from this host)"},
+    {"kind": "mixin", "identity": "OverlayProbeMixin#forbric$probeOverlay @Inject -> net.minecraft.client.gui.Gui|selector=overlay", "predicate": "owner=net/minecraft/client/gui/Gui; name=overlay; member=method", "status": "MISSING", "portCost": "UNRESOLVABLE", "why": "does not resolve in either jar (no member named overlay in net/minecraft/client/gui/Gui hierarchy)"},
+    {"kind": "reflective", "identity": "dev/forbric/bootstrap/GameDirectory.java:20 Method(\"get\")", "predicate": "owner=net/neoforged/fml/loading/FMLPaths; name=get; member=method", "status": "MISSING", "portCost": "UNRESOLVABLE", "why": "does not resolve in either jar (class net/neoforged/fml/loading/FMLPaths is absent from this host)"},
+    {"kind": "reflective", "identity": "dev/forbric/bootstrap/GameDirectory.java:21 Field(\"GAMEDIR\")", "predicate": "owner=net/neoforged/fml/loading/FMLPaths; name=GAMEDIR; member=field", "status": "MISSING", "portCost": "UNRESOLVABLE", "why": "does not resolve in either jar (class net/neoforged/fml/loading/FMLPaths is absent from this host)"},
+    {"kind": "reflective", "identity": "net/fabricmc/fabric/impl/client/rendering/RenderingBridgeGuard.java:270 Method(\"updateDebugScreenEntriesForSearch\")", "predicate": "owner=net/neoforged/neoforge/client/ClientHooks; name=updateDebugScreenEntriesForSearch; member=method", "status": "MISSING", "portCost": "UNRESOLVABLE", "why": "does not resolve in either jar (class net/neoforged/neoforge/client/ClientHooks is absent from this host)"},
+    {"kind": "reflective", "identity": "net/fabricmc/fabric/impl/client/rendering/fluid/NativeBootstrap.java:105 Field(\"fluidModels\")", "predicate": "owner=net/minecraft/client/renderer/block/FluidRenderer; name=fluidModels; member=field", "status": "MISSING", "portCost": "UNRESOLVABLE", "why": "does not resolve in either jar (class net/minecraft/client/renderer/block/FluidRenderer is absent from this host)"},
+    {"kind": "reflective", "identity": "net/fabricmc/fabric/impl/client/rendering/fluid/NativeBootstrap.java:142 Method(\"bake\")", "predicate": "owner=net/minecraft/client/renderer/block/FluidStateModelSet; name=bake; member=method", "status": "MISSING", "portCost": "UNRESOLVABLE", "why": "does not resolve in either jar (class net/minecraft/client/renderer/block/FluidStateModelSet is absent from this host)"},
+    {"kind": "reflective", "identity": "net/fabricmc/fabric/impl/menu/NativeBootstrap.java:135 Method(\"shouldTriggerClientSideContainerClosingOnOpen\")", "predicate": "owner=net/minecraft/world/MenuProvider; name=shouldTriggerClientSideContainerClosingOnOpen; member=method", "status": "MISSING", "portCost": "UNRESOLVABLE", "why": "does not resolve in either jar (no member named shouldTriggerClientSideContainerClosingOnOpen in net/minecraft/world/MenuProvider hierarchy)"},
+    {"kind": "contract", "identity": "net/fabricmc/fabric/mixin/attachment/ChunkAccessMixin.java:38 @Shadow markUnsaved", "predicate": "owner=net/minecraft/world/level/chunk/ChunkAccess; name=markUnsaved; member=method", "status": "MISSING", "portCost": "UNRESOLVABLE", "why": "does not resolve in either jar (no member named markUnsaved in net/minecraft/world/level/chunk/ChunkAccess hierarchy)"},
+    {"kind": "contract", "identity": "net/fabricmc/fabric/mixin/client/indigo/renderer/BlockModelLighterAccessor.java:26 @Accessor CACHE", "predicate": "owner=net/minecraft/client/renderer/block/BlockModelLighter; name=CACHE; member=field", "status": "MISSING", "portCost": "UNRESOLVABLE", "why": "does not resolve in either jar (class net/minecraft/client/renderer/block/BlockModelLighter is absent from this host)"},
+    {"kind": "contract", "identity": "net/fabricmc/fabric/mixin/client/indigo/renderer/ItemFeatureRendererAccessor.java:29 @Invoker computeFoilDecalPose", "predicate": "owner=net/minecraft/client/renderer/feature/ItemFeatureRenderer; name=computeFoilDecalPose; member=method", "status": "MISSING", "portCost": "UNRESOLVABLE", "why": "does not resolve in either jar (class net/minecraft/client/renderer/feature/ItemFeatureRenderer is absent from this host)"},
+    {"kind": "contract", "identity": "net/fabricmc/fabric/mixin/client/indigo/renderer/ItemFeatureRendererAccessor.java:34 @Invoker useTransparentGlint", "predicate": "owner=net/minecraft/client/renderer/feature/ItemFeatureRenderer; name=useTransparentGlint; member=method", "status": "MISSING", "portCost": "UNRESOLVABLE", "why": "does not resolve in either jar (class net/minecraft/client/renderer/feature/ItemFeatureRenderer is absent from this host)"},
+    {"kind": "contract", "identity": "net/fabricmc/fabric/mixin/client/model/loading/CuboidModelAccessor.java:27 @Accessor GSON", "predicate": "owner=net/minecraft/client/resources/model/cuboid/CuboidModel; name=GSON; member=field", "status": "MISSING", "portCost": "UNRESOLVABLE", "why": "does not resolve in either jar (class net/minecraft/client/resources/model/cuboid/CuboidModel is absent from this host)"},
+    {"kind": "contract", "identity": "net/fabricmc/fabric/mixin/client/renderer/block/model/MultiPartModelSharedBakedStateAccessor.java:29 @Accessor selectors", "predicate": "owner=net/minecraft/client/renderer/block/dispatch/multipart/MultiPartModel$SharedBakedState; name=selectors; member=field", "status": "MISSING", "portCost": "UNRESOLVABLE", "why": "does not resolve in either jar (class net/minecraft/client/renderer/block/dispatch/multipart/MultiPartModel$SharedBakedState is absent from this host)"},
+    {"kind": "contract", "identity": "net/fabricmc/fabric/mixin/client/renderer/block/render/BlockModelRenderStateMixin.java:72 @Shadow identityToNull", "predicate": "owner=net/minecraft/client/renderer/block/BlockModelRenderState; name=identityToNull; member=method", "status": "MISSING", "portCost": "UNRESOLVABLE", "why": "does not resolve in either jar (class net/minecraft/client/renderer/block/BlockModelRenderState is absent from this host)"},
+    {"kind": "contract", "identity": "net/fabricmc/fabric/mixin/client/renderer/block/render/BlockStateModelWrapperMixin.java:46 @Shadow updateTints", "predicate": "owner=net/minecraft/client/renderer/block/model/BlockStateModelWrapper; name=updateTints; member=method", "status": "MISSING", "portCost": "UNRESOLVABLE", "why": "does not resolve in either jar (class net/minecraft/client/renderer/block/model/BlockStateModelWrapper is absent from this host)"},
+    {"kind": "contract", "identity": "net/fabricmc/fabric/mixin/client/renderer/submit/SubmitNodeCollectionMixin.java:70 @Shadow getOutlineRenderType", "predicate": "owner=net/minecraft/client/renderer/SubmitNodeCollection; name=getOutlineRenderType; member=method", "status": "MISSING", "portCost": "UNRESOLVABLE", "why": "does not resolve in either jar (class net/minecraft/client/renderer/SubmitNodeCollection is absent from this host)"},
+    {"kind": "contract", "identity": "net/fabricmc/fabric/mixin/client/rendering/AtlasManagerAccessor.java:28 @Accessor KNOWN_ATLASES", "predicate": "owner=net/minecraft/client/resources/model/sprite/AtlasManager; name=KNOWN_ATLASES; member=field", "status": "MISSING", "portCost": "UNRESOLVABLE", "why": "does not resolve in either jar (class net/minecraft/client/resources/model/sprite/AtlasManager is absent from this host)"}
+  ]
+}

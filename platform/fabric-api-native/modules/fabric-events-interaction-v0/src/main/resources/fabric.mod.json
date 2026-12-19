@@ -1,0 +1,63 @@
+{
+    "schemaVersion":  1,
+    "id":  "fabric-events-interaction-v0",
+    "name":  "Fabric Events Interaction (v0) (Forbric native)",
+    "version":  "5.2.8+515ac5339e",
+    "environment":  "*",
+    "license":  "Apache-2.0",
+    "authors":  [
+                    "FabricMC"
+                ],
+    "entrypoints":  {
+                        "main":  [
+                                     "net.fabricmc.fabric.impl.event.interaction.NativeBootstrap"
+                                 ]
+                    },
+    "depends":  {
+                    "fabricloader":  "\u003e=0.18.4",
+                    "fabric-api-base":  "*",
+                    "fabric-networking-api-v1":  "*"
+                },
+    "mixins":  [
+                   "fabric-events-interaction-v0.mixins.json",
+                   "fabric-events-interaction-v0.client.mixins.json"
+               ],
+    "description":  "Events for player interaction with blocks and entities. Native Forbric reimplementation; no Fabric API jar and no mixin is loaded. Upstream\u0027s dependency on fabric-networking-api-v1, which existed only for the UntrackedPacketListener marker, is declared again now that that module is native.",
+    "custom":  {
+                   "fabric-api:module-lifecycle":  "stable",
+                   "forbric:native":  {
+                                          "implementation":  "forbric-native-1.0.0",
+                                          "stands-in-for":  "fabric-events-interaction-v0:5.2.8+515ac5339e",
+                                          "bundle":  "0.161.0+26.2",
+                                          "source-sha256":  "2ADC42C9E1072DEDD0EABCFD9E6A858CBAB451CDFC9BF8FF195F3403ADD7BDA2",
+                                          "dependency-restored":  "Upstream\u0027s fabric.mod.json declares depends: fabric-networking-api-v1, for exactly one reason: FakePlayerPacketListener implements net.fabricmc.fabric.impl.networking.UntrackedPacketListener, a memberless marker interface whose only reader in the whole Fabric API source tree is fabric-networking-api-v1\u0027s own ServerGamePacketListenerImplMixin. An earlier delivery could not declare that marker without shipping a foreign impl type into a package this module does not own, and that collision would have surfaced the day the other module went native; the dependency was therefore dropped and recorded here. fabric-networking-api-v1 is now native and owns the marker, FabricPlayerPacketListener declares it exactly as upstream does, and the dependency is declared again. See probe/evidence/NATIVE-FABRIC-API-MODULES-NETWORKING-2026-10-06.md.",
+                                          "mixins":  "ONE config, added 2026-10-24: fabric-events-interaction-v0.mixins.json, one class, ServerPlayerGameModeMixin, injecting at the Block.destroy INVOKE inside the patched private removeBlock (offset 41) to fire PlayerBlockBreakEvents.AFTER. It is the module first mixin, and it exists because the anchor was one method down rather than missing. Upstream declares 2 configs (12 server + 4 client mixin classes); this module still reproduces the rest through NeoForge events.",
+                                          "access-widener":  "none: upstream\u0027s fabric-events-interaction-v0.accesswidener widens nothing this implementation needs, and this jar declares no access widener. The module\u0027s mixins reach only public or protected members of BlockBehaviour.BlockStateBase, Player, PlayerAdvancements, ServerPlayer, ServerPlayerGameMode, ServerGamePacketListenerImpl and MultiPlayerGameMode.",
+                                          "not-reproduced":  [
+
+                                                             ],
+                                          "mixin-only-divergences":  [
+                                                                         "FakePlayer/advancement-tracker-hooks: upstream\u0027s PlayerAdvancementsMixin cancels PlayerAdvancements.setPlayer for a FakePlayer and makes PlayerAdvancements.award return false. NeoForge has no event at either point and this module cannot inject, so a FakePlayer sharing a real player\u0027s UUID can take over that player\u0027s advancement tracker, and advancements can be granted to a FakePlayer. Neither is reachable from the callback surface, so it is recorded rather than silently approximated.",
+                                                                         "FakePlayer/forced-survival-game-mode: upstream\u0027s ServerPlayerMixin makes ServerPlayer.calculateGameModeForNewPlayer return SURVIVAL for a FakePlayer. NeoForge has no event at that method, so a FakePlayer adopts the server\u0027s forced game mode here.",
+                                                                         "FakePlayerPacketListener/marker-interface: closed. The marker net.fabricmc.fabric.impl.networking.UntrackedPacketListener is now owned by the native fabric-networking-api-v1 and declared by FakePlayerPacketListener exactly as upstream declares it; see dependency-restored above."
+                                                                     ],
+                                          "divergences-reported-at-runtime":  [
+                                                                                  "AttackBlockCallback.EVENT",
+                                                                                  "AttackEntityCallback.EVENT",
+                                                                                  "ItemEvents.USE",
+                                                                                  "PlayerBlockBreakEvents.BEFORE",
+                                                                                  "UseBlockCallback.EVENT",
+                                                                                  "UseEntityCallback.EVENT",
+                                                                                  "UseItemCallback.EVENT",
+                                                                                  "ClientPlayerBlockBreakEvents.AFTER",
+                                                                                  "ClientHotbarScrollEvents.ALLOW"
+                                                                              ],
+                                          "divergences":  [
+                                                              "player-block-break-after-wired: PlayerBlockBreakEvents.AFTER is a REAL event as of 2026-10-24 and left not-reproduced. The old refusal measured correctly that NeoForge moved the Block.destroy call out of destroyBlock into a private removeBlock and concluded the anchor was gone; javap shows the call at removeBlock offset 41, one method down. The module now declares its first mixin config (fabric-events-interaction-v0.mixins.json, one class) injecting at that INVOKE. States line up by construction: both destroyBlock call sites pass their adjustedState local as removeBlock state. ONE DIVERGENCE: the block entity is looked up with level.getBlockEntity(pos) at that moment instead of being the captured local upstream uses; the acceptance drive requires a non-null entity for a chest and null for stone rather than assuming it.",
+                                                              "use-without-item-wired: BlockEvents.USE_WITHOUT_ITEM is a REAL event as of 2026-10-24 and left not-reproduced. NeoForge posts no event inside BlockBehaviour.BlockStateBase.useWithoutItem (its UseItemOnBlockEvent covers the item path only, which is why its phases do not include this case), so the module injects at that method HEAD with upstream cancellable contract: a non-null result from a listener replaces the vanilla one. MEASURED, and it corrected the drive premise rather than the code: a click with an item in hand ALSO reaches this event, because vanilla useItemOn delegates to useWithoutItem when the block has no item interaction of its own; upstream hooks the same method and behaves identically. The drive therefore asserts fire-on-empty-hand, override-return, and that every firing names a position the drive actually clicked, instead of a wrong \"must stay silent with an item\" control. Upstream own class also injects useItemOn here; this port deliberately does not, because USE_ITEM_ON is already dispatched from the host event and a second dispatch would double-fire it.",
+                                                              "pick-item-events-wired: PlayerPickItemEvents.BLOCK and ENTITY are REAL events as of 2026-10-24. The picked stack is built at exactly one call in each handler: BlockState.getCloneItemStack(BlockPos, LevelReader, boolean, Player) - the FOUR-argument overload, not the three-argument one BlockStateBase declares - and Entity.getPickResult. A first attempt used the three-argument descriptor and Mixin reported \"Scanned 0 target(s)\", which reads like a missing method; a temporary require=1 probe injecting into handlePickItemFromBlock itself then passed on both the dedicated server and the client, proving the method was there and narrowing the fault to the descriptor. NAMED DIVERGENCE: on the ENTITY path the event requestIncludeData is always false, because a @Redirect handler sees only the redirected call arguments and the packet that carries includeData is not among them.",
+                                                              "pre-attack-callback-wired: ClientPreAttackCallback.EVENT is REAL as of 2026-10-24. It fires at the heads of Minecraft.startAttack and Minecraft.continueAttack, both cancellable, because the anchor upstream uses (an INVOKE of LocalPlayer.isUsingItem inside handleKeybinds) does not exist in 26.2. THE SERVER FAILURE WAS MISDIAGNOSED TWICE and the correction matters: with the event wired, the dedicated-server run lost every event of this module, and the first two explanations blamed the client mixin config and then the @Accessor interface mixin. The real cause was this module own NativeEventProbe still calling declareUnwired for the event: its guard failed, the bootstrap aborted, and every later registration in the module threw. Changing declareUnwired to declareWired made the server pass unchanged - the accessor had been innocent, and the reflection-based clickCount introduced while chasing it is kept only because it is simpler, not because it was necessary. The client probe drives the event by holding the attack key and calling startAttack once."
+                                                          ]
+                                      }
+               }
+}

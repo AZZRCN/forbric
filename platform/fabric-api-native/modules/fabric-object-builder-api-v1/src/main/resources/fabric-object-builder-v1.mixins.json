@@ -1,0 +1,24 @@
+{
+  "required": true,
+  "package": "net.fabricmc.fabric.mixin.object.builder",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "AttributeSupplierAccessor",
+    "BlockEntityTypeMixin",
+    "BuiltInRegistriesMixin",
+    "DefaultAttributesAccessor",
+    "DefaultAttributesMixin",
+    "DetectorRailBlockMixin",
+    "EntityDataSerializersAccessor",
+    "EntityDataSerializersMixin",
+    "EntityTypeBuilderMixin",
+    "EntityTypeMixin",
+    "SavedDataStorageMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

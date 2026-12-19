@@ -1,0 +1,53 @@
+{
+    "schemaVersion":  1,
+    "id":  "fabric-model-loading-api-v1",
+    "name":  "Fabric Model Loading API (v1) (Forbric native)",
+    "version":  "8.0.17+c80601bb9e",
+    "environment":  "client",
+    "license":  "Apache-2.0",
+    "icon":  "assets/fabric-model-loading-api-v1/icon.png",
+    "contact":  {
+                    "homepage":  "https://fabricmc.net",
+                    "irc":  "irc://irc.esper.net:6667/fabric",
+                    "issues":  "https://github.com/FabricMC/fabric/issues",
+                    "sources":  "https://github.com/FabricMC/fabric"
+                },
+    "authors":  [
+                    "FabricMC"
+                ],
+    "entrypoints":  {
+                        "client":  [
+                                       "net.fabricmc.fabric.impl.client.model.loading.CustomUnbakedBlockStateModelInit"
+                                   ]
+                    },
+    "depends":  {
+                    "fabricloader":  "\u003e=0.18.4",
+                    "fabric-api-base":  "*",
+                    "fabric-renderer-api-v1":  "*"
+                },
+    "description":  "Provides hooks for model loading. Native Forbric reimplementation: upstream\u0027s thirty-one client sources and its own mixins, compiled against the NeoForge host with no Fabric API jar.",
+    "mixins":  [
+                   {
+                       "environment":  "client",
+                       "config":  "fabric-model-loading-api-v1.mixins.json"
+                   }
+               ],
+    "accessWidener":  "fabric-model-loading-api-v1.classtweaker",
+    "custom":  {
+                   "fabric-api:module-lifecycle":  "stable",
+                   "forbric:native":  {
+                                          "implementation":  "forbric-native-1.0.0",
+                                          "stands-in-for":  "fabric-model-loading-api-v1:8.0.17+c80601bb9e",
+                                          "bundle":  "0.161.0+26.2",
+                                          "source-sha256":  "3FDB571624F6B5CDE0085EFA29E59F95AA828ADE504C93016D13C69EB7605CFF",
+                                          "mixins":  "upstream\u0027s own client-only config (6 classes, environment=client), UNCHANGED as a file but with TWO ANCHORS RETARGETED on 2026-10-24 and the reasons recorded in the mixin source: (1) @Inject resolveExtraModels now names the FOUR-argument discoverModelDependencies descriptor, because the host has two overloads and javap -c shows ModelDiscovery.resolve() is invoked only after the second one - the bare name resolved to the three-argument overload which has no caller, and FORBRIC_MIXIN_LAYOUT reported matches=0 for it; the callback also gained an unused StandaloneModelLoader$LoadedModels parameter because @Inject requires the callback arguments to cover the target list (Mixin said: Invalid descriptor on @Inject::resolveExtraModels). (2) @Redirect cancelVanillaDeserialize now targets NeoForge\u0027s UnbakedModelParser.parse(Reader) -\u003e UnbakedModel, because the host no longer calls CuboidModel.fromStream there. Both retargets preserve the original semantics. EVIDENCE STRENGTH, updated later the same night and therefore not the weaker earlier statement: the two injectors are PROVEN TO APPLY (the same run was FATAL matches=0 before the change), AND the hook is PROVEN TO FIRE. probe/clientcheck\u0027s ModelLoadingDrive registers a ModelLoadingPlugin from the client initializer and counts modifyModelOnLoad; the run reported model-loading.firstId=minecraft:block/melon_stem_stage7 with model-loading.registered=true, and NATIVE-CLIENT-CHECK went to events=14/14 because ModelLoadingPlugin.MODIFY_MODEL_ON_LOAD is now a REQUIRED observed event, so `loaded but inert` fails the gate instead of passing quietly. What is still NOT proven: that a modifier\u0027s RETURN VALUE changes the baked model (the drive returns the model unchanged), or that the extra-model and after-bake hooks fire. See probe/evidence/R15-MODEL-LOADING-LANDED-2026-10-24.md. Earlier note: The tree recorded on 2026-10-08 that this module used to die with InjectionError on \u0027Callback method resolveExtraModels\u0027 - an injection point NeoForge moved - so whether its anchors survive is exactly what MixinScope over this jar must measure. It is a CLIENT module: the dedicated-server gate never loads it, and the client harness is the only place its behaviour can be observed.",
+                                          "access-widener":  "upstream\u0027s own fabric-model-loading-api-v1.classtweaker, byte-for-byte: accessible ModelBakery$ModelBakerImpl and transitive-inject-interface ModelManager -\u003e FabricModelManager.",
+                                          "divergences":  [
+                                                              "injector-retarget-resolveExtraModels: @Inject now names the FOUR-argument discoverModelDependencies descriptor instead of the bare name. The host has two overloads and Mixin\u0027s Quantifier.DEFAULT takes the first in classfile order, which has no caller in the class, so the original selector injected zero callbacks and FORBRIC_MIXIN_LAYOUT reported matches=0. javap -c shows ModelDiscovery.resolve() is invoked exactly once, after the second header, so the four-argument overload is the live path. The callback also had to declare the fourth parameter, StandaloneModelLoader.LoadedModels, because @Inject requires the callback arguments to cover the target list; it is unused, because Fabric\u0027s contract only needs the @Local ModelDiscovery.",
+                                                              "injector-retarget-cancelVanillaDeserialize: @Redirect now targets net.neoforged.neoforge.client.model.UnbakedModelParser.parse(Reader) -\u003e UnbakedModel instead of CuboidModel.fromStream(Reader), which the host no longer calls in lambda$loadBlockModels$2 - the original instruction does not exist there and the injector matched nothing. The semantics are unchanged: the handler returns null to cancel the host parse, and the existing @ModifyArg on Pair.of substitutes the model Fabric\u0027s own deserializer produced. The handler\u0027s return type widened from CuboidModel to UnbakedModel because that is what the call site now expects.",
+                                                              "hook-invocation-is-required: this module\u0027s hooks are not left to chance. The client harness registers a ModelLoadingPlugin from the client initializer and requires ModelLoadingPlugin.MODIFY_MODEL_ON_LOAD to fire (NATIVE-CLIENT-CHECK events=14/14 on 2026-10-24, first model minecraft:block/melon_stem_stage7), so a build where the module is loaded but inert FAILS the gate. What is still unproven: that a modifier\u0027s return value changes the baked model (the drive returns it unchanged), and that the extra-model and after-bake hooks fire.",
+                                                              "dispatcher-late-binding: upstream captures ModelLoadingEventDispatcher.CURRENT into a field in ModelBakery.\u003cinit\u003e and re-binds it inside each ParallelMapTransform task. Measured 2026-10-24 in a real client run: on this host that capture sees null (the bakery is constructed on a thread/phase where the ThreadLocal is not bound), so modifyBlockModelBeforeBake and modifyBlockModelAfterBake were invoked ZERO times each - the whole bake-modification pipeline silently degraded to a no-op while modifyModelOnLoad fired normally. Forbric adds a static volatile LATEST dispatcher published by the reload stage and resolves CURRENT -\u003e LATEST -\u003e constructor capture, then writes the result back. After the fix both stages fire 32370 times each and are REQUIRED client observations (18/18). This is additive and harmless when the constructor capture works."
+                                                          ]
+                                      }
+               }
+}

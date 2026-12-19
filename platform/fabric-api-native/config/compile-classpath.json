@@ -1,0 +1,168 @@
+{
+  "schema": "forbric-native-platform-classpath/1",
+  "note": [
+    "The PLATFORM compile class path: the jars and class directories every module sees, because they",
+    "are the surface of the game and of NeoForge itself rather than of any one module.",
+    "",
+    "The compile class path comes from the DEPLOYED artifacts, never from a clone",
+    "(FORBRIC-BASELINE.md section 4). 'cache' entries are located by a version-pinned glob so a cache",
+    "layout change fails loudly instead of picking a different version.",
+    "",
+    "MEASURED, NOT ASSUMED. This list was re-derived by compiling every module against the platform",
+    "alone and reading javac's diagnostics, not by copying the prose that used to sit in build.ps1.",
+    "That prose attributed authlib and netty to one module and gson to another; the measurement shows",
+    "the attribution was incomplete. Two results are worth recording:",
+    "",
+    "  * fabric-networking-api-v1 needs authlib and the netty jars directly - its PacketContext names",
+    "    com.mojang.authlib.GameProfile and FriendlyByteBufs names io.netty.buffer.ByteBuf.",
+    "  * fabric-transfer-api-v1 names netty NOWHERE, and still cannot be compiled without it: javac",
+    "    fails with 'Cannot attach type annotations @org.jspecify.annotations.Nullable to",
+    "    FriendlyByteBuf.readNullable: class file for io.netty.buffer.ByteBuf not found'. That is a",
+    "    fact about Minecraft's own class file, not about that module, and it is why netty belongs on",
+    "    the platform list rather than on a module.",
+    "",
+    "Every entry below is a library Minecraft 26.2 itself declares (net.neoforged:minecraft-dependencies",
+    ":26.2 pins each one strictly), so the compile class path stays exactly the set of jars the game",
+    "already has - no new dependency is introduced by any of them.",
+    "",
+    "Deliberately absent, because they are a module's OWN choice rather than a property of the game:",
+    "sponge-mixin, mixinextras-neoforge and the FML loader jar. A module that ships a mixin, uses a",
+    "mixinextras injector, or registers into an FML event declares that jar in its own",
+    "modules/<name>/module.json under compileClasspath, with a written reason, and the build refuses",
+    "an entry that has no reason. Those three are the only genuinely module-specific compile",
+    "dependencies measured in this tree, and saying so is more useful than pretending otherwise."
+  ],
+  "entries": [
+    {
+      "kind": "path",
+      "path": "platform\\neoforge\\build\\moddev\\artifacts\\minecraft-patched-26.2.0.88.jar",
+      "why": "The deployed patched Minecraft jar. Materialised by the platform Gradle build."
+    },
+    {
+      "kind": "cache",
+      "group": "net.neoforged",
+      "artifact": "neoforge",
+      "version": "26.2.0.88",
+      "classifier": "universal",
+      "why": "NeoForge universal: the host event surface a native module is allowed to see."
+    },
+    {
+      "kind": "cache",
+      "group": "net.neoforged",
+      "artifact": "bus",
+      "version": "8.0.5",
+      "why": "Only needed because NeoForge.EVENT_BUS is typed IEventBus, so javac must resolve the type."
+    },
+    {
+      "kind": "cache",
+      "group": "com.mojang",
+      "artifact": "datafixerupper",
+      "version": "10.0.21",
+      "why": "StringRepresentable.fromEnum returns a com.mojang.serialization.Codec, which the published Fabric API surface exposes. Minecraft 26.2 pins datafixerupper strictly to 10.0.21."
+    },
+    {
+      "kind": "cache",
+      "group": "org.slf4j",
+      "artifact": "slf4j-api",
+      "version": "2.0.17",
+      "why": "The logger channel type in the published Fabric API surface. The NeoForge 26.2.0.88 module metadata lists slf4j-api 2.0.17."
+    },
+    {
+      "kind": "cache",
+      "group": "net.neoforged",
+      "artifact": "mergetool",
+      "version": "2.0.7",
+      "classifier": "api",
+      "why": "net.neoforged.api.distmarker, which the patched Minecraft classes annotate (@OnlyIn(Dist.CLIENT)). It is not in the universal jar; it ships in mergetool's api jar. Without it javac emits [classfile]-category errors for every client class it reads, which hides the real diagnostics."
+    },
+    {
+      "kind": "cache",
+      "group": "org.jetbrains",
+      "artifact": "annotations",
+      "version": "26.0.2-1",
+      "why": "org.jetbrains.annotations (@Contract, @Nullable), which the patched Minecraft classes annotate. Also not in the universal jar."
+    },
+    {
+      "kind": "cache",
+      "group": "org.jspecify",
+      "artifact": "jspecify",
+      "version": "1.0.0",
+      "why": "org.jspecify.annotations.Nullable, which several patched Minecraft signatures use. Listed in the NeoForge 26.2.0.88 module metadata as org.jspecify:jspecify:1.0.0."
+    },
+    {
+      "kind": "cache",
+      "group": "it.unimi.dsi",
+      "artifact": "fastutil",
+      "version": "8.5.18",
+      "why": "fastutil, which patched Minecraft signatures reference (LivingEntity's Object2LongMap). net.neoforged:minecraft-dependencies:26.2 pins it.unimi.dsi:fastutil strictly to 8.5.18."
+    },
+    {
+      "kind": "cache",
+      "group": "com.mojang",
+      "artifact": "authlib",
+      "version": "9.0.75",
+      "why": "com.mojang.authlib.GameProfile is part of the reproduced surface of MORE THAN ONE module (fabric-events-interaction-v0's FakePlayer.get and FakePlayer's protected constructor, and fabric-networking-api-v1's PacketContext), and Minecraft 26.2 declares com.mojang:authlib:9.0.75."
+    },
+    {
+      "kind": "cache",
+      "group": "io.netty",
+      "artifact": "netty-buffer",
+      "version": "4.2.15.Final",
+      "why": "Measured, and the reason it is here rather than at a module: fabric-transfer-api-v1 does not name netty anywhere and still cannot be compiled without this jar - javac fails with 'Cannot attach type annotations @org.jspecify.annotations.Nullable to FriendlyByteBuf.readNullable: class file for io.netty.buffer.ByteBuf not found'. Reading Minecraft's own class file requires netty. fabric-networking-api-v1 reads ByteBuf/Unpooled directly as well. Minecraft 26.2 declares io.netty:netty-buffer:4.2.15.Final."
+    },
+    {
+      "kind": "cache",
+      "group": "io.netty",
+      "artifact": "netty-transport",
+      "version": "4.2.15.Final",
+      "why": "The io.netty.channel hierarchy the reproduced packet-sender signatures live in (ChannelFutureListener, ChannelHandlerContext). Minecraft 26.2's own."
+    },
+    {
+      "kind": "cache",
+      "group": "io.netty",
+      "artifact": "netty-common",
+      "version": "4.2.15.Final",
+      "why": "netty-buffer and netty-transport reference it in their own signatures. Minecraft 26.2's own."
+    },
+    {
+      "kind": "cache",
+      "group": "com.google.guava",
+      "artifact": "guava",
+      "version": "33.6.0-jre",
+      "why": "Named directly by more than one module's sources, and named by authlib's own published signatures. Without it javac fails with 'CompletionFailure: cannot find symbol ... ImmutableList' while READING a Minecraft or authlib class, which looks like a compiler crash rather than a missing library. Minecraft 26.2 declares com.google.guava:guava:33.6.0-jre."
+    },
+    {
+      "kind": "cache",
+      "group": "org.apache.commons",
+      "artifact": "commons-lang3",
+      "version": "3.20.0",
+      "why": "org.apache.commons.lang3.math.Fraction is the return type of BundleContents.weight(), which a module must hold to compute a bundle slot's capacity, and org.apache.commons.lang3.function/mutable are named directly by three modules' sources. Minecraft 26.2 declares org.apache.commons:commons-lang3:3.20.0."
+    },
+    {
+      "kind": "cache",
+      "group": "io.netty",
+      "artifact": "netty-codec-base",
+      "version": "4.2.15.Final",
+      "why": "Measured, and it satisfies this file's own admission rule: net.neoforged:minecraft-dependencies:26.2 pins io.netty:netty-codec-base strictly to 4.2.15.Final, so it IS one of the jars the game already has. The symptom that found it: fabric-recipe-api-v1 failed to compile with 'ClientboundRecipeSyncPayload.java:59: error: cannot access DecoderException', pointing at 'throw new SkipPacketDecoderException(...)' - a class that IS on the class path. This file's first attempt at a fix added commons-codec, on the assumption that DecoderException meant org.apache.commons.codec.DecoderException. THAT WAS WRONG, and the way it was caught is worth keeping: an A/B probe that throws SkipPacketDecoderException failed BOTH with and without commons-codec on the path, and javap on the deployed class then printed the real answer - 'super_class: io/netty/handler/codec/DecoderException'. commons-codec is present in Minecraft 26.2's dependency list and may well belong here for some other reason, but it is NOT the fix for this error and claiming it was would have been a why-field that overstated itself. Same family as the brigadier and gson entries above: javac cannot read a class whose supertype it cannot resolve, and the diagnostic names the access rather than the missing jar."
+    },
+    {
+      "kind": "cache",
+      "group": "com.mojang",
+      "artifact": "brigadier",
+      "version": "1.3.10",
+      "why": "net.minecraft.network.chat.Component extends com.mojang.brigadier.Message, so javac cannot read Component at all without it ('cannot access Message'), which is a hard error and not the annotation-only [classfile] warning the mergetool/annotations jars produce. com.mojang:brigadier:1.3.10 is Minecraft 26.2's own."
+    },
+    {
+      "kind": "cache",
+      "group": "com.google.code.gson",
+      "artifact": "gson",
+      "version": "2.14.0",
+      "why": "net.minecraft.resources.RegistryOps is com.google.gson.JsonElement-based throughout, so javac cannot read it at all without gson - 'cannot find class file for com.google.gson.JsonElement' - which is a hard error. Named directly by fabric-resource-conditions-api-v1's sources as well. Minecraft 26.2 declares com.google.code.gson:gson:2.14.0."
+    },
+    {
+      "kind": "path",
+      "path": "platform\\neoforge\\build\\classes\\java\\main",
+      "why": "The host's own net.fabricmc.api.* shim, so a module's entrypoint class is a real implementor of the interface Forbric's runtime drives. Without it on the compile class path a module could accidentally define a second, incompatible ModInitializer - which would compile and then never be invoked."
+    }
+  ]
+}

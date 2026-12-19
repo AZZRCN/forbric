@@ -1,0 +1,18 @@
+{
+    "schema":  "forbric-native-module/1",
+    "release":  21,
+    "releaseWhy":  "Nothing in this module uses a preview API, so it compiles at the project default.",
+    "dependsOn":  [
+                      "fabric-api-base",
+                      "fabric-networking-api-v1"
+                  ],
+    "dependsWhy":  "Declared rather than discovered, because there is no build tool here to discover them and a dependency that exists only in javac\u0027s head silently breaks the day the modules are compiled in a different order.",
+    "compileClasspath":  [
+                             {
+                                 "group":  "net.fabricmc",
+                                 "artifact":  "sponge-mixin",
+                                 "version":  "0.17.3+mixin.0.8.7",
+                                 "why":  "Added 2026-10-24, when this module gained its first mixin config (fabric-events-interaction-v0.mixins.json). It carries ONE class, ServerPlayerGameModeMixin, which injects at the Block.destroy INVOKE inside the patched private removeBlock to fire PlayerBlockBreakEvents.AFTER. The anchor is one method down rather than missing: javap prints `private boolean removeBlock(BlockPos, BlockState, boolean, ItemStack)` and the call sits at offset 41, and both destroyBlock call sites pass their adjustedState local as that method state parameter. Without this entry javac reports \"package org.spongepowered.asm.mixin does not exist\". Same artefact the game already loads (sponge-mixin 0.17.3+mixin.0.8.7); no MixinExtras sugar is used."
+                             }
+                         ]
+}

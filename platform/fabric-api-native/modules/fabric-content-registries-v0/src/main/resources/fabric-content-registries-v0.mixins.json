@@ -1,0 +1,36 @@
+{
+  "required": true,
+  "package": "net.fabricmc.fabric.mixin.content.registry",
+  "compatibilityLevel": "JAVA_25",
+  "mixinextras": {
+    "minVersion": "0.5.0"
+  },
+  "mixins": [
+    "AxeItemAccessor",
+    "AxeItemMixin",
+    "BlockBehaviourAccessor",
+    "BlockBehaviourBlockStateBaseMixin",
+    "DecoratedPotPatternsMixin",
+    "FireBlockMixin",
+    "FuelValuesMixin",
+    "GiveGiftToHeroAccessor",
+    "GiveGiftToHeroMixin",
+    "HoeItemAccessor",
+    "IBlockStateExtensionTillableMixin",
+    "HoneycombItemMixin",
+    "PathfindingContextMixin",
+    "PotionBrewingBuilderMixin",
+    "ShovelItemAccessor",
+    "VillagerAccessor",
+    "VillagerMixin",
+    "WalkNodeEvaluatorMixin",
+    "WeatheringCopperMixin",
+    "WorkAtComposterAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

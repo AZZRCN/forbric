@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "fabric-api-lookup-api-v1",
+  "name": "Fabric API Lookup API (v1) (Forbric native)",
+  "version": "2.0.18+11e1c9a39e",
+  "environment": "*",
+  "license": "Apache-2.0",
+  "authors": [
+    "FabricMC"
+  ],
+  "entrypoints": {
+    "main": [
+      "net.fabricmc.fabric.impl.lookup.NativeBootstrap"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "fabric-api-base": "*",
+    "fabric-lifecycle-events-v1": "*"
+  },
+  "description": "A universal way to expose and query APIs. Native Forbric reimplementation: this jar declares no mixin config, the one mixin it needs an equivalent for is replaced by something strictly stronger, and custom.forbric:native records exactly which.",
+  "custom": {
+    "fabric-api:module-lifecycle": "stable",
+    "forbric:native": {
+      "implementation": "forbric-native-1.0.0",
+      "stands-in-for": "fabric-api-lookup-api-v1:2.0.18+11e1c9a39e",
+      "bundle": "0.161.0+26.2",
+      "source-sha256": "319E6BAD3A47BA64A3DF19E460A029CC21AE23AB47F4703693EDCC0AA0A9906A",
+      "mixins": "none: this jar declares no mixin config, so mixin selection cannot fail. Upstream declares 2 (fabric-api-lookup-api-v1.mixins.json, injectors.defaultRequire=1): BlockEntityTypeAccessor and ServerLevelMixin. MEASURED: upstream's 2 mixins carry ZERO classic injectors - MixinScope resolves none - so this module is one of the ones the assessment found clean. It is implemented natively anyway, because the project's model is native modules, not pinned jars.",
+      "access-widener": "none: upstream's access widener is not needed here. BlockEntityTypeAccessor reads the private field BlockEntityType.validBlocks; NeoForge's own patch adds a PUBLIC accessor for exactly that, 'public Set<Block> getValidBlocks() { return Collections.unmodifiableSet(this.validBlocks); }' at net/minecraft/world/level/block/entity/BlockEntityType.java:50-52 of the deployed patched source. That is what registerSelf/registerForBlockEntities use, so no access widener and no accessor mixin is required, and the reproduction is exact rather than approximate.",
+      "not-reproduced": [],
+      "not-reproduced-methods": [],
+      "mixin-only-divergences": [
+        "ServerLevelCache/never-mixed-in: upstream's ServerLevelMixin makes net.minecraft.server.level.ServerLevel implement net.fabricmc.fabric.impl.lookup.block.ServerLevelCache, giving each level a BlockPos -> weak BlockApiCache list that ServerBlockEntityEvents.BLOCK_ENTITY_LOAD and BLOCK_ENTITY_UNLOAD invalidate. Forbric does not patch Minecraft, so NO host object implements it: an instanceof test is false and a cast throws ClassCastException - loudly and early, the same treatment EntityLoadData gets in fabric-lifecycle-events-v1 and FabricServerConfigurationPacketListenerImpl in fabric-networking-api-v1. The interface is still published, because upstream publishes it in net.fabricmc.fabric.impl.lookup.block and a mod may reference the type; it is not a working seam. Note that reproducing the mixin would not be possible anyway: its static initialiser registers those two lifecycle events, and BOTH THROW in fabric-lifecycle-events-v1 (they are refused by name, because NeoForge posts no per-block-entity load or unload event). Reproducing it would make merely touching BlockApiCacheImpl a hard failure.",
+        "BlockApiCacheImpl/re-reads-the-level: because nothing can invalidate a cache, BlockApiCacheImpl.getBlockEntity() reads level.getBlockEntity(pos) on EVERY access and refreshes its memoised instance when the level's block entity changed, instead of trusting a blockEntityCacheValid flag that no event can clear. Observable consequence, stated exactly: the returned API object, the resolved provider and the arguments a provider sees are identical to upstream's in every case where upstream is correct, but the block-entity fetch is not memoised, so two calls to BlockApiCache.getBlockEntity() that straddle a change return two different objects where upstream would have returned the one it cached. Upstream's cache cannot return a stale entity either - that is what its listeners are for - and this one cannot by construction, which is the direction the trade was made in."
+      ],
+      "divergences-reported-at-runtime": [],
+      "runtime-divergences-not-event-constants": [
+        "the two entries above are printed at install time by net.fabricmc.fabric.impl.lookup.NativeBootstrap and again in the NATIVE-DIVERGENCE-LEDGER line at JVM exit, so they appear in every captured run rather than only in this file."
+      ]
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "id": "fabric-rendering-fluids-v1",
+  "name": "Fabric Rendering Fluids (v1) (Forbric native)",
+  "version": "6.0.4+06488ac19e",
+  "environment": "*",
+  "license": "Apache-2.0",
+  "icon": "assets/fabric-rendering-fluids-v1/icon.png",
+  "authors": [
+    "FabricMC"
+  ],
+  "entrypoints": {
+    "client": [
+      "net.fabricmc.fabric.impl.client.rendering.fluid.NativeBootstrap"
+    ]
+  },
+  "mixins": [
+    {
+      "config": "fabric-rendering-fluids-v1.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "accessWidener": "fabric-rendering-fluids-v1.classtweaker",
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "minecraft": ">=26.1-rc.2"
+  },
+  "description": "Hooks for registering fluid renders. Native Forbric reimplementation: the four published types, the two impl classes and the two client mixins are upstream's, one upstream injector that NeoForge deleted outright is re-hosted on the host's own replacement call site, and custom.forbric:native records by name every semantic that could not be reproduced.",
+  "custom": {
+    "fabric-api:module-lifecycle": "stable",
+    "forbric:native": {
+      "implementation": "forbric-native-1.0.0",
+      "stands-in-for": "fabric-rendering-fluids-v1:6.0.4+06488ac19e",
+      "bundle": "0.161.0+26.2",
+      "source-sha256": "392935F1E49D5C52E94556046B42566BCC39637274B35C19B4BE79371A69C593",
+      "api-package": "net.fabricmc.fabric.api.client.render.fluid.v1 - 3 top-level classes (FluidRenderHandler, FluidRendering with its nested DefaultRenderer, FluidRenderingRegistry). Copied from the read-only upstream clone E:\\forbric\\fabric-api, which is at exactly tag 0.161.0+26.2 (commit 6a8ed6bc5a15a01cd6979998fc950f32a67010dc), so they are verbatim rather than decompiled; the deployed jar's SHA-256 in api-surface.txt is what ContractCheck compares the compiled result against. FluidRenderingImpl and FluidRenderingRegistryImpl are verbatim too, with ONE added method recorded below.",
+      "source-version-check": "The clone is at the same tag the deployed bundle was built from, and the module version there (6.0.4) is the version inside fabric-rendering-fluids-v1-6.0.4+06488ac19e.jar, extracted from probe/analysis/fapi-bundle/fabric-api-0.161.0+26.2.jar. That is the ec56b6019e/06488ac19e build, NOT the 06488ac19c copy Sodium bundles - a different artefact with a different sha256. No network was used.",
+      "not-reproduced": [],
+      "why-not-reproduced-is-empty": "NOTHING is refused. The one upstream injector whose anchor NeoForge deleted outright (FluidRendererMixin's @ModifyExpressionValue over `? instanceof HalfTransparentBlock`) is OBSOLETED and REPRODUCED rather than refused, because the host's replacement is a single call site whose default behaviour is the same clause Fabric used - measured with javap -p -c on both the deployed NeoForge universal jar and the patched Minecraft jar, and recorded under obsolete-injectors with both byte-code facts. This module publishes no Event constant, so not-reproduced has no member it could legally name; ContractCheck's own rule is that every entry must name a real public field or no-argument method of a class in the declared packages.",
+      "obsolete-injectors": [
+        "net.fabricmc.fabric.mixin.client.rendering.fluid.FluidRendererMixin#modifyNonOverlayCheck: upstream's @ModifyExpressionValue over @Expression(\"? instanceof HalfTransparentBlock\") with @Local(name = \"relativeBlock\") named a local and an expression that the deployed host no longer contains. MEASURED: the token `instanceof` occurs ZERO times in the whole of net.minecraft.client.renderer.block.FluidRenderer in minecraft-patched-26.2.0.88.jar (javap -p -c, the entire method list), and FluidRenderer.java.patch shows the replacement verbatim - `Block relativeBlock = faceState.getBlock(); if (relativeBlock instanceof HalfTransparentBlock || relativeBlock instanceof LeavesBlock)` became `if (faceState.shouldDisplayFluidOverlay(level, pos.relative(faceDir), fluidState))`. With injectors.defaultRequire = 1 the upstream form would be a FATAL launch failure, so it cannot be kept even as a no-op. VERDICT: the mechanism is gone; the contract is delivered by the @WrapOperation below, on the host's own replacement call site.",
+        "net.fabricmc.fabric.mixin.client.rendering.fluid.FluidRendererMixin#modifyNonOverlayCheck (replacement): @WrapOperation at @At(INVOKE, target = BlockState.shouldDisplayFluidOverlay(Lnet/minecraft/client/renderer/block/BlockAndTintGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/material/FluidState;)Z) in FluidRenderer.tesselate. The handler's parameter table was read from the bytecode descriptor rather than counted by hand (receiver BlockState, then the three call arguments, then Operation<Boolean>). Why it is a reproduction and not an approximation: (1) the call site is SINGULAR - the patched Minecraft jar contains exactly one invokevirtual of that method, at offset 1494 of tesselate, so there is no selector ambiguity for a classic @Redirect body to run twice and this wrap cannot fire somewhere upstream's injector did not; (2) the host's default answer is the SAME CLAUSE Fabric used - measured with javap -p -c, IBlockStateExtension.shouldDisplayFluidOverlay forwards to Block.shouldDisplayFluidOverlay, whose NeoForge default body is `getBlock() instanceof HalfTransparentBlock || getBlock() instanceof LeavesBlock`, clause for clause FluidRenderingRegistryImpl.isBlockTransparent's own default; (3) a block with a registered transparency takes the registry's answer unconditionally, which is exactly upstream's behaviour. The single reachable difference is a NeoForge block that OVERRIDES shouldDisplayFluidOverlay for itself - a facility Fabric has no analogue for - and it is named as a runtime divergence rather than papered over."
+      ],
+      "source-adaptations": [
+        "FluidRendererMixin.java: the @Definition/@Expression @ModifyExpressionValue injector is replaced by the @WrapOperation recorded above (same class, same method, same reach). The @Inject(method = \"tesselate\", at = @At(\"HEAD\"), cancellable = true) injector is upstream's, unchanged, and its parameter table matches the deployed tesselate exactly (javap -p -s).",
+        "FluidRenderingRegistryImpl.java: ONE added method, hasTransparencyOverride(Block), returning TRANSPARENCY_FOR_OVERLAY.containsKey(block). It is in net.fabricmc.fabric.impl.client.rendering.fluid, which is NOT this module's published surface (api-surface.txt lists net.fabricmc.fabric.api.client.render.fluid.v1), so upstream's member and generic comparisons do not see it and no mod can reach it by accident. It exists so the wrap above can ask 'did a mod register an override for this block?' rather than overwriting the host's per-block answer with a hardcoded instanceof.",
+        "NativeBootstrap.java is new: upstream's module has no entrypoint at all, and a native module's host integration must be measured rather than assumed."
+      ],
+      "dependency-divergence": "Upstream's fabric.mod.json declares depends fabric-api-base besides fabricloader. This module's fabric.mod.json does NOT declare it, and the reason is measured rather than stylistic: a scan of every net.fabricmc.fabric.api.* import across this module's seven sources finds only the four types the module itself publishes - no Event, no EventFactory, no TriState. Declaring a dependency the code does not make would widen the module closure on a claim that is not true, and the closure check exists to make that fail rather than pass. Upstream's `fabric-rendering-fluids-v1 >= 2.0.0` bound that Sodium's metadata repeats is about this module's own API version and is recorded in api-surface.txt, not expressed as a native dependency edge.",
+      "class-tweaker": "fabric-rendering-fluids-v1.classtweaker, upstream's own, unchanged: one classTweaker v1 official header and ONE directive - `transitive-accessible field net/minecraft/client/renderer/block/FluidRenderer fluidModels Lnet/minecraft/client/renderer/block/FluidStateModelSet;`. NOTHING was added and nothing dropped. Unlike fabric-renderer-api-v1 and fabric-block-getter-api-v2, this module needs NO compile-time overlay, and that is a measurement rather than an omission: no source in this module reads FluidRenderer.fluidModels (the only mention of it is a javadoc {@link} in FluidRenderHandler and FluidRendering), so the widening is a RUNTIME contract for other mods only. The module whose build needs it is the one that names it, and none does.",
+      "mixins": "2 mixins, upstream's count, in one client-only config with required: true and injectors.defaultRequire = 1: FluidStateModelSetMixin (upstream's @WrapMethod bake, unchanged; the deployed FluidStateModelSet.bake(MaterialBaker) is static and returns java.util.Map, measured with javap -p -s) and FluidRendererMixin (upstream's HEAD injector unchanged, plus the re-hosting wrap recorded above in place of the deleted expression injector). ContractCheck asserts the config, the count and that both class files are in the jar.",
+      "guard": "net.fabricmc.fabric.impl.client.rendering.fluid.NativeBootstrap, called from the module's client entrypoint, checks four things whose failure is otherwise silent on this host: (i) the class tweaker's one directive actually took effect on the LOADED FluidRenderer - FluidRenderer.class.getDeclaredField(\"fluidModels\") is public, because Forbric's discovery layer reports a class tweaker as applied whether or not it stuck, and a Fabric mod compiled against the widened field would then fail with IllegalAccessError; (ii) the three mixin anchors still exist with the descriptors the mixins name - FluidRenderer.tesselate(BlockAndTintGetter,BlockPos,Output,BlockState,FluidState), BlockState.shouldDisplayFluidOverlay(BlockAndTintGetter,BlockPos,FluidState) and FluidStateModelSet.bake(MaterialBaker); (iii) the registry answers Fabric's own clause in BOTH directions on real blocks (stone false, glass and leaves true), an explicit setBlockTransparency is visible through hasTransparencyOverride and isBlockTransparent and is reverted afterwards, and FluidRenderingRegistry.get is never null; (iv) the DefaultRenderer bridge is driven END TO END in both directions - a handler that calls FluidRenderHandler.super.renderFluid must reach the supplied DefaultRenderer, a handler that does not must not, and IS_RENDERING_VANILLA_DEFAULT must be unbound once the call returns, because ScopedValue's failure mode is a silent fall-through rather than an exception. A failure throws IllegalStateException named FORBRIC-FLUID-BRIDGE-NOT-ARMED out of the client entrypoint, which the host reports as FORBRIC_FABRIC_FAILURE phase=entrypoint."
+    }
+  }
+}

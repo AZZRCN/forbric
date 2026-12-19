@@ -1,0 +1,8 @@
+{
+  "schema": "forbric-native-module/1",
+  "release": 21,
+  "releaseWhy": "Nothing in this module uses a preview API, so it compiles at the project default.",
+  "dependsOn": ["fabric-api-base", "fabric-api-lookup-api-v1"],
+  "dependsWhy": "This module's published surface is expressed in fabric-api-lookup-api-v1's types (Storage's SIDED/ITEM lookups are BlockApiLookup/ItemApiLookup, and the client rendering helper keys its handler map by ApiProviderMap). The module cannot even be loaded without that jar, so the dependency is declared rather than discovered.",
+  "compileClasspath": []
+}

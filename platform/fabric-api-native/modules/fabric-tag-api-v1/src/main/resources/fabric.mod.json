@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "id": "fabric-tag-api-v1",
+  "provides": [
+    "fabric-client-tags-api-v1"
+  ],
+  "name": "Fabric Tag API (v1) (Forbric native)",
+  "version": "2.1.4+515ac5339e",
+  "environment": "*",
+  "license": "Apache-2.0",
+  "authors": [
+    "FabricMC"
+  ],
+  "entrypoints": {
+    "main": [
+      "net.fabricmc.fabric.impl.tag.TagInit"
+    ]
+  },
+  "mixins": [
+    "fabric-tag-api-v1.mixins.json"
+  ],
+  "accessWidener": "fabric-tag-api-v1.classtweaker",
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "fabric-resource-loader-v1": "*"
+  },
+  "description": "Hooks for working with tags. Native Forbric reimplementation: the published API types are upstream's verbatim, six of upstream's eight mixins are shipped, and the removal machinery upstream re-implements in the loader is OBSOLETED by the host, which already has it.",
+  "custom": {
+    "fabric-api:module-lifecycle": "stable",
+    "forbric:native": {
+      "implementation": "forbric-native-1.0.0",
+      "stands-in-for": "fabric-tag-api-v1:2.1.4+515ac5339e",
+      "bundle": "0.161.0+26.2",
+      "source-sha256": "8E5EAE826343ACAC61219DE8B0077B2180C35DD34301F32B3BC107EFC8965207",
+      "api-package": "net.fabricmc.fabric.api.tag.v1 (FabricTagFile) and net.fabricmc.fabric.api.tag.client.v1 (ClientTags). Copied from the read-only upstream clone E:\\forbric\\fabric-api, which is at exactly tag 0.161.0+26.2 (gradle.properties: minecraft_version=26.2, loader_version=0.18.4, version=0.161.0), so they are verbatim source rather than decompiled. The impl and mixin packages are upstream's source except where section host-obsoletes and section mixin-reductions below name a change.",
+      "not-reproduced": [],
+      "why-not-reproduced-is-empty": "No member of the published surface is refused. Both published packages are shipped whole and verbatim, and the two features behind them (tag-entry removal, tag alias groups) are implemented. What IS dropped is two of upstream's eight MIXINS, and both are dropped because the host already implements the behaviour they were written to supply - OBSOLETED, which this project treats as a first-class verdict distinct from a refusal. They are named individually in not-reproduced-mixins below rather than hidden in this field, because a mixin is not a published member and listing one here would make ContractCheck try to load a class that is correctly absent.",
+      "not-reproduced-mixins": [
+        "net.fabricmc.fabric.mixin.tag.TagLoaderMixin - ALL SIX of its injectors. OBSOLETED: the deployed NeoForge 26.2 net.minecraft.tags.TagLoader already implements tag-entry removal itself (deployed_patches/net/minecraft/tags/TagLoader.java.patch adds `parsedContents.remove().forEach(e -> tagContents.add(new TagLoader.EntryWithSource(e.withRequired(false), sourceId, true)))` to load(), `entry.remove() ? values::remove : values::add` to tryBuildTag(), and the `boolean remove` component to EntryWithSource). Upstream's six injectors exist only to build that same behaviour out of ThreadLocals because the Fabric API ships against vanilla; against this host they would be a second implementation of a mechanism that is already there.",
+        "net.fabricmc.fabric.mixin.tag.TagEntryAccessor - OBSOLETED. It exists so TagRemovalInternals.addRemoveEntry could read TagEntry's private `id` and `tag` to re-create an entry as optional. This host's TagLoader already performs that conversion (`e.withRequired(false)`), and nothing in this module now constructs an entry.",
+        "net.fabricmc.fabric.impl.tag.TagRemovalInternals' ScopedValue TAG_ID_SCOPED_VALUE, its two ThreadLocal maps (TAG_SOURCE_ORDER, REMOVE_ENTRIES) and its five methods addTagSource, addRemoveEntry, isEntryRemove, mergeAddedAndRemovedEntries, removeTagRemovalReference(s) - OBSOLETED by the same host mechanism. What remains of the class is modifyTagFileCodec, which supplies the one thing the host does not.",
+        "net.fabricmc.fabric.mixin.tag.TagFileMixin's `@Unique private List<TagEntry> remove = Collections.emptyList()` field and its `remove()`/`fabric_setRemove` overrides - OBSOLETED. The deployed net.minecraft.tags.TagFile is a RECORD with a third component `List<TagEntry> remove`, so it already declares a field and an accessor of exactly those names; shipping upstream's field would have produced a duplicate field name, and shipping upstream's remove() would have collided with the record's own method. The interface injection in the class tweaker supplies FabricTagFile and the record's own accessor satisfies it.",
+        "net.minecraft.tags.TagLoader$SortingEntry in fabric-tag-api-v1.classtweaker - upstream widens it for the dropped TagLoaderMixin's @ModifyArg. Nothing else in this module names it, so the directive is dropped rather than kept as a directive that widens nothing."
+      ],
+      "known-divergences": [
+        "JSON FIELD NAME. Fabric's removal field is `fabric:remove`. The host's is `remove`. This module makes the deployed codec answer to BOTH: TagFileMixin wraps TagFile.<clinit>'s RecordCodecBuilder.create call so that the returned codec reads `fabric:remove` (lenient, optional, default empty) in addition to the host's own `values`, `replace` and `remove`, and appends the entries it finds to the record's own removal list. Decoding is therefore faithful for both names. ENCODING IS NOT SYMMETRIC: because the record has one removal list, an encoded TagFile emits the same entries under BOTH `remove` (the host's own member, unchanged) and `fabric:remove` (this module's member). Reading that output back produces the same tag contents, because removal is idempotent, but the emitted JSON carries a field upstream's codec would not have written. Tag files are an input format; nothing in Forbric encodes one."
+      ],
+      "host-obsoletes": "MEASURED against the deployed artifact, not assumed. probe/analysis/patchmap/deployed_patches/net/minecraft/tags/TagFile.java.patch shows NeoForge 26.2 changing `record TagFile(List<TagEntry> entries, boolean replace)` into `record TagFile(List<TagEntry> entries, boolean replace, List<TagEntry> remove)` with `TagEntry.CODEC.listOf().optionalFieldOf(\"remove\", List.of()).forGetter(TagFile::remove)`, and TagLoader.java.patch shows the matching loader changes. So upstream's whole TagLoaderMixin/TagEntryAccessor/TagRemovalInternals stack is a re-implementation of something the host already has, and it is dropped rather than ported.",
+      "mixins": "SIX of upstream's EIGHT: TagFileMixin (reduced to the codec wrapper), MappedRegistryMixin, MappedRegistry2Mixin, MappedRegistry3Mixin, MappedRegistryTagSet2Accessor, ReloadableServerResourcesMixin. The two dropped are named under not-reproduced and both are OBSOLETED.",
+      "mixin-reductions": "Two upstream mixins carry a `@Unique` field WITH AN INITIALISER, the shape this host drops silently (probe/evidence/UNIQUE-FIELD-INITIALISER-DETECTION-2026-10-06.md). (1) TagFileMixin's `@Unique private List<TagEntry> remove = Collections.emptyList()` is not shipped at all - the host record already has the field. (2) MappedRegistryMixin's `@Unique private static final Logger LOGGER = LoggerFactory.getLogger(\"fabric-tag-api-v1\")` is not shipped: the instance field `pendingTagAliasGroups` keeps upstream's declaration exactly (no initialiser; null is the meaningful state) and the one info line and one debug line obtain their logger at the call site instead. No mixin in this module declares a field with an initialiser.",
+      "class-tweaker": "Upstream's own file, MINUS `accessible class net/minecraft/tags/TagLoader$SortingEntry`, which was needed only by the dropped TagLoaderMixin. The three remaining directives are upstream's verbatim: `accessible class net/minecraft/core/MappedRegistry$TagSet` (the deployed type is `private interface TagSet`, shadowed by MappedRegistryMixin), `accessible field net/minecraft/core/HolderSet$Named contents Ljava/util/List;` (written by fabric_applyPendingTagAliases), and `transitive-inject-interface net/minecraft/tags/TagFile net/fabricmc/fabric/api/tag/v1/FabricTagFile`.",
+      "divergences-reported-at-runtime": []
+    }
+  }
+}

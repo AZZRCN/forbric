@@ -1,0 +1,8 @@
+# Forbric mixin hook disables: take ONE injector annotation off ONE method, keep the rest of the class, and
+# say which hook is now absent. This is for anchors whose call edge moved AND whose value type changed,
+# where a retarget would be a behaviour rewrite rather than a repair.
+# Format (tab separated): modId  config  mixinClass  handler  targetContains  reason
+# handler is the JAVA METHOD NAME carrying the injector (not the target method it injects into);
+# targetContains is a substring of the injector target; use * for "any injector on this method".
+lithium	lithium.mixins.json	block.hopper.HopperBlockEntityMixin	getExtractInventory	getSourceContainer	26.2 replaced HopperBlockEntity.getSourceContainer(Level,BlockPos,Hopper) with getSourceContainerOrHandler(...) whose result is a ContainerOrHandler, not a Container. A require=0 redirect whose target is gone is silently skipped: lithium boots and this shortcut does nothing. The value type changed, so a retarget would be a behaviour rewrite; disabling this one hook by name keeps the rest of the mixin and says which shortcut is absent.
+lithium	lithium.mixins.json	block.hopper.HopperBlockEntityMixin	getLithiumOutputInventory	getAttachedContainer	Same shape: 26.2 calls getContainerOrHandlerAt(Level,BlockPos,Direction) and gets a ContainerOrHandler, so the require=0 redirect on getAttachedContainer is skipped in silence. Disabled by name rather than retargeted, because the handler consumes a Container and the call now produces a different type.

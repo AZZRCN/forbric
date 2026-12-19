@@ -1,0 +1,23 @@
+{
+  "schema": "forbric-native-module/1",
+  "release": 25,
+  "releaseWhy": "MEASURED from the artefact, not copied from a neighbour. Upstream's two own mixin configs both declare \"compatibilityLevel\": \"JAVA_25\", and the upstream jar's class files are major 69 - the same reading that set fabric-serialization-api-v1, fabric-particles-v1, fabric-screen-api-v1, fabric-renderer-api-v1 and fabric-renderer-indigo to 25. Compiling at 25 means this module's classes are no less readable than the artefact they stand in for.",
+  "dependsOn": [
+    "fabric-api-base"
+  ],
+  "dependsWhy": "Exactly what upstream's build.gradle names in moduleDependencies - fabric-api-base and nothing else - and the source agrees: the twelve files import org.spongepowered.asm.mixin, net.minecraft.util.debug, MixinExtras, net.fabricmc.loader.api and this module's OWN net.fabricmc.fabric.impl.debug classes. Upstream's fabric.mod.json ALSO declares fabric-registry-sync-v0, which the gradle file does not, and the sources do not reference it either: the only occurrences of the word registry in them are this module's own class names, ClientDebugSubscriptionRegistry and DebugRendererRegistry. So the runtime declaration is kept in fabric.mod.json because upstream makes it, and it is deliberately NOT added here, because a compile dependency nothing compiles against would be a claim this module cannot back.",
+  "compileClasspath": [
+    {
+      "group": "net.fabricmc",
+      "artifact": "sponge-mixin",
+      "version": "0.17.3+mixin.0.8.7",
+      "why": "Four of the twelve sources are mixin classes: @WrapOperation once, @Inject three times and @Shadow once, all from org.spongepowered.asm.mixin. It is the same jar Forbric's bootstrap and Mixin service already ship."
+    },
+    {
+      "group": "io.github.llamalad7",
+      "artifact": "mixinextras-neoforge",
+      "version": "0.5.4",
+      "why": "MEASURED, not guessed from the mixins.json metadata. Both configs declare \"mixinextras\": { \"minVersion\": \"0.5.0\" }, which is a claim about the runtime, but the COMPILE need is separate and real: the sources import com.llamalad7.mixinextras.injector (twice), com.llamalad7.mixinextras.expression (twice) and com.llamalad7.mixinextras.sugar (once), and one mixin carries @WrapOperation. This is the coordinate an existing module in this tree already declares, so it is proven to resolve out of the Gradle cache."
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "net.fabricmc.fabric.mixin.networking.codec",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "NetworkRegistryPayloadFlowMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

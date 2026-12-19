@@ -1,0 +1,5 @@
+# classtweaker files are compared byte-for-byte against the upstream jars, so they must
+# check out exactly as stored. Without this, core.autocrlf rewrites them to CRLF and the
+# contract check fails on a fresh checkout for ten unrelated modules.
+*.classtweaker -text
+*.accesswidener -text

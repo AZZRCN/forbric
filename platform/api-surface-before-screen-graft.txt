@@ -1,0 +1,37 @@
+# fabric-api-native/api-surface.txt
+#
+# The module ledger. The acceptance harness reads this file; a module absent from it is NOT
+# implemented, and the harness says so by name rather than assuming.
+#
+# Column layout (tab separated), one row per implemented module:
+#
+#   id <TAB> upstream-version <TAB> upstream-sha256 <TAB> java-package-prefixes (comma separated)
+#
+# RULES
+#  1. A row is only added once the module's FULL contract is implemented, not when the sample
+#     mods pass. The list of things deliberately not reproduced lives in the module's
+#     fabric.mod.json under custom.forbric:native.not-reproduced, and the acceptance harness
+#     prints it.
+#  2. upstream-version and upstream-sha256 identify the exact deployed jar the implementation
+#     was written against, so a later batch can prove which upstream it followed.
+#  3. The bundle version is recorded once, below.
+#  4. "Full contract" means the compiled surface. Coverage of that surface at RUNTIME is a
+#     separate claim and is recorded per module in probe/evidence/. For
+#     fabric-lifecycle-events-v1 the server half is exercised end-to-end by
+#     probe/run-native-fabric-e2e.ps1; the client half is compiled and ledgered but has not been
+#     run on a live client, and saying otherwise would be exactly the kind of overclaim this
+#     ledger exists to prevent.
+#
+# bundle: 0.161.0+26.2 (fabric-api-0.161.0+26.2.jar)
+# bundle-sha256: (see probe/analysis/BUNDLE_MEASUREMENT.txt for the measured inventory)
+
+fabric-api-base	2.0.4+ece063239c	ED2828C21A41E1DE67438A0740D5F61ECC1C12258ACDB4133938500DE79E78E9	net.fabricmc.fabric.api.event,net.fabricmc.fabric.api.util
+fabric-lifecycle-events-v1	4.1.3+4575b05f9c	1FC939EF019B78F21527FB468C63127218269BD92334B268BF9396A03D140200	net.fabricmc.fabric.api.event.lifecycle.v1,net.fabricmc.fabric.api.client.event.lifecycle.v1
+fabric-events-interaction-v0	5.2.8+515ac5339e	2ADC42C9E1072DEDD0EABCFD9E6A858CBAB451CDFC9BF8FF195F3403ADD7BDA2	net.fabricmc.fabric.api.block,net.fabricmc.fabric.api.entity,net.fabricmc.fabric.api.event.player,net.fabricmc.fabric.api.event.client.player
+fabric-networking-api-v1	6.3.4+2989c6a09e	10B88A11D0C534810BEE2CE10B3E70482200F20BA92F1FA5457CE81B6649B923	net.fabricmc.fabric.api.networking.v1,net.fabricmc.fabric.api.client.networking.v1
+fabric-api-lookup-api-v1	2.0.18+11e1c9a39e	319E6BAD3A47BA64A3DF19E460A029CC21AE23AB47F4703693EDCC0AA0A9906A	net.fabricmc.fabric.api.lookup.v1
+fabric-transfer-api-v1	8.0.13+11dbb7d79e	546E5DC5F364C65A9F1F011D589514B9807059D107FB55FCCC13DD377BF88C26	net.fabricmc.fabric.api.transfer.v1
+fabric-resource-conditions-api-v1	6.1.0+10e9a28b9e	BEDF189C0FC5A1314EFAB58EC1B168F236740DDFCFE54F766AA204A260F369B8	net.fabricmc.fabric.api.resource.conditions.v1
+fabric-item-api-v1	14.5.0+c68f6cbe9e	074DC670B3D862345F3B7823D47AD0B0FA559C04760A353673D7F36C29A4957E	net.fabricmc.fabric.api.item.v1,net.fabricmc.fabric.api.client.item.v1
+fabric-menu-api-v1	2.0.17+086d547a9e	6F1B81C71BDF4E5FC2FB2485F127D537FD1D6EC8FA2AD507E773310F1CFE7161	net.fabricmc.fabric.api.menu.v1
+fabric-renderer-api-v1	14.1.4+2b0d8a229e	CAF1BE7DBC73479618C689D3F2161F500822E4A0EBFFD9B3836641E1874F2B0E	net.fabricmc.fabric.api.client.renderer.v1

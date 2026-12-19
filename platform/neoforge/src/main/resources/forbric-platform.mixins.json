@@ -1,0 +1,36 @@
+{
+  "required": true,
+  "package": "dev.forbric.platform.neoforge.mixin",
+  "plugin": "dev.forbric.platform.neoforge.mixin.CompatShapePlugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "BootstrapModuleReadsMixin",
+    "BuiltInRegistriesBootstrapMixin",
+    "BlockStateIdTableMixin",
+    "IntrusiveHolderCensusMixin",
+    "LateBuiltInRegistryWriteMixin",
+    "MappedRegistryIntrusiveHoldersAccessor",
+    "PartialTagBuildMixin",
+    "FabricModPackMetadataMixin",
+    "GlxProbeMixin"
+  ],
+  "client": [
+    "EarlyFabricPayloadMixin",
+    "FogRendererShapeAnchor",
+    "ScreenEffectShapeAnchor",
+    "AutoOpenWorldMixin",
+    "UnregisteredBlockEntityRendererMixin",
+    "BarrierProbeMixin",
+    "OverlayProbeMixin",
+    "MinecraftConstructorMixin",
+    "PackRepositoryDiscoverMixin",
+    "ParticleResourcesShapeAnchor",
+    "ReloadListenerNameMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

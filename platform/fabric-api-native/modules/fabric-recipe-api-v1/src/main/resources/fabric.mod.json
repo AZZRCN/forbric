@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "id": "fabric-recipe-api-v1",
+  "name": "Fabric Recipe API (v1) (Forbric native)",
+  "version": "9.0.22+11e1c9a39e",
+  "environment": "*",
+  "license": "Apache-2.0",
+  "icon": "assets/fabric-recipe-api-v1/icon.png",
+  "contact": {
+    "homepage": "https://fabricmc.net",
+    "irc": "irc://irc.esper.net:6667/fabric",
+    "issues": "https://github.com/FabricMC/fabric/issues",
+    "sources": "https://github.com/FabricMC/fabric"
+  },
+  "authors": [
+    "FabricMC"
+  ],
+  "mixins": [
+    "fabric-recipe-api-v1.mixins.json",
+    {
+      "config": "fabric-recipe-api-v1.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "accessWidener": "fabric-recipe-api-v1.classtweaker",
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "fabric-networking-api-v1": "*",
+    "fabric-lifecycle-events-v1": "*"
+  },
+  "entrypoints": {
+    "main": [
+      "net.fabricmc.fabric.impl.recipe.ingredient.CustomIngredientInit",
+      "net.fabricmc.fabric.impl.recipe.ingredient.CustomIngredientSync",
+      "net.fabricmc.fabric.impl.recipe.sync.RecipeSyncImpl"
+    ],
+    "client": [
+      "net.fabricmc.fabric.impl.recipe.ingredient.client.CustomIngredientSyncClient",
+      "net.fabricmc.fabric.impl.recipe.sync.client.RecipeSyncImplClient"
+    ]
+  },
+  "description": "Recipe extensions such as creation of new types of recipe ingredients and recipe synchronization. Native Forbric reimplementation: upstream's forty-three sources and its own mixins, compiled against the NeoForge host with no Fabric API jar.",
+  "custom": {
+    "fabric-api:module-lifecycle": "stable",
+    "forbric:native": {
+      "implementation": "forbric-native-1.0.0",
+      "stands-in-for": "fabric-recipe-api-v1:9.0.22+11e1c9a39e",
+      "bundle": "0.161.0+26.2",
+      "source-sha256": "9A3B476FFCE2F9A9C05DCAE50ED8AA5448D23DE746483BFDFF82F534DE95F7DF",
+      "mixins": "upstream's own two configs, unchanged: one common and one client (environment=client). Both are listed in the manifest exactly as upstream lists them. Whether their anchors survive in the patched host is what MixinScope over this jar measures, and that measurement is recorded in probe/evidence/.",
+      "access-widener": "upstream's own fabric-recipe-api-v1.classtweaker, byte-for-byte: extendable class Ingredient, two accessible Ingredient members, two accessible Connection/ServerLoginPacketListenerImpl fields, and three transitive-inject-interface directives. The Ingredient directives are the module's known hazard - Fabric's Ingredient is a final-shaped class on this host and the module both extends and implements against it - so a failure here is expected to be semantic rather than mechanical, and is measured at launch rather than assumed.",
+      "divergences": [
+        "custom-ingredient-supertypes: Fabric's CustomIngredient must be usable wherever the host's ICustomIngredient is, and Ingredient.getCustomIngredient() returns ICustomIngredient on this host while Fabric's FabricIngredient declares the same name returning CustomIngredient. The bridge makes CustomIngredient EXTEND net.neoforged.neoforge.common.crafting.ICustomIngredient - it unifies the two types instead of choosing one, and it changes no name, hides no member and removes no capability. It forces two authored mappings, both named here: isSimple() = !requiresTesting(), and getType() built from the serializer's own codecs via CustomIngredientTypes.of(serializer); IngredientType is the host's record holder, so nothing is registered or invented - javap shows both the (MapCodec) and the (MapCodec, StreamCodec) constructors. OWNER DECISION PENDING: this sits on the boundary of the type-name-collision class the owner reserved for negotiation; it is additive and reversible, but it is not mine to declare settled.",
+        "foreign-custom-ingredient-policy: three call sites (CustomIngredientStreamCodec, OptionalCustomIngredientStreamCodec, IngredientMixin) now read getCustomIngredient() with the host's static type, and a foreign ICustomIngredient that is NOT a Fabric one has no Fabric meaning. This module answers null, which matches shouldEncodeFallback(@Nullable) and lets the caller fall back; throwing a ClassCastException was the alternative and was rejected because a foreign ingredient is a normal state on a host whose own API creates them. Upstream never has to answer this question.",
+        "connection-accessor-removed: upstream ships an interface ServerCommonPacketListenerImplAccessor with @Accessor getConnection(). On this host the class already declares public Connection getConnection(), so Mixin refused to merge - InvalidMixinException, cannot overwrite the method because @Overwrite is required by the parent configuration - and the CLIENT crashed during the configuration phase. The accessor was deleted from the mixin config and from the jar, and RecipeSyncImpl now calls the host's own getter directly. Observable behaviour is identical; the cast chain is one link shorter."
+      ]
+    }
+  }
+}

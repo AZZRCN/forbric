@@ -1,0 +1,8 @@
+{
+  "schema": "forbric-native-module/1",
+  "release": 21,
+  "releaseWhy": "Nothing in this module uses a preview API, so it compiles at the project default.",
+  "dependsOn": ["fabric-api-base", "fabric-lifecycle-events-v1"],
+  "dependsWhy": "Declared rather than discovered. Kept explicit so a future reader does not have to re-derive the edge.",
+  "compileClasspath": []
+}

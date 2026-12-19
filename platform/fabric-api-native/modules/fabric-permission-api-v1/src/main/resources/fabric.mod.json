@@ -1,0 +1,50 @@
+{
+    "schemaVersion":  1,
+    "id":  "fabric-permission-api-v1",
+    "name":  "Fabric Permission API (v1)",
+    "version":  "1.0.5+e442d8d09e",
+    "environment":  "*",
+    "license":  "Apache-2.0",
+    "icon":  "assets/fabric-permission-api-v1/icon.png",
+    "contact":  {
+                    "homepage":  "https://fabricmc.net",
+                    "irc":  "irc://irc.esper.net:6667/fabric",
+                    "issues":  "https://github.com/FabricMC/fabric/issues",
+                    "sources":  "https://github.com/FabricMC/fabric"
+                },
+    "authors":  [
+                    "FabricMC"
+                ],
+    "depends":  {
+                    "fabricloader":  "\u003e=0.18.4"
+                },
+    "entrypoints":  {
+
+                    },
+    "description":  "General-use permission api",
+    "mixins":  [
+                   "fabric-permission-api-v1.mixins.json"
+               ],
+    "accessWidener":  "fabric-permission-api-v1.classtweaker",
+    "custom":  {
+                   "fabric-api:module-lifecycle":  "stable",
+                   "forbric:native":  {
+                                          "implementation":  "forbric-native-1.0.0",
+                                          "stands-in-for":  "fabric-permission-api-v1:1.0.5+e442d8d09e",
+                                          "bundle":  "0.161.0+26.2",
+                                          "source-sha256":  "D334FF3AF4E641255D444558E847F68DFB923FCC5D5C5C9CFBD5D25310E3FEFB",
+                                          "api-package":  "net.fabricmc.fabric.api.permission.v1: MutablePermissionContext, PermissionContext, PermissionContextOwner, PermissionEvents, PermissionNode, PermissionPredicates. All FIFTEEN source files are byte-for-byte upstream text, verified by SHA-256 over the copied tree against the read-only upstream clone E:\\forbric\\fabric-api at tag 0.161.0+26.2, single source root src/main/java.",
+                                          "class-files":  "21 shipped, against upstream\u0027s 23. Upstream carries 20 real classes plus 3 package-info classes; this jar carries 21. Difference 2, measured with the JDK\u0027s jar tool over both jars: upstream stores package-info as a SOURCE file for some packages and generates the rest at build time.",
+                                          "not-reproduced":  [
+
+                                                             ],
+                                          "not-reproduced-methods":  [
+
+                                                                     ],
+                                          "identity":  "PENDING FIRST BUILD.",
+                                          "mixins":  "TWO mixin classes in ONE config: CommandSourceStackMixin and EntityMixin. Injector census over all fifteen sources: @Inject twice, @ModifyReturnValue once, @Unique four times. Both @Inject targets sit on the command path and on the entity path, which is the surface NeoForge changed most - so this module is also the first candidate that probe\\self-mixin-scope.ps1 was run against BEFORE the acceptance, rather than after.",
+                                          "verification":  "BUILD-TIME, measured rather than claimed: ContractCheck compares this module against the exact upstream jar the ledger names, recomputes that jar SHA-256 (D334FF3AF4E641255D444558E847F68DFB923FCC5D5C5C9CFBD5D25310E3FEFB, matched) and covers its public and protected members through the shared coverage check. The build that first shipped it reported 621 classes and 2611 public/protected members across 36 modules, against 610 and 2554 across 35 immediately before. It needed NO class-tweaker overlay despite carrying two transitive-inject-interface directives, because its sources only IMPLEMENT the injected interface and never CALL an injected member through javac - the judged distinction this repository has been building since fabric-renderer-indigo, and this is the fifth data point and the second on the \u0027does not need it\u0027 side. The build printed exactly that: it compiled 15 sources at release 25 with two module-declared jars and zero errors, and no FORBRIC-CLASS-TWEAKER-OVERLAY line.",
+                                          "not-yet-verified":  "Stated plainly, because a manifest that lists only what went well is the thing this project discipline exists to prevent. (1) NO BESPOKE RUNTIME GUARD was written for this module: nothing measures from inside the game that CommandSourceStack and Entity really implement PermissionContextOwner after the two transitive-inject-interface directives apply. A mod calling a FabricTagKey-style method would fail with IncompatibleClassChangeError if they did not. (2) THE PRE-FLIGHT RAN BEFORE THE ACCEPTANCE AND REPORTED ONE FINDING, and it is recorded rather than tidied away: TARGET_METHOD_ABSENT_BOTH on CommandSourceStackMixin.copyOriginalOwner, whose @ModifyReturnValue selector is the REGEX /^with/ desc=/CommandSourceStack;$/. MixinScope cannot resolve a regex selector, so it reports the target as absent from both the vanilla and the patched jar; the acceptance then PASSED, so the injector did land. That is a true reading of a limit in the tool, not a defect in the module - and it is the reason this tool is described as advisory rather than as a gate. (3) Both @Inject targets sit on the command path and on the entity-construction path, which is the surface NeoForge changed most and where three earlier modules were reverted. This one passed; that is a measurement of this module, not a generalisation."
+                                      }
+               }
+}

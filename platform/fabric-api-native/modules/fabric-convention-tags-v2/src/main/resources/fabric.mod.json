@@ -1,0 +1,54 @@
+{
+    "schemaVersion":  1,
+    "id":  "fabric-convention-tags-v2",
+    "name":  "Fabric Convention Tags (v2)",
+    "version":  "4.7.1+1f023a9e9e",
+    "environment":  "*",
+    "license":  "Apache-2.0",
+    "icon":  "assets/fabric-convention-tags-v2/icon.png",
+    "contact":  {
+                    "homepage":  "https://fabricmc.net",
+                    "irc":  "irc://irc.esper.net:6667/fabric",
+                    "issues":  "https://github.com/FabricMC/fabric/issues",
+                    "sources":  "https://github.com/FabricMC/fabric"
+                },
+    "authors":  [
+                    "FabricMC"
+                ],
+    "entrypoints":  {
+                        "main":  [
+                                     "net.fabricmc.fabric.impl.tag.convention.v2.TranslationConventionLogWarnings"
+                                 ]
+                    },
+    "depends":  {
+                    "fabricloader":  "\u003e=0.18.4",
+                    "minecraft":  "\u003e=1.20.5-beta.1",
+                    "fabric-lifecycle-events-v1":  "*"
+                },
+    "mixins":  [
+                   "fabric-convention-tags-api-v2.mixins.json"
+               ],
+    "accessWidener":  "fabric-convention-tags-v2.classtweaker",
+    "description":  "Contains common tags used by mods for better inter-mod compatibility.",
+    "custom":  {
+                   "fabric-api:module-lifecycle":  "stable",
+                   "forbric:native":  {
+                                          "implementation":  "forbric-native-1.0.0",
+                                          "stands-in-for":  "fabric-convention-tags-v2:4.7.1+1f023a9e9e",
+                                          "bundle":  "0.161.0+26.2",
+                                          "source-sha256":  "DDFCE65CAD99011B13A993714F8F07AEB8A964A73DDBD09139C5857152D2313D",
+                                          "api-package":  "net.fabricmc.fabric.api.tag.convention.v2: ConventionalBiomeTags, ConventionalBlockTags, ConventionalEnchantmentTags, ConventionalEntityTypeTags, ConventionalFluidTags, ConventionalItemTags, ConventionalPotionTags, ConventionalStructureTags, TagUtil. net.fabricmc.fabric.api.tag: FabricTagKey. All THIRTEEN source files are byte-for-byte upstream text, verified by SHA-256 over the copied tree against the read-only upstream clone E:\\forbric\\fabric-api at tag 0.161.0+26.2, single source root src/main/java. This module is almost entirely DATA: seventeen .json tag files carry the convention contents, and the Java is the tag KEYS.",
+                                          "class-files":  "14 shipped, against upstream\u0027s 18. Upstream carries 14 real classes plus 4 package-info classes; this jar carries 14. Difference 4, measured with the JDK\u0027s jar tool over both jars: upstream stores package-info as a SOURCE file for some packages and generates the rest at build time, the same gap six other modules in this tree record in their own words. NOTE: this field\u0027s first version said NINETEEN shipped, which was wrong - it is 14. That is the FOURTH time in this session a hand-typed English number word has disagreed with the interpolated count beside it, so from here the English number words are gone entirely and only the inserted numerals are used.",
+                                          "not-reproduced":  [
+
+                                                             ],
+                                          "not-reproduced-methods":  [
+
+                                                                     ],
+                                          "identity":  "PENDING FIRST BUILD.",
+                                          "mixins":  "ONE mixin class, TagKeyMixin, and it carries NO injector annotation at all - no @Inject, no @Redirect, no @WrapOperation, no @Overwrite. It is the least mixin-dependent module in this tree, which is exactly why it was taken next after two consecutive modules failed their acceptance runs on datapack and DataFixerUpper machinery.",
+                                          "verification":  "BUILD-TIME, measured rather than claimed: ContractCheck compares this module against the exact upstream jar the ledger names, recomputes that jar SHA-256 (DDFCE65CAD99011B13A993714F8F07AEB8A964A73DDBD09139C5857152D2313D, matched) and covers its public and protected members through the shared coverage check. The build that first shipped it reported 610 classes and 2554 public/protected members across 35 modules, against 600 and 2035 across 34 immediately before - a large member jump because the convention tag classes are hundreds of public static TagKey fields. The class-tweaker overlay is derived on every build and the build prints what it did: FORBRIC-CLASS-TWEAKER-OVERLAY fabric-convention-tags-v2.classtweaker over minecraft-patched-26.2.0.88.jar -\u003e compile-overlay.jar: 1 class(es) rewritten.",
+                                          "not-yet-verified":  "Stated plainly, because a manifest that lists only what went well is the thing this project discipline exists to prevent. (1) NO BESPOKE RUNTIME GUARD was written for this module: nothing measures from inside the game that TagKey really implements FabricTagKey after the transitive-inject-interface directive applies. A mod calling a FabricTagKey method would fail with IncompatibleClassChangeError if it did not land; that is the same indirect shape fabric-serialization-api-v1 records. (2) The compile-time overlay is a claim about what the source means and it is the fourth in this tree; its necessity was measured by removing it (three javac errors) but its SUFFICIENCY is not - nothing compares the rewritten TagKey against what the runtime transformer produces. (3) THE COMPILE-AND-CHECK HALF IS NOT THE RUNTIME HALF. Two consecutive modules before this one compiled, packaged and passed CONTRACT-CHECK and then turned two acceptance harnesses red - fabric-dimensions-v1 at DataFixers initialisation and fabric-loot-api-v3 on the server lifecycle chain. The acceptance run for THIS module is what decides whether that lesson was learned, and it is the reason this module was chosen: one mixin class, no injector annotation anywhere, and no contact with either of the two subsystems that broke the previous two."
+                                      }
+               }
+}

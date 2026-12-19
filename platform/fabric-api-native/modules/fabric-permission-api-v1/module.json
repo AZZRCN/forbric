@@ -1,0 +1,23 @@
+{
+  "schema": "forbric-native-module/1",
+  "release": 25,
+  "releaseWhy": "MEASURED from the artefact, not copied from a neighbour. Upstream's own mixin config declares \"compatibilityLevel\": \"JAVA_25\", and the upstream jar's class files are major 69 - the same reading that set every other module in this tree to 25. Compiling at 25 means this module's classes are no less readable than the artefact they stand in for.",
+  "dependsOn": [
+    "fabric-api-base"
+  ],
+  "dependsWhy": "The one module upstream's build.gradle names in moduleDependencies, and it is implemented in this tree and present in api-surface.txt. Upstream's own fabric.mod.json declares the same set against Fabric ids. The three modules upstream lists under testDependencies - fabric-command-api-v2, fabric-lifecycle-events-v1 and fabric-networking-api-v1 - are NOT runtime dependencies and are not named here.",
+  "compileClasspath": [
+    {
+      "group": "net.fabricmc",
+      "artifact": "sponge-mixin",
+      "version": "0.17.3+mixin.0.8.7",
+      "why": "Two of the fifteen sources are mixin classes - @Mixin twice, @Inject twice, @Unique four times. It is the same jar Forbric's bootstrap and Mixin service already ship."
+    },
+    {
+      "group": "io.github.llamalad7",
+      "artifact": "mixinextras-neoforge",
+      "version": "0.5.4",
+      "why": "MEASURED from the annotation census rather than the metadata, which declares no mixinextras block: one @ModifyReturnValue, from com.llamalad7.mixinextras.injector.ModifyReturnValue. This is the coordinate an existing module in this tree already declares."
+    }
+  ]
+}

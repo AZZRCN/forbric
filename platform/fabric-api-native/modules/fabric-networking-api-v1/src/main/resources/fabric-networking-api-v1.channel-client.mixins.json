@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "net.fabricmc.fabric.mixin.networking.channel.client",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "NetworkRegistryChannelEventsMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

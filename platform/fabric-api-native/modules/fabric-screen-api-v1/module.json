@@ -1,0 +1,21 @@
+{
+  "schema": "forbric-native-module/1",
+  "release": 25,
+  "releaseWhy": "Everything else compiles at 21, but this module cannot: upstream's own mixin config declares compatibilityLevel JAVA_25, and its sources use the JAVA_25-era host signatures the deployed 26.2 game has (MouseButtonEvent, CharacterEvent, the extract* render-state family, GuiGraphicsExtractor). javac must compile against those exact signatures, and compiling at release 25 is the only setting that matches the config the jar ships - a module whose classes were emitted for a different release than its own mixin config declares is a module whose compatibilityLevel is a claim rather than a fact. The JDK this project builds with is 25, so this changes which classes are emitted for one module and nothing else.",
+  "dependsOn": ["fabric-api-base"],
+  "dependsWhy": "Declared rather than discovered. This module's whole published surface is built on fabric-api-base's Event and EventFactory: ScreenEvents.BEFORE_INIT/AFTER_INIT are EventFactory.createArrayBacked events, and every per-screen event in ScreenEventFactory is one too. Upstream's own fabric.mod.json declares exactly 'fabricloader' and 'fabric-api-base' and nothing else, and no source in the reproduced tree names another Fabric API module - measured, not assumed: the 26 injectors' selectors name only net.minecraft.* and net.neoforged.neoforge.client.ClientHooks.",
+  "compileClasspath": [
+    {
+      "group": "net.fabricmc",
+      "artifact": "sponge-mixin",
+      "version": "0.17.3+mixin.0.8.7",
+      "why": "A module's OWN choice: this is a mixin-only module. Eight of its nine mixin classes are upstream's own, so it needs org.spongepowered.asm.mixin.* and the injection annotation types (@Mixin, @Shadow, @Final, @Unique, @Inject, @At, @Accessor) to compile. It is the same jar Forbric's bootstrap and Mixin service already ship."
+    },
+    {
+      "group": "io.github.llamalad7",
+      "artifact": "mixinextras-neoforge",
+      "version": "0.5.4",
+      "why": "A module's OWN choice, and it is upstream's rather than ours: upstream's GuiMixin wraps a call with @WrapOperation where the original must still run between two event calls, which no classic @Inject can express for the non-cancellable case. The module ships exactly one @WrapOperation (HostScreenRenderMixin, upstream's retargeted onto ClientHooks.extractScreenInternal), so it needs com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation and Operation to compile. It is the same artifact the game already loads (FML resolves mixinextras.neoforge 0.5.4 from this exact cache path)."
+    }
+  ]
+}

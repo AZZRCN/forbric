@@ -1,0 +1,31 @@
+{
+  "schema": "forbric-native-module/1",
+  "release": 25,
+  "releaseWhy": "FORCED, and it was found by compiling rather than by reading: upstream's RegistryDataLoaderMixin uses java.lang.ScopedValue (JEP 506, final in JDK 25) in five places, and javac at --release 21 rejects every one of them with 'ScopedValue is a preview API and is disabled by default' - because with --release 21 javac reads the JDK 21 symbol table, where ScopedValue was still a preview API. At --release 25 the same five lines compile with no preview flag, which is what makes 25 the honest answer rather than 21 with --enable-preview: the module's own upstream mixin config already declares compatibilityLevel JAVA_25, and the host JVM is JDK 25.0.4.1. The module therefore emits class file version 69 and depends on the host's VM floor, which is the deployment floor, not a widening.",
+  "dependsOn": ["fabric-api-base", "fabric-networking-api-v1"],
+  "dependsWhy": "Upstream's own two, and both are FORCED by a name the published surface carries rather than chosen. fabric-api-base: RegistryEntryAddedCallback.event(Registry) and RegistryIdRemapCallback.event(Registry) are typed net.fabricmc.fabric.api.event.Event and are built by EventFactory, and DynamicRegistrySetupCallback too. fabric-networking-api-v1: FabricRegistryInit registers SyncCompletePayload and RegistrySyncPayload through PayloadTypeRegistry.serverboundConfiguration()/clientboundConfiguration(), and binds ServerConfigurationConnectionEvents.BEFORE_CONFIGURE plus ServerConfigurationNetworking.registerGlobalReceiver; the class cannot even be linked without them. Nothing else is declared, and in particular fabric-resource-loader-v1 is NOT declared: this module reads registries, it does not load data packs.",
+  "compileClasspath": [
+    {
+      "group": "net.fabricmc",
+      "artifact": "sponge-mixin",
+      "version": "0.17.3+mixin.0.8.7",
+      "why": "A module's OWN choice: this module ships 20 mixins on the common side and 4 on the client side, so it needs org.spongepowered.asm.mixin.* - @Mixin, @Shadow, @Final, @Mutable, @Unique, @Dynamic, @Accessor, @Inject, @Redirect, @ModifyArg, @ModifyVariable, @At, @Coerce and the callback types - to compile. The same artifact the game already loads."
+    },
+    {
+      "group": "io.github.llamalad7",
+      "artifact": "mixinextras-neoforge",
+      "version": "0.5.4",
+      "why": "A module's OWN choice, and upstream's own: RegistryDataLoaderMixin carries a @WrapOperation (core/RegistryDataLoader.load) and RegistriesMixin and client/RegistryDataCollectorMixin carry @ModifyReturnValue and @WrapOperation, and the sugar form @Local(argsOnly = true) appears in RegistryDataLoaderMixin and WorldLoaderMixin. These are upstream's annotations, not a Forbric rewrite of them: the deployed Forbric host already loads mixinextras.neoforge 0.5.4 (FML resolves it from this exact cache path), so MixinExtras injectors are available at runtime."
+    },
+    {
+      "group": "org.ow2.asm",
+      "artifact": "asm",
+      "version": "9.10.1",
+      "why": "Upstream's own source names org.objectweb.asm.Opcodes in exactly two mixins - RegistryPatchGeneratorMixin (opcode = Opcodes.GETSTATIC, a FIELD selector) and client/RegistryDataCollectorMixin (the same, for RegistryDataLoader.SYNCHRONIZED_REGISTRIES) - so the constant is part of the module's compiled form. ASM is already on the deployed game's class path (FML loads asm 9.10.1), so this is not a new dependency."
+    }
+  ],
+  "classTweakerCompile": {
+    "resource": "src/main/resources/fabric-registry-sync-v0.classtweaker",
+    "why": "Upstream's own class tweaker is what makes upstream's own sources compile AT ALL on this host, and the first compile proved it with eight errors that name the call sites and never the missing accessibility: 'createContents() has private access in BuiltInRegistries' (BootstrapMixin:61) and 'registry has private access in RegistryLoadTask' twice (RegistryDataLoaderMixin:77) are the tweaker's two `accessible method`/`accessible field` lines, and 'bindValue(T) has protected access in Reference' (MappedRegistryMixin:190) and the two GETSTATIC FIELD selectors on RegistryDataLoader.SYNCHRONIZED_REGISTRIES and RegistrySynchronization.NETWORKABLE_REGISTRIES are the three remaining `accessible`/`mutable` lines. This is exactly the fabric-renderer-api-v1 shape: a Fabric class tweaker is a statement about what the source MEANS, and the compile-time view has to be the same transformation the runtime applies, which Forbric already performs in dev.forbric.bootstrap.InterfaceInjectionIndex. The overlay is derived on every build from this module's own classtweaker and the DEPLOYED patched Minecraft jar; nothing about it is hand-written."
+  }
+}

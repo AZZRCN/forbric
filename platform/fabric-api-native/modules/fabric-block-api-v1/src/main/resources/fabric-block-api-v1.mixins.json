@@ -1,0 +1,21 @@
+{
+  "required": true,
+  "package": "net.fabricmc.fabric.mixin.block",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "BlockBehaviourPropertiesMixin",
+    "BlockMixin",
+    "BlockStateMixin",
+    "EnchantmentMenuMixin",
+    "FlowingFluidMixin",
+    "LavaFluidMixin",
+    "LiquidBlockMixin",
+    "LivingEntityMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

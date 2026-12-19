@@ -1,0 +1,2594 @@
+{
+  "generatedFrom": {
+    "packs": [
+      {
+        "label": "polymania",
+        "path": "E:\\forbric-packs\\install\\polymania\\mods"
+      },
+      {
+        "label": "my-biome-is-so-beautiful",
+        "path": "E:\\forbric-packs\\install\\my-biome-is-so-beautiful\\mods"
+      },
+      {
+        "label": "block-railway-engineering",
+        "path": "E:\\forbric-packs\\install\\block-railway-engineering\\mods"
+      },
+      {
+        "label": "SkyBlockEnhanced",
+        "path": "E:\\Forbric-Bench-SkyBlockEnhanced\\mods"
+      },
+      {
+        "label": "SkyBlockPlus",
+        "path": "E:\\Forbric-Bench-SkyBlockPlus\\mods"
+      },
+      {
+        "label": "Iris",
+        "path": "E:\\Forbric-Iris\\mods"
+      }
+    ],
+    "providerJars": [
+      {
+        "path": "E:\\forbric\\platform\\neoforge\\build\\libs\\forbric-platform-neoforge.jar",
+        "exists": true,
+        "classes": 244
+      },
+      {
+        "path": "E:\\forbric\\platform\\bootstrap\\build\\libs\\forbric-bootstrap.jar",
+        "exists": true,
+        "classes": 173
+      },
+      {
+        "path": "E:\\forbric\\platform\\bootstrap\\build\\libs\\forbric-startup-agent.jar",
+        "exists": true,
+        "classes": 17
+      }
+    ]
+  },
+  "totals": {
+    "distinctReferences": 166,
+    "byKind": {
+      "class": 42,
+      "method": 106,
+      "field": 18
+    },
+    "byStatus": {
+      "IMPL-INTERNAL-DEPENDENCY": 25,
+      "PROVIDED": 141
+    },
+    "byGroup": {
+      "fabric-api": {
+        "PROVIDED": 12
+      },
+      "loader-api": {
+        "PROVIDED": 127
+      },
+      "loader-impl": {
+        "IMPL-INTERNAL-DEPENDENCY": 25,
+        "PROVIDED": 2
+      }
+    },
+    "gapReferences": 25,
+    "coverage": {
+      "classReferences": {
+        "total": 42,
+        "provided": 30,
+        "absentOrImpl": 12
+      },
+      "memberReferences": {
+        "total": 124,
+        "provided": 111,
+        "memberMissing": 0,
+        "implOrAbsent": 13
+      },
+      "loaderApiClasses": {
+        "distinctReferenced": 24,
+        "provided": 24,
+        "absentOrImpl": 0
+      },
+      "loaderImplClasses": {
+        "distinctReferenced": 13,
+        "provided": 1,
+        "absentOrImpl": 12
+      },
+      "fabricApiClassReferences": 5
+    },
+    "modJarsReferencing": {
+      "any": 389,
+      "byGroup": {
+        "fabric-api": 367,
+        "loader-api": 301,
+        "loader-impl": 12
+      }
+    },
+    "modJarsReferencingByPack": {
+      "fabric-api": {
+        "Iris": 1,
+        "SkyBlockEnhanced": 57,
+        "SkyBlockPlus": 2,
+        "block-railway-engineering": 58,
+        "my-biome-is-so-beautiful": 190,
+        "polymania": 77
+      },
+      "loader-api": {
+        "Iris": 2,
+        "SkyBlockEnhanced": 59,
+        "SkyBlockPlus": 2,
+        "block-railway-engineering": 54,
+        "my-biome-is-so-beautiful": 141,
+        "polymania": 68
+      },
+      "loader-impl": {
+        "SkyBlockEnhanced": 8,
+        "block-railway-engineering": 2,
+        "my-biome-is-so-beautiful": 3
+      }
+    },
+    "scannedJars": 1128,
+    "nestedJars": 678,
+    "scannedClasses": 208956,
+    "packJars": {
+      "polymania": {
+        "total": 86,
+        "nonProviderModJars": 85
+      },
+      "my-biome-is-so-beautiful": {
+        "total": 221,
+        "nonProviderModJars": 220
+      },
+      "block-railway-engineering": {
+        "total": 71,
+        "nonProviderModJars": 70
+      },
+      "SkyBlockEnhanced": {
+        "total": 113,
+        "nonProviderModJars": 66
+      },
+      "SkyBlockPlus": {
+        "total": 53,
+        "nonProviderModJars": 7
+      },
+      "Iris": {
+        "total": 48,
+        "nonProviderModJars": 2
+      }
+    },
+    "modJarsPerPack": {
+      "polymania": 85,
+      "my-biome-is-so-beautiful": 220,
+      "block-railway-engineering": 70,
+      "SkyBlockEnhanced": 66,
+      "SkyBlockPlus": 7,
+      "Iris": 2
+    },
+    "excludedProviderJars": {
+      "count": 274,
+      "byReason": {
+        "provider": 142,
+        "provider-nested": 132
+      },
+      "sample": [
+        {
+          "pack": "polymania",
+          "jar": "ExtendedDrawers-5.1.0+mc.26.2.jar!/ConfigToolkit-1.1.2.jar!/fabric-api-base-0.4.40+80f8cf51b0.jar",
+          "reason": "provider-nested"
+        },
+        {
+          "pack": "polymania",
+          "jar": "JsonPatcher-1.1.1+mc.26.2-legacy-pb.jar!/ConfigToolkit-1.1.2.jar!/fabric-api-base-0.4.40+80f8cf51b0.jar",
+          "reason": "provider-nested"
+        },
+        {
+          "pack": "polymania",
+          "jar": "fabric-api-0.159.0+26.2.jar",
+          "reason": "provider"
+        },
+        {
+          "pack": "my-biome-is-so-beautiful",
+          "jar": "fabric-api-0.161.0+26.2.jar",
+          "reason": "provider"
+        },
+        {
+          "pack": "my-biome-is-so-beautiful",
+          "jar": "iris-fabric-1.11.2+mc26.2.jar!/fabric-api-base-2.0.4+ece063239c.jar",
+          "reason": "provider-nested"
+        },
+        {
+          "pack": "my-biome-is-so-beautiful",
+          "jar": "iris-fabric-1.11.2+mc26.2.jar!/fabric-key-mapping-api-v1-2.0.5+e2bdee789c.jar",
+          "reason": "provider-nested"
+        },
+        {
+          "pack": "my-biome-is-so-beautiful",
+          "jar": "modmenu-20.0.3.jar!/fabric-api-base-2.0.4+ece063239e.jar",
+          "reason": "provider-nested"
+        },
+        {
+          "pack": "my-biome-is-so-beautiful",
+          "jar": "modmenu-20.0.3.jar!/fabric-key-mapping-api-v1-2.0.5+e2bdee789e.jar",
+          "reason": "provider-nested"
+        },
+        {
+          "pack": "my-biome-is-so-beautiful",
+          "jar": "modmenu-20.0.3.jar!/fabric-lifecycle-events-v1-4.1.3+4575b05f9e.jar",
+          "reason": "provider-nested"
+        },
+        {
+          "pack": "my-biome-is-so-beautiful",
+          "jar": "modmenu-20.0.3.jar!/fabric-resource-loader-v1-2.0.13+9edec1269e.jar",
+          "reason": "provider-nested"
+        }
+      ]
+    },
+    "unreadable": []
+  },
+  "topByMods": [
+    {
+      "kind": "class",
+      "owner": "net/fabricmc/loader/api/FabricLoader",
+      "name": "",
+      "descriptor": "",
+      "provided": "PROVIDED",
+      "mods": 295,
+      "packs": {
+        "polymania": 67,
+        "my-biome-is-so-beautiful": 138,
+        "block-railway-engineering": 53,
+        "SkyBlockEnhanced": 57,
+        "SkyBlockPlus": 2,
+        "Iris": 2
+      },
+      "sampleJar": "Iris/iris-fabric-1.11.4+mc26.2.jar",
+      "sampleClass": "net.irisshaders.iris.platform.IrisFabricHelpers",
+      "sources": [
+        "class-constant",
+        "string-constant",
+        "type-descriptor"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/api/FabricLoader",
+      "name": "getInstance",
+      "descriptor": "()Lnet/fabricmc/loader/api/FabricLoader;",
+      "provided": "PROVIDED",
+      "mods": 295,
+      "packs": {
+        "polymania": 67,
+        "my-biome-is-so-beautiful": 138,
+        "block-railway-engineering": 53,
+        "SkyBlockEnhanced": 57,
+        "SkyBlockPlus": 2,
+        "Iris": 2
+      },
+      "sampleJar": "Iris/iris-fabric-1.11.4+mc26.2.jar",
+      "sampleClass": "net.irisshaders.iris.platform.IrisFabricHelpers",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "class",
+      "owner": "net/fabricmc/api/ModInitializer",
+      "name": "",
+      "descriptor": "",
+      "provided": "PROVIDED",
+      "mods": 264,
+      "packs": {
+        "polymania": 68,
+        "my-biome-is-so-beautiful": 143,
+        "block-railway-engineering": 40,
+        "SkyBlockEnhanced": 23,
+        "SkyBlockPlus": 1
+      },
+      "sampleJar": "SkyBlockEnhanced/CrashAssistant-fabric-26.2-26.3-1.11.14.jar",
+      "sampleClass": "dev.kostromdan.mods.crash_assistant.fabric.CrashAssistantFabric",
+      "sources": [
+        "class-constant",
+        "type-descriptor"
+      ]
+    },
+    {
+      "kind": "class",
+      "owner": "net/fabricmc/api/ClientModInitializer",
+      "name": "",
+      "descriptor": "",
+      "provided": "PROVIDED",
+      "mods": 262,
+      "packs": {
+        "polymania": 32,
+        "my-biome-is-so-beautiful": 147,
+        "block-railway-engineering": 43,
+        "SkyBlockEnhanced": 49,
+        "SkyBlockPlus": 2,
+        "Iris": 1
+      },
+      "sampleJar": "Iris/sodium-fabric-0.9.2+mc26.2.jar",
+      "sampleClass": "net.caffeinemc.mods.sodium.fabric.SodiumFabricMod",
+      "sources": [
+        "class-constant",
+        "type-descriptor"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/api/FabricLoader",
+      "name": "isModLoaded",
+      "descriptor": "(Ljava/lang/String;)Z",
+      "provided": "PROVIDED",
+      "mods": 215,
+      "packs": {
+        "polymania": 50,
+        "my-biome-is-so-beautiful": 95,
+        "block-railway-engineering": 40,
+        "SkyBlockEnhanced": 42,
+        "SkyBlockPlus": 2,
+        "Iris": 2
+      },
+      "sampleJar": "Iris/iris-fabric-1.11.4+mc26.2.jar",
+      "sampleClass": "net.irisshaders.iris.platform.IrisFabricHelpers",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/api/FabricLoader",
+      "name": "getConfigDir",
+      "descriptor": "()Ljava/nio/file/Path;",
+      "provided": "PROVIDED",
+      "mods": 210,
+      "packs": {
+        "polymania": 41,
+        "my-biome-is-so-beautiful": 104,
+        "block-railway-engineering": 37,
+        "SkyBlockEnhanced": 45,
+        "SkyBlockPlus": 2,
+        "Iris": 2
+      },
+      "sampleJar": "Iris/iris-fabric-1.11.4+mc26.2.jar",
+      "sampleClass": "net.irisshaders.iris.platform.IrisFabricHelpers",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "class",
+      "owner": "net/fabricmc/loader/api/ModContainer",
+      "name": "",
+      "descriptor": "",
+      "provided": "PROVIDED",
+      "mods": 187,
+      "packs": {
+        "polymania": 52,
+        "my-biome-is-so-beautiful": 71,
+        "block-railway-engineering": 43,
+        "SkyBlockEnhanced": 40,
+        "SkyBlockPlus": 2,
+        "Iris": 2
+      },
+      "sampleJar": "Iris/iris-fabric-1.11.4+mc26.2.jar",
+      "sampleClass": "net.irisshaders.iris.platform.IrisFabricHelpers",
+      "sources": [
+        "class-constant",
+        "type-descriptor"
+      ]
+    },
+    {
+      "kind": "class",
+      "owner": "net/fabricmc/api/EnvType",
+      "name": "",
+      "descriptor": "",
+      "provided": "PROVIDED",
+      "mods": 167,
+      "packs": {
+        "polymania": 42,
+        "my-biome-is-so-beautiful": 74,
+        "block-railway-engineering": 31,
+        "SkyBlockEnhanced": 28
+      },
+      "sampleJar": "SkyBlockEnhanced/AsyncParticles-26.2.2.11+26.2.jar",
+      "sampleClass": "fun.qu_an.minecraft.asyncparticles.client.compat.fabric.ModListHelperImpl",
+      "sources": [
+        "class-constant",
+        "string-constant",
+        "type-descriptor"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/api/ModContainer",
+      "name": "getMetadata",
+      "descriptor": "()Lnet/fabricmc/loader/api/metadata/ModMetadata;",
+      "provided": "PROVIDED",
+      "mods": 157,
+      "packs": {
+        "polymania": 37,
+        "my-biome-is-so-beautiful": 59,
+        "block-railway-engineering": 39,
+        "SkyBlockEnhanced": 37,
+        "SkyBlockPlus": 2,
+        "Iris": 2
+      },
+      "sampleJar": "Iris/iris-fabric-1.11.4+mc26.2.jar",
+      "sampleClass": "net.irisshaders.iris.platform.IrisFabricHelpers",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "class",
+      "owner": "net/fabricmc/loader/api/metadata/ModMetadata",
+      "name": "",
+      "descriptor": "",
+      "provided": "PROVIDED",
+      "mods": 157,
+      "packs": {
+        "polymania": 37,
+        "my-biome-is-so-beautiful": 59,
+        "block-railway-engineering": 39,
+        "SkyBlockEnhanced": 37,
+        "SkyBlockPlus": 2,
+        "Iris": 2
+      },
+      "sampleJar": "Iris/iris-fabric-1.11.4+mc26.2.jar",
+      "sampleClass": "net.irisshaders.iris.platform.IrisFabricHelpers",
+      "sources": [
+        "class-constant",
+        "type-descriptor"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/api/FabricLoader",
+      "name": "getModContainer",
+      "descriptor": "(Ljava/lang/String;)Ljava/util/Optional;",
+      "provided": "PROVIDED",
+      "mods": 153,
+      "packs": {
+        "polymania": 36,
+        "my-biome-is-so-beautiful": 60,
+        "block-railway-engineering": 36,
+        "SkyBlockEnhanced": 33,
+        "SkyBlockPlus": 2,
+        "Iris": 2
+      },
+      "sampleJar": "Iris/iris-fabric-1.11.4+mc26.2.jar",
+      "sampleClass": "net.irisshaders.iris.platform.IrisFabricHelpers",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/api/FabricLoader",
+      "name": "isDevelopmentEnvironment",
+      "descriptor": "()Z",
+      "provided": "PROVIDED",
+      "mods": 130,
+      "packs": {
+        "polymania": 44,
+        "my-biome-is-so-beautiful": 41,
+        "block-railway-engineering": 23,
+        "SkyBlockEnhanced": 32,
+        "SkyBlockPlus": 2,
+        "Iris": 2
+      },
+      "sampleJar": "Iris/iris-fabric-1.11.4+mc26.2.jar",
+      "sampleClass": "net.irisshaders.iris.platform.IrisFabricHelpers",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "class",
+      "owner": "net/fabricmc/loader/api/Version",
+      "name": "",
+      "descriptor": "",
+      "provided": "PROVIDED",
+      "mods": 122,
+      "packs": {
+        "polymania": 29,
+        "my-biome-is-so-beautiful": 45,
+        "block-railway-engineering": 26,
+        "SkyBlockEnhanced": 31,
+        "SkyBlockPlus": 2,
+        "Iris": 2
+      },
+      "sampleJar": "Iris/iris-fabric-1.11.4+mc26.2.jar",
+      "sampleClass": "net.irisshaders.iris.platform.IrisFabricHelpers",
+      "sources": [
+        "class-constant",
+        "type-descriptor"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/api/metadata/ModMetadata",
+      "name": "getVersion",
+      "descriptor": "()Lnet/fabricmc/loader/api/Version;",
+      "provided": "PROVIDED",
+      "mods": 121,
+      "packs": {
+        "polymania": 29,
+        "my-biome-is-so-beautiful": 45,
+        "block-railway-engineering": 26,
+        "SkyBlockEnhanced": 30,
+        "SkyBlockPlus": 2,
+        "Iris": 2
+      },
+      "sampleJar": "Iris/iris-fabric-1.11.4+mc26.2.jar",
+      "sampleClass": "net.irisshaders.iris.platform.IrisFabricHelpers",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "class",
+      "owner": "net/fabricmc/api/Environment",
+      "name": "",
+      "descriptor": "",
+      "provided": "PROVIDED",
+      "mods": 116,
+      "packs": {
+        "polymania": 33,
+        "my-biome-is-so-beautiful": 51,
+        "block-railway-engineering": 19,
+        "SkyBlockEnhanced": 14
+      },
+      "sampleJar": "SkyBlockEnhanced/Catharsis-1.0.0-beta.22-26.2.jar!/placeholder-api-3.1.0-beta.1+26.2.jar",
+      "sampleClass": "eu.pb4.placeholders.api.client.ClientPlaceholderContext",
+      "sources": [
+        "class-constant",
+        "type-descriptor"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/api/FabricLoader",
+      "name": "getEnvironmentType",
+      "descriptor": "()Lnet/fabricmc/api/EnvType;",
+      "provided": "PROVIDED",
+      "mods": 107,
+      "packs": {
+        "polymania": 29,
+        "my-biome-is-so-beautiful": 41,
+        "block-railway-engineering": 22,
+        "SkyBlockEnhanced": 22
+      },
+      "sampleJar": "SkyBlockEnhanced/AsyncParticles-26.2.2.11+26.2.jar",
+      "sampleClass": "fun.qu_an.minecraft.asyncparticles.client.compat.fabric.ModListHelperImpl",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/api/Version",
+      "name": "getFriendlyString",
+      "descriptor": "()Ljava/lang/String;",
+      "provided": "PROVIDED",
+      "mods": 102,
+      "packs": {
+        "polymania": 23,
+        "my-biome-is-so-beautiful": 38,
+        "block-railway-engineering": 24,
+        "SkyBlockEnhanced": 26,
+        "SkyBlockPlus": 2,
+        "Iris": 2
+      },
+      "sampleJar": "Iris/iris-fabric-1.11.4+mc26.2.jar",
+      "sampleClass": "net.irisshaders.iris.platform.IrisFabricHelpers",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "field",
+      "owner": "net/fabricmc/api/EnvType",
+      "name": "CLIENT",
+      "descriptor": "Lnet/fabricmc/api/EnvType;",
+      "provided": "PROVIDED",
+      "mods": 99,
+      "packs": {
+        "polymania": 29,
+        "my-biome-is-so-beautiful": 38,
+        "block-railway-engineering": 16,
+        "SkyBlockEnhanced": 21
+      },
+      "sampleJar": "SkyBlockEnhanced/AsyncParticles-26.2.2.11+26.2.jar",
+      "sampleClass": "fun.qu_an.minecraft.asyncparticles.client.compat.fabric.ModListHelperImpl",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/api/FabricLoader",
+      "name": "getAllMods",
+      "descriptor": "()Ljava/util/Collection;",
+      "provided": "PROVIDED",
+      "mods": 91,
+      "packs": {
+        "polymania": 36,
+        "my-biome-is-so-beautiful": 29,
+        "block-railway-engineering": 17,
+        "SkyBlockEnhanced": 20,
+        "SkyBlockPlus": 1,
+        "Iris": 1
+      },
+      "sampleJar": "Iris/sodium-fabric-0.9.2+mc26.2.jar",
+      "sampleClass": "net.caffeinemc.mods.sodium.fabric.FabricMixinOverrides",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/api/metadata/ModMetadata",
+      "name": "getId",
+      "descriptor": "()Ljava/lang/String;",
+      "provided": "PROVIDED",
+      "mods": 84,
+      "packs": {
+        "polymania": 24,
+        "my-biome-is-so-beautiful": 30,
+        "block-railway-engineering": 19,
+        "SkyBlockEnhanced": 22,
+        "SkyBlockPlus": 1,
+        "Iris": 1
+      },
+      "sampleJar": "Iris/sodium-fabric-0.9.2+mc26.2.jar",
+      "sampleClass": "net.caffeinemc.mods.sodium.fabric.FabricMixinOverrides",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/api/FabricLoader",
+      "name": "getGameDir",
+      "descriptor": "()Ljava/nio/file/Path;",
+      "provided": "PROVIDED",
+      "mods": 81,
+      "packs": {
+        "polymania": 25,
+        "my-biome-is-so-beautiful": 26,
+        "block-railway-engineering": 18,
+        "SkyBlockEnhanced": 21,
+        "SkyBlockPlus": 2,
+        "Iris": 2
+      },
+      "sampleJar": "Iris/iris-fabric-1.11.4+mc26.2.jar",
+      "sampleClass": "net.irisshaders.iris.platform.IrisFabricHelpers",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/api/metadata/ModMetadata",
+      "name": "getName",
+      "descriptor": "()Ljava/lang/String;",
+      "provided": "PROVIDED",
+      "mods": 72,
+      "packs": {
+        "polymania": 23,
+        "my-biome-is-so-beautiful": 21,
+        "block-railway-engineering": 17,
+        "SkyBlockEnhanced": 16,
+        "SkyBlockPlus": 1,
+        "Iris": 1
+      },
+      "sampleJar": "Iris/sodium-fabric-0.9.2+mc26.2.jar",
+      "sampleClass": "net.caffeinemc.mods.sodium.fabric.config.ConfigLoaderFabric",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/api/ModContainer",
+      "name": "findPath",
+      "descriptor": "(Ljava/lang/String;)Ljava/util/Optional;",
+      "provided": "PROVIDED",
+      "mods": 48,
+      "packs": {
+        "polymania": 19,
+        "my-biome-is-so-beautiful": 13,
+        "block-railway-engineering": 10,
+        "SkyBlockEnhanced": 7
+      },
+      "sampleJar": "SkyBlockEnhanced/Catharsis-1.0.0-beta.22-26.2.jar",
+      "sampleClass": "me.owdding.catharsis.Catharsis",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "class",
+      "owner": "net/fabricmc/loader/api/metadata/CustomValue",
+      "name": "",
+      "descriptor": "",
+      "provided": "PROVIDED",
+      "mods": 40,
+      "packs": {
+        "polymania": 11,
+        "my-biome-is-so-beautiful": 18,
+        "block-railway-engineering": 11,
+        "SkyBlockEnhanced": 9,
+        "SkyBlockPlus": 1,
+        "Iris": 1
+      },
+      "sampleJar": "Iris/sodium-fabric-0.9.2+mc26.2.jar",
+      "sampleClass": "net.caffeinemc.mods.sodium.fabric.FabricMixinOverrides",
+      "sources": [
+        "class-constant",
+        "type-descriptor"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/api/FabricLoader",
+      "name": "getEntrypointContainers",
+      "descriptor": "(Ljava/lang/String;Ljava/lang/Class;)Ljava/util/List;",
+      "provided": "PROVIDED",
+      "mods": 35,
+      "packs": {
+        "polymania": 8,
+        "my-biome-is-so-beautiful": 10,
+        "block-railway-engineering": 14,
+        "SkyBlockEnhanced": 6,
+        "SkyBlockPlus": 1,
+        "Iris": 1
+      },
+      "sampleJar": "Iris/sodium-fabric-0.9.2+mc26.2.jar",
+      "sampleClass": "net.caffeinemc.mods.sodium.fabric.config.ConfigLoaderFabric",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "class",
+      "owner": "net/fabricmc/loader/api/entrypoint/EntrypointContainer",
+      "name": "",
+      "descriptor": "",
+      "provided": "PROVIDED",
+      "mods": 35,
+      "packs": {
+        "polymania": 8,
+        "my-biome-is-so-beautiful": 10,
+        "block-railway-engineering": 14,
+        "SkyBlockEnhanced": 6,
+        "SkyBlockPlus": 1,
+        "Iris": 1
+      },
+      "sampleJar": "Iris/sodium-fabric-0.9.2+mc26.2.jar",
+      "sampleClass": "net.caffeinemc.mods.sodium.fabric.config.ConfigLoaderFabric",
+      "sources": [
+        "class-constant",
+        "type-descriptor"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/api/entrypoint/EntrypointContainer",
+      "name": "getEntrypoint",
+      "descriptor": "()Ljava/lang/Object;",
+      "provided": "PROVIDED",
+      "mods": 35,
+      "packs": {
+        "polymania": 8,
+        "my-biome-is-so-beautiful": 10,
+        "block-railway-engineering": 14,
+        "SkyBlockEnhanced": 6,
+        "SkyBlockPlus": 1,
+        "Iris": 1
+      },
+      "sampleJar": "Iris/sodium-fabric-0.9.2+mc26.2.jar",
+      "sampleClass": "net.caffeinemc.mods.sodium.fabric.config.ConfigLoaderFabric",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/api/metadata/ModMetadata",
+      "name": "getCustomValue",
+      "descriptor": "(Ljava/lang/String;)Lnet/fabricmc/loader/api/metadata/CustomValue;",
+      "provided": "PROVIDED",
+      "mods": 35,
+      "packs": {
+        "polymania": 8,
+        "my-biome-is-so-beautiful": 16,
+        "block-railway-engineering": 10,
+        "SkyBlockEnhanced": 8,
+        "SkyBlockPlus": 1,
+        "Iris": 1
+      },
+      "sampleJar": "Iris/sodium-fabric-0.9.2+mc26.2.jar",
+      "sampleClass": "net.caffeinemc.mods.sodium.fabric.FabricMixinOverrides",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "field",
+      "owner": "net/fabricmc/api/EnvType",
+      "name": "SERVER",
+      "descriptor": "Lnet/fabricmc/api/EnvType;",
+      "provided": "PROVIDED",
+      "mods": 34,
+      "packs": {
+        "polymania": 7,
+        "my-biome-is-so-beautiful": 13,
+        "block-railway-engineering": 14,
+        "SkyBlockEnhanced": 5
+      },
+      "sampleJar": "SkyBlockEnhanced/NoChatReports-FABRIC-26.2-v2.20.2.jar",
+      "sampleClass": "com.aizistral.nochatreports.fabric.NoChatReports",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/api/ModContainer",
+      "name": "getRootPaths",
+      "descriptor": "()Ljava/util/List;",
+      "provided": "PROVIDED",
+      "mods": 34,
+      "packs": {
+        "polymania": 24,
+        "my-biome-is-so-beautiful": 2,
+        "block-railway-engineering": 2,
+        "SkyBlockEnhanced": 6
+      },
+      "sampleJar": "SkyBlockEnhanced/CustomScoreboard-1.13.2-26.2.jar!/resourcefullib-fabric-26.2-5.0.2.jar",
+      "sampleClass": "com.teamresourceful.resourcefullib.common.utils.modinfo.ModInfoServiceFabricImpl$Info",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/api/entrypoint/EntrypointContainer",
+      "name": "getProvider",
+      "descriptor": "()Lnet/fabricmc/loader/api/ModContainer;",
+      "provided": "PROVIDED",
+      "mods": 33,
+      "packs": {
+        "polymania": 7,
+        "my-biome-is-so-beautiful": 8,
+        "block-railway-engineering": 14,
+        "SkyBlockEnhanced": 6,
+        "SkyBlockPlus": 1,
+        "Iris": 1
+      },
+      "sampleJar": "Iris/sodium-fabric-0.9.2+mc26.2.jar",
+      "sampleClass": "net.caffeinemc.mods.sodium.fabric.config.ConfigLoaderFabric",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "class",
+      "owner": "net/fabricmc/loader/api/metadata/CustomValue$CvObject",
+      "name": "",
+      "descriptor": "",
+      "provided": "PROVIDED",
+      "mods": 33,
+      "packs": {
+        "polymania": 10,
+        "my-biome-is-so-beautiful": 13,
+        "block-railway-engineering": 8,
+        "SkyBlockEnhanced": 8,
+        "SkyBlockPlus": 1,
+        "Iris": 1
+      },
+      "sampleJar": "Iris/sodium-fabric-0.9.2+mc26.2.jar",
+      "sampleClass": "net.caffeinemc.mods.sodium.fabric.FabricMixinOverrides",
+      "sources": [
+        "class-constant",
+        "type-descriptor"
+      ]
+    },
+    {
+      "kind": "class",
+      "owner": "net/fabricmc/api/DedicatedServerModInitializer",
+      "name": "",
+      "descriptor": "",
+      "provided": "PROVIDED",
+      "mods": 31,
+      "packs": {
+        "polymania": 5,
+        "my-biome-is-so-beautiful": 12,
+        "block-railway-engineering": 5,
+        "SkyBlockEnhanced": 11
+      },
+      "sampleJar": "SkyBlockEnhanced/CustomScoreboard-1.13.2-26.2.jar!/resourcefullib-fabric-26.2-5.0.2.jar",
+      "sampleClass": "com.teamresourceful.resourcefullib.fabric.ResourcefulLibFabricServer",
+      "sources": [
+        "class-constant"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/api/metadata/CustomValue",
+      "name": "getAsString",
+      "descriptor": "()Ljava/lang/String;",
+      "provided": "PROVIDED",
+      "mods": 29,
+      "packs": {
+        "polymania": 10,
+        "my-biome-is-so-beautiful": 12,
+        "block-railway-engineering": 7,
+        "SkyBlockEnhanced": 6
+      },
+      "sampleJar": "SkyBlockEnhanced/CustomScoreboard-1.13.2-26.2.jar!/resourcefullib-fabric-26.2-5.0.2.jar",
+      "sampleClass": "com.teamresourceful.resourcefullib.fabric.FabricResourcePackHandler",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/api/metadata/CustomValue",
+      "name": "getAsObject",
+      "descriptor": "()Lnet/fabricmc/loader/api/metadata/CustomValue$CvObject;",
+      "provided": "PROVIDED",
+      "mods": 28,
+      "packs": {
+        "polymania": 5,
+        "my-biome-is-so-beautiful": 13,
+        "block-railway-engineering": 8,
+        "SkyBlockEnhanced": 8,
+        "SkyBlockPlus": 1,
+        "Iris": 1
+      },
+      "sampleJar": "Iris/sodium-fabric-0.9.2+mc26.2.jar",
+      "sampleClass": "net.caffeinemc.mods.sodium.fabric.FabricMixinOverrides",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/api/metadata/CustomValue",
+      "name": "getType",
+      "descriptor": "()Lnet/fabricmc/loader/api/metadata/CustomValue$CvType;",
+      "provided": "PROVIDED",
+      "mods": 28,
+      "packs": {
+        "polymania": 7,
+        "my-biome-is-so-beautiful": 13,
+        "block-railway-engineering": 10,
+        "SkyBlockEnhanced": 5,
+        "SkyBlockPlus": 1,
+        "Iris": 1
+      },
+      "sampleJar": "Iris/sodium-fabric-0.9.2+mc26.2.jar",
+      "sampleClass": "net.caffeinemc.mods.sodium.fabric.FabricMixinOverrides",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "class",
+      "owner": "net/fabricmc/loader/api/metadata/CustomValue$CvType",
+      "name": "",
+      "descriptor": "",
+      "provided": "PROVIDED",
+      "mods": 28,
+      "packs": {
+        "polymania": 7,
+        "my-biome-is-so-beautiful": 13,
+        "block-railway-engineering": 10,
+        "SkyBlockEnhanced": 5,
+        "SkyBlockPlus": 1,
+        "Iris": 1
+      },
+      "sampleJar": "Iris/sodium-fabric-0.9.2+mc26.2.jar",
+      "sampleClass": "net.caffeinemc.mods.sodium.fabric.FabricMixinOverrides",
+      "sources": [
+        "class-constant",
+        "type-descriptor"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/api/metadata/CustomValue",
+      "name": "getAsBoolean",
+      "descriptor": "()Z",
+      "provided": "PROVIDED",
+      "mods": 25,
+      "packs": {
+        "polymania": 8,
+        "my-biome-is-so-beautiful": 9,
+        "block-railway-engineering": 6,
+        "SkyBlockEnhanced": 7,
+        "SkyBlockPlus": 1,
+        "Iris": 1
+      },
+      "sampleJar": "Iris/sodium-fabric-0.9.2+mc26.2.jar",
+      "sampleClass": "net.caffeinemc.mods.sodium.fabric.FabricMixinOverrides",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/api/metadata/CustomValue$CvObject",
+      "name": "iterator",
+      "descriptor": "()Ljava/util/Iterator;",
+      "provided": "PROVIDED",
+      "mods": 25,
+      "packs": {
+        "polymania": 9,
+        "my-biome-is-so-beautiful": 9,
+        "block-railway-engineering": 7,
+        "SkyBlockEnhanced": 5,
+        "SkyBlockPlus": 1,
+        "Iris": 1
+      },
+      "sampleJar": "Iris/sodium-fabric-0.9.2+mc26.2.jar",
+      "sampleClass": "net.caffeinemc.mods.sodium.fabric.FabricMixinOverrides",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/api/metadata/ModMetadata",
+      "name": "getDescription",
+      "descriptor": "()Ljava/lang/String;",
+      "provided": "PROVIDED",
+      "mods": 25,
+      "packs": {
+        "polymania": 14,
+        "my-biome-is-so-beautiful": 4,
+        "block-railway-engineering": 2,
+        "SkyBlockEnhanced": 6
+      },
+      "sampleJar": "SkyBlockEnhanced/Catharsis-1.0.0-beta.22-26.2.jar!/placeholder-api-3.1.0-beta.1+26.2.jar",
+      "sampleClass": "eu.pb4.placeholders.impl.placeholder.builtin.ServerPlaceholders",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "class",
+      "owner": "net/fabricmc/loader/api/entrypoint/PreLaunchEntrypoint",
+      "name": "",
+      "descriptor": "",
+      "provided": "PROVIDED",
+      "mods": 24,
+      "packs": {
+        "polymania": 7,
+        "my-biome-is-so-beautiful": 7,
+        "block-railway-engineering": 6,
+        "SkyBlockEnhanced": 6,
+        "SkyBlockPlus": 1,
+        "Iris": 1
+      },
+      "sampleJar": "Iris/sodium-fabric-0.9.2+mc26.2.jar",
+      "sampleClass": "net.caffeinemc.mods.sodium.fabric.SodiumPreLaunch",
+      "sources": [
+        "class-constant"
+      ]
+    },
+    {
+      "kind": "class",
+      "owner": "net/fabricmc/loader/api/metadata/CustomValue$CvArray",
+      "name": "",
+      "descriptor": "",
+      "provided": "PROVIDED",
+      "mods": 23,
+      "packs": {
+        "polymania": 10,
+        "my-biome-is-so-beautiful": 8,
+        "block-railway-engineering": 5,
+        "SkyBlockEnhanced": 5
+      },
+      "sampleJar": "SkyBlockEnhanced/CustomScoreboard-1.13.2-26.2.jar!/resourcefullib-fabric-26.2-5.0.2.jar",
+      "sampleClass": "com.teamresourceful.resourcefullib.fabric.FabricResourcePackHandler",
+      "sources": [
+        "class-constant",
+        "type-descriptor"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/api/metadata/CustomValue$CvArray",
+      "name": "iterator",
+      "descriptor": "()Ljava/util/Iterator;",
+      "provided": "PROVIDED",
+      "mods": 23,
+      "packs": {
+        "polymania": 10,
+        "my-biome-is-so-beautiful": 8,
+        "block-railway-engineering": 5,
+        "SkyBlockEnhanced": 5
+      },
+      "sampleJar": "SkyBlockEnhanced/CustomScoreboard-1.13.2-26.2.jar!/resourcefullib-fabric-26.2-5.0.2.jar",
+      "sampleClass": "com.teamresourceful.resourcefullib.fabric.FabricResourcePackHandler",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/api/metadata/ModMetadata",
+      "name": "containsCustomValue",
+      "descriptor": "(Ljava/lang/String;)Z",
+      "provided": "PROVIDED",
+      "mods": 22,
+      "packs": {
+        "polymania": 3,
+        "my-biome-is-so-beautiful": 9,
+        "block-railway-engineering": 8,
+        "SkyBlockEnhanced": 8,
+        "SkyBlockPlus": 1,
+        "Iris": 1
+      },
+      "sampleJar": "Iris/sodium-fabric-0.9.2+mc26.2.jar",
+      "sampleClass": "net.caffeinemc.mods.sodium.fabric.FabricMixinOverrides",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "class",
+      "owner": "net/fabricmc/loader/api/metadata/version/VersionPredicate",
+      "name": "",
+      "descriptor": "",
+      "provided": "PROVIDED",
+      "mods": 22,
+      "packs": {
+        "polymania": 1,
+        "my-biome-is-so-beautiful": 6,
+        "block-railway-engineering": 9,
+        "SkyBlockEnhanced": 6
+      },
+      "sampleJar": "SkyBlockEnhanced/Catharsis-1.0.0-beta.22-26.2.jar",
+      "sampleClass": "me.owdding.catharsis.features.pack.meta.CatharsisMetadataSection",
+      "sources": [
+        "class-constant",
+        "type-descriptor"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/api/metadata/version/VersionPredicate",
+      "name": "parse",
+      "descriptor": "(Ljava/lang/String;)Lnet/fabricmc/loader/api/metadata/version/VersionPredicate;",
+      "provided": "PROVIDED",
+      "mods": 22,
+      "packs": {
+        "polymania": 1,
+        "my-biome-is-so-beautiful": 6,
+        "block-railway-engineering": 9,
+        "SkyBlockEnhanced": 6
+      },
+      "sampleJar": "SkyBlockEnhanced/Catharsis-1.0.0-beta.22-26.2.jar",
+      "sampleClass": "me.owdding.catharsis.features.pack.meta.CatharsisMetadataSection",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/api/metadata/version/VersionPredicate",
+      "name": "test",
+      "descriptor": "(Ljava/lang/Object;)Z",
+      "provided": "PROVIDED",
+      "mods": 22,
+      "packs": {
+        "polymania": 1,
+        "my-biome-is-so-beautiful": 6,
+        "block-railway-engineering": 9,
+        "SkyBlockEnhanced": 6
+      },
+      "sampleJar": "SkyBlockEnhanced/Catharsis-1.0.0-beta.22-26.2.jar",
+      "sampleClass": "me.owdding.catharsis.features.pack.meta.CatharsisMetadataSection",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "class",
+      "owner": "net/fabricmc/loader/api/VersionParsingException",
+      "name": "",
+      "descriptor": "",
+      "provided": "PROVIDED",
+      "mods": 21,
+      "packs": {
+        "polymania": 1,
+        "my-biome-is-so-beautiful": 8,
+        "block-railway-engineering": 7,
+        "SkyBlockEnhanced": 8,
+        "SkyBlockPlus": 1,
+        "Iris": 1
+      },
+      "sampleJar": "Iris/iris-fabric-1.11.4+mc26.2.jar",
+      "sampleClass": "net.irisshaders.iris.platform.IrisFabricHelpers",
+      "sources": [
+        "class-constant",
+        "type-descriptor"
+      ]
+    },
+    {
+      "kind": "class",
+      "owner": "net/fabricmc/loader/api/metadata/ContactInformation",
+      "name": "",
+      "descriptor": "",
+      "provided": "PROVIDED",
+      "mods": 21,
+      "packs": {
+        "polymania": 15,
+        "my-biome-is-so-beautiful": 4,
+        "block-railway-engineering": 2,
+        "SkyBlockEnhanced": 1
+      },
+      "sampleJar": "SkyBlockEnhanced/modmenu-20.0.3.jar",
+      "sampleClass": "com.terraformersmc.modmenu.gui.widget.DescriptionListWidget",
+      "sources": [
+        "class-constant",
+        "type-descriptor"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/api/metadata/ModMetadata",
+      "name": "getContact",
+      "descriptor": "()Lnet/fabricmc/loader/api/metadata/ContactInformation;",
+      "provided": "PROVIDED",
+      "mods": 21,
+      "packs": {
+        "polymania": 15,
+        "my-biome-is-so-beautiful": 4,
+        "block-railway-engineering": 2,
+        "SkyBlockEnhanced": 1
+      },
+      "sampleJar": "SkyBlockEnhanced/modmenu-20.0.3.jar",
+      "sampleClass": "com.terraformersmc.modmenu.util.mod.fabric.FabricMod",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "class",
+      "owner": "net/fabricmc/loader/api/metadata/Person",
+      "name": "",
+      "descriptor": "",
+      "provided": "PROVIDED",
+      "mods": 21,
+      "packs": {
+        "polymania": 15,
+        "my-biome-is-so-beautiful": 3,
+        "block-railway-engineering": 2,
+        "SkyBlockEnhanced": 2
+      },
+      "sampleJar": "SkyBlockEnhanced/modmenu-20.0.3.jar",
+      "sampleClass": "com.terraformersmc.modmenu.util.mod.fabric.FabricMod",
+      "sources": [
+        "class-constant",
+        "type-descriptor"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/api/metadata/Person",
+      "name": "getName",
+      "descriptor": "()Ljava/lang/String;",
+      "provided": "PROVIDED",
+      "mods": 21,
+      "packs": {
+        "polymania": 15,
+        "my-biome-is-so-beautiful": 3,
+        "block-railway-engineering": 2,
+        "SkyBlockEnhanced": 2
+      },
+      "sampleJar": "SkyBlockEnhanced/modmenu-20.0.3.jar",
+      "sampleClass": "com.terraformersmc.modmenu.util.mod.fabric.FabricMod",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "field",
+      "owner": "net/fabricmc/loader/api/metadata/CustomValue$CvType",
+      "name": "OBJECT",
+      "descriptor": "Lnet/fabricmc/loader/api/metadata/CustomValue$CvType;",
+      "provided": "PROVIDED",
+      "mods": 20,
+      "packs": {
+        "polymania": 3,
+        "my-biome-is-so-beautiful": 10,
+        "block-railway-engineering": 8,
+        "SkyBlockEnhanced": 5,
+        "SkyBlockPlus": 1,
+        "Iris": 1
+      },
+      "sampleJar": "Iris/sodium-fabric-0.9.2+mc26.2.jar",
+      "sampleClass": "net.caffeinemc.mods.sodium.fabric.FabricMixinOverrides",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/api/metadata/ModMetadata",
+      "name": "getAuthors",
+      "descriptor": "()Ljava/util/Collection;",
+      "provided": "PROVIDED",
+      "mods": 20,
+      "packs": {
+        "polymania": 15,
+        "my-biome-is-so-beautiful": 3,
+        "block-railway-engineering": 2,
+        "SkyBlockEnhanced": 1
+      },
+      "sampleJar": "SkyBlockEnhanced/modmenu-20.0.3.jar",
+      "sampleClass": "com.terraformersmc.modmenu.util.mod.fabric.FabricMod",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/api/FabricLoader",
+      "name": "getEntrypoints",
+      "descriptor": "(Ljava/lang/String;Ljava/lang/Class;)Ljava/util/List;",
+      "provided": "PROVIDED",
+      "mods": 19,
+      "packs": {
+        "my-biome-is-so-beautiful": 7,
+        "block-railway-engineering": 2,
+        "SkyBlockEnhanced": 10,
+        "SkyBlockPlus": 1,
+        "Iris": 1
+      },
+      "sampleJar": "Iris/sodium-fabric-0.9.2+mc26.2.jar",
+      "sampleClass": "net.caffeinemc.mods.sodium.fabric.SodiumFabricMod",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/api/ModContainer",
+      "name": "getPath",
+      "descriptor": "(Ljava/lang/String;)Ljava/nio/file/Path;",
+      "provided": "PROVIDED",
+      "mods": 18,
+      "packs": {
+        "polymania": 16,
+        "my-biome-is-so-beautiful": 1,
+        "block-railway-engineering": 1,
+        "SkyBlockEnhanced": 1
+      },
+      "sampleJar": "SkyBlockEnhanced/modmenu-20.0.3.jar",
+      "sampleClass": "com.terraformersmc.modmenu.util.mod.fabric.FabricIconHandler",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/api/metadata/ContactInformation",
+      "name": "get",
+      "descriptor": "(Ljava/lang/String;)Ljava/util/Optional;",
+      "provided": "PROVIDED",
+      "mods": 18,
+      "packs": {
+        "polymania": 13,
+        "my-biome-is-so-beautiful": 3,
+        "block-railway-engineering": 2,
+        "SkyBlockEnhanced": 1
+      },
+      "sampleJar": "SkyBlockEnhanced/modmenu-20.0.3.jar",
+      "sampleClass": "com.terraformersmc.modmenu.gui.widget.DescriptionListWidget",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "field",
+      "owner": "net/fabricmc/loader/api/metadata/CustomValue$CvType",
+      "name": "BOOLEAN",
+      "descriptor": "Lnet/fabricmc/loader/api/metadata/CustomValue$CvType;",
+      "provided": "PROVIDED",
+      "mods": 18,
+      "packs": {
+        "polymania": 7,
+        "my-biome-is-so-beautiful": 7,
+        "block-railway-engineering": 5,
+        "SkyBlockEnhanced": 3,
+        "SkyBlockPlus": 1,
+        "Iris": 1
+      },
+      "sampleJar": "Iris/sodium-fabric-0.9.2+mc26.2.jar",
+      "sampleClass": "net.caffeinemc.mods.sodium.fabric.FabricMixinOverrides",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/api/Version",
+      "name": "compareTo",
+      "descriptor": "(Ljava/lang/Object;)I",
+      "provided": "PROVIDED",
+      "mods": 17,
+      "packs": {
+        "my-biome-is-so-beautiful": 6,
+        "block-railway-engineering": 2,
+        "SkyBlockEnhanced": 10
+      },
+      "sampleJar": "SkyBlockEnhanced/AsyncParticles-26.2.2.11+26.2.jar",
+      "sampleClass": "fun.qu_an.minecraft.asyncparticles.client.compat.fabric.ModListHelperImpl",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/api/Version",
+      "name": "parse",
+      "descriptor": "(Ljava/lang/String;)Lnet/fabricmc/loader/api/Version;",
+      "provided": "PROVIDED",
+      "mods": 17,
+      "packs": {
+        "my-biome-is-so-beautiful": 8,
+        "block-railway-engineering": 3,
+        "SkyBlockEnhanced": 8
+      },
+      "sampleJar": "SkyBlockEnhanced/AsyncParticles-26.2.2.11+26.2.jar",
+      "sampleClass": "fun.qu_an.minecraft.asyncparticles.client.compat.fabric.ModListHelperImpl",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/api/metadata/CustomValue",
+      "name": "getAsArray",
+      "descriptor": "()Lnet/fabricmc/loader/api/metadata/CustomValue$CvArray;",
+      "provided": "PROVIDED",
+      "mods": 17,
+      "packs": {
+        "polymania": 4,
+        "my-biome-is-so-beautiful": 8,
+        "block-railway-engineering": 5,
+        "SkyBlockEnhanced": 5
+      },
+      "sampleJar": "SkyBlockEnhanced/CustomScoreboard-1.13.2-26.2.jar!/resourcefullib-fabric-26.2-5.0.2.jar",
+      "sampleClass": "com.teamresourceful.resourcefullib.fabric.FabricResourcePackHandler",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/api/metadata/ModMetadata",
+      "name": "getContributors",
+      "descriptor": "()Ljava/util/Collection;",
+      "provided": "PROVIDED",
+      "mods": 17,
+      "packs": {
+        "polymania": 13,
+        "my-biome-is-so-beautiful": 2,
+        "block-railway-engineering": 1,
+        "SkyBlockEnhanced": 2
+      },
+      "sampleJar": "SkyBlockEnhanced/modmenu-20.0.3.jar",
+      "sampleClass": "com.terraformersmc.modmenu.util.mod.fabric.FabricMod",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "field",
+      "owner": "net/fabricmc/loader/api/metadata/CustomValue$CvType",
+      "name": "STRING",
+      "descriptor": "Lnet/fabricmc/loader/api/metadata/CustomValue$CvType;",
+      "provided": "PROVIDED",
+      "mods": 14,
+      "packs": {
+        "polymania": 2,
+        "my-biome-is-so-beautiful": 8,
+        "block-railway-engineering": 6,
+        "SkyBlockEnhanced": 2
+      },
+      "sampleJar": "SkyBlockEnhanced/modernfix-5.27.19-build.2.jar",
+      "sampleClass": "org.embeddedt.modernfix.platform.fabric.ModernFixPlatformHooksImpl",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/api/metadata/CustomValue$CvObject",
+      "name": "get",
+      "descriptor": "(Ljava/lang/String;)Lnet/fabricmc/loader/api/metadata/CustomValue;",
+      "provided": "PROVIDED",
+      "mods": 12,
+      "packs": {
+        "polymania": 2,
+        "my-biome-is-so-beautiful": 5,
+        "block-railway-engineering": 3,
+        "SkyBlockEnhanced": 4
+      },
+      "sampleJar": "SkyBlockEnhanced/CustomScoreboard-1.13.2-26.2.jar!/resourcefullib-fabric-26.2-5.0.2.jar",
+      "sampleClass": "com.teamresourceful.resourcefullib.fabric.FabricResourcePackHandler",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/api/metadata/ModMetadata",
+      "name": "getLicense",
+      "descriptor": "()Ljava/util/Collection;",
+      "provided": "PROVIDED",
+      "mods": 12,
+      "packs": {
+        "polymania": 7,
+        "my-biome-is-so-beautiful": 3,
+        "block-railway-engineering": 2,
+        "SkyBlockEnhanced": 1
+      },
+      "sampleJar": "SkyBlockEnhanced/modmenu-20.0.3.jar",
+      "sampleClass": "com.terraformersmc.modmenu.util.mod.fabric.FabricMod",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/api/ModContainer",
+      "name": "getOrigin",
+      "descriptor": "()Lnet/fabricmc/loader/api/metadata/ModOrigin;",
+      "provided": "PROVIDED",
+      "mods": 11,
+      "packs": {
+        "my-biome-is-so-beautiful": 6,
+        "block-railway-engineering": 5,
+        "SkyBlockEnhanced": 4
+      },
+      "sampleJar": "SkyBlockEnhanced/Gnetum-4.6.4-26.2-fabric.jar",
+      "sampleClass": "me.decce.gnetum.platform.fabric.FabricPlatform",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "class",
+      "owner": "net/fabricmc/loader/api/metadata/ModOrigin",
+      "name": "",
+      "descriptor": "",
+      "provided": "PROVIDED",
+      "mods": 11,
+      "packs": {
+        "my-biome-is-so-beautiful": 6,
+        "block-railway-engineering": 5,
+        "SkyBlockEnhanced": 4
+      },
+      "sampleJar": "SkyBlockEnhanced/Gnetum-4.6.4-26.2-fabric.jar",
+      "sampleClass": "me.decce.gnetum.platform.fabric.FabricPlatform",
+      "sources": [
+        "class-constant",
+        "type-descriptor"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/api/FabricLoader",
+      "name": "getMappingResolver",
+      "descriptor": "()Lnet/fabricmc/loader/api/MappingResolver;",
+      "provided": "PROVIDED",
+      "mods": 10,
+      "packs": {
+        "polymania": 2,
+        "my-biome-is-so-beautiful": 7,
+        "block-railway-engineering": 3,
+        "SkyBlockEnhanced": 2
+      },
+      "sampleJar": "SkyBlockEnhanced/AsyncParticles-26.2.2.11+26.2.jar",
+      "sampleClass": "fun.qu_an.minecraft.asyncparticles.client.compat.fabric.MappingsImpl",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "class",
+      "owner": "net/fabricmc/loader/api/MappingResolver",
+      "name": "",
+      "descriptor": "",
+      "provided": "PROVIDED",
+      "mods": 10,
+      "packs": {
+        "polymania": 2,
+        "my-biome-is-so-beautiful": 7,
+        "block-railway-engineering": 3,
+        "SkyBlockEnhanced": 2
+      },
+      "sampleJar": "SkyBlockEnhanced/AsyncParticles-26.2.2.11+26.2.jar",
+      "sampleClass": "fun.qu_an.minecraft.asyncparticles.client.compat.fabric.MappingsImpl",
+      "sources": [
+        "class-constant",
+        "type-descriptor"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/api/metadata/ModMetadata",
+      "name": "getIconPath",
+      "descriptor": "(I)Ljava/util/Optional;",
+      "provided": "PROVIDED",
+      "mods": 10,
+      "packs": {
+        "polymania": 4,
+        "my-biome-is-so-beautiful": 4,
+        "block-railway-engineering": 2,
+        "SkyBlockEnhanced": 1
+      },
+      "sampleJar": "SkyBlockEnhanced/modmenu-20.0.3.jar",
+      "sampleClass": "com.terraformersmc.modmenu.util.mod.fabric.FabricMod",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/api/Version",
+      "name": "toString",
+      "descriptor": "()Ljava/lang/String;",
+      "provided": "PROVIDED",
+      "mods": 9,
+      "packs": {
+        "polymania": 4,
+        "my-biome-is-so-beautiful": 4,
+        "block-railway-engineering": 1
+      },
+      "sampleJar": "block-railway-engineering/create-fly-26.2-6.0.9-2.jar",
+      "sampleClass": "com.zurrtum.create.infrastructure.debugInfo.DebugInformation",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "field",
+      "owner": "net/fabricmc/loader/api/metadata/CustomValue$CvType",
+      "name": "ARRAY",
+      "descriptor": "Lnet/fabricmc/loader/api/metadata/CustomValue$CvType;",
+      "provided": "PROVIDED",
+      "mods": 9,
+      "packs": {
+        "polymania": 2,
+        "my-biome-is-so-beautiful": 6,
+        "block-railway-engineering": 3
+      },
+      "sampleJar": "block-railway-engineering/ScalableLux-fabric-0.3.0-alpha.0.3-all.jar",
+      "sampleClass": "ca.spottedleaf.starlight.common.config.Config",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/api/metadata/ModOrigin",
+      "name": "getPaths",
+      "descriptor": "()Ljava/util/List;",
+      "provided": "PROVIDED",
+      "mods": 9,
+      "packs": {
+        "my-biome-is-so-beautiful": 5,
+        "block-railway-engineering": 4,
+        "SkyBlockEnhanced": 3
+      },
+      "sampleJar": "SkyBlockEnhanced/Gnetum-4.6.4-26.2-fabric.jar",
+      "sampleClass": "me.decce.gnetum.platform.fabric.FabricPlatform",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/api/EnvType",
+      "name": "ordinal",
+      "descriptor": "()I",
+      "provided": "PROVIDED",
+      "mods": 8,
+      "packs": {
+        "polymania": 3,
+        "my-biome-is-so-beautiful": 2,
+        "SkyBlockEnhanced": 3
+      },
+      "sampleJar": "SkyBlockEnhanced/owo-lib-0.13.1+26.2.jar",
+      "sampleClass": "io.wispforest.owo.network.OwoNetChannel$1",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/api/EnvType",
+      "name": "values",
+      "descriptor": "()[Lnet/fabricmc/api/EnvType;",
+      "provided": "PROVIDED",
+      "mods": 8,
+      "packs": {
+        "polymania": 3,
+        "my-biome-is-so-beautiful": 2,
+        "SkyBlockEnhanced": 3
+      },
+      "sampleJar": "SkyBlockEnhanced/owo-lib-0.13.1+26.2.jar",
+      "sampleClass": "io.wispforest.owo.network.OwoNetChannel$1",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/api/ModContainer",
+      "name": "getContainingMod",
+      "descriptor": "()Ljava/util/Optional;",
+      "provided": "PROVIDED",
+      "mods": 8,
+      "packs": {
+        "polymania": 3,
+        "my-biome-is-so-beautiful": 3,
+        "block-railway-engineering": 1,
+        "SkyBlockEnhanced": 2
+      },
+      "sampleJar": "SkyBlockEnhanced/modmenu-20.0.3.jar",
+      "sampleClass": "com.terraformersmc.modmenu.gui.ModsScreen",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "class",
+      "owner": "net/fabricmc/loader/api/LanguageAdapter",
+      "name": "",
+      "descriptor": "",
+      "provided": "PROVIDED",
+      "mods": 7,
+      "packs": {
+        "polymania": 1,
+        "my-biome-is-so-beautiful": 2,
+        "block-railway-engineering": 1,
+        "SkyBlockEnhanced": 4
+      },
+      "sampleJar": "SkyBlockEnhanced/CrashAssistant-fabric-26.2-26.3-1.11.14.jar",
+      "sampleClass": "dev.kostromdan.mods.crash_assistant.fabric.entrypoint.CrashAssistantLanguageAdapter",
+      "sources": [
+        "class-constant",
+        "type-descriptor"
+      ]
+    },
+    {
+      "kind": "class",
+      "owner": "net/fabricmc/loader/api/SemanticVersion",
+      "name": "",
+      "descriptor": "",
+      "provided": "PROVIDED",
+      "mods": 7,
+      "packs": {
+        "my-biome-is-so-beautiful": 2,
+        "block-railway-engineering": 3,
+        "SkyBlockEnhanced": 3,
+        "SkyBlockPlus": 1,
+        "Iris": 1
+      },
+      "sampleJar": "Iris/iris-fabric-1.11.4+mc26.2.jar",
+      "sampleClass": "net.irisshaders.iris.platform.IrisFabricHelpers",
+      "sources": [
+        "class-constant",
+        "type-descriptor"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/api/SemanticVersion",
+      "name": "parse",
+      "descriptor": "(Ljava/lang/String;)Lnet/fabricmc/loader/api/SemanticVersion;",
+      "provided": "PROVIDED",
+      "mods": 7,
+      "packs": {
+        "my-biome-is-so-beautiful": 2,
+        "block-railway-engineering": 3,
+        "SkyBlockEnhanced": 3,
+        "SkyBlockPlus": 1,
+        "Iris": 1
+      },
+      "sampleJar": "Iris/iris-fabric-1.11.4+mc26.2.jar",
+      "sampleClass": "net.irisshaders.iris.platform.IrisFabricHelpers",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/api/MappingResolver",
+      "name": "mapFieldName",
+      "descriptor": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+      "provided": "PROVIDED",
+      "mods": 6,
+      "packs": {
+        "polymania": 2,
+        "my-biome-is-so-beautiful": 4,
+        "block-railway-engineering": 3,
+        "SkyBlockEnhanced": 1
+      },
+      "sampleJar": "SkyBlockEnhanced/ferritecore-9.0.0-fabric.jar",
+      "sampleClass": "malte0811.ferritecore.PlatformHooks",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/api/MappingResolver",
+      "name": "unmapClassName",
+      "descriptor": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+      "provided": "PROVIDED",
+      "mods": 6,
+      "packs": {
+        "polymania": 1,
+        "my-biome-is-so-beautiful": 5,
+        "block-railway-engineering": 2
+      },
+      "sampleJar": "block-railway-engineering/xaerominimap-fabric-26.2-26.6.2.jar!/xaerolib-fabric-26.2-1.8.5.jar",
+      "sampleClass": "xaero.lib.common.reflection.util.ObfuscatedReflectionFabric",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/api/metadata/ModOrigin",
+      "name": "getKind",
+      "descriptor": "()Lnet/fabricmc/loader/api/metadata/ModOrigin$Kind;",
+      "provided": "PROVIDED",
+      "mods": 6,
+      "packs": {
+        "my-biome-is-so-beautiful": 4,
+        "block-railway-engineering": 3,
+        "SkyBlockEnhanced": 2
+      },
+      "sampleJar": "SkyBlockEnhanced/Gnetum-4.6.4-26.2-fabric.jar",
+      "sampleClass": "me.decce.gnetum.platform.fabric.FabricPlatform",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "class",
+      "owner": "net/fabricmc/loader/api/metadata/ModOrigin$Kind",
+      "name": "",
+      "descriptor": "",
+      "provided": "PROVIDED",
+      "mods": 6,
+      "packs": {
+        "my-biome-is-so-beautiful": 4,
+        "block-railway-engineering": 3,
+        "SkyBlockEnhanced": 2
+      },
+      "sampleJar": "SkyBlockEnhanced/Gnetum-4.6.4-26.2-fabric.jar",
+      "sampleClass": "me.decce.gnetum.platform.fabric.FabricPlatform",
+      "sources": [
+        "class-constant",
+        "type-descriptor"
+      ]
+    },
+    {
+      "kind": "field",
+      "owner": "net/fabricmc/loader/api/metadata/ModOrigin$Kind",
+      "name": "PATH",
+      "descriptor": "Lnet/fabricmc/loader/api/metadata/ModOrigin$Kind;",
+      "provided": "PROVIDED",
+      "mods": 6,
+      "packs": {
+        "my-biome-is-so-beautiful": 4,
+        "block-railway-engineering": 3,
+        "SkyBlockEnhanced": 2
+      },
+      "sampleJar": "SkyBlockEnhanced/Gnetum-4.6.4-26.2-fabric.jar",
+      "sampleClass": "me.decce.gnetum.platform.fabric.FabricPlatform",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "class",
+      "owner": "net/fabricmc/loader/impl/util/FileSystemUtil",
+      "name": "",
+      "descriptor": "",
+      "provided": "IMPL-INTERNAL-DEPENDENCY",
+      "mods": 5,
+      "packs": {
+        "SkyBlockEnhanced": 5
+      },
+      "sampleJar": "SkyBlockEnhanced/Catharsis-1.0.0-beta.22-26.2.jar!/skyblock-api-4.2.25-26.2-runtime.jar",
+      "sampleClass": "tech.thatgravyboat.skyblockapi.impl.HypixelPackLoader",
+      "sources": [
+        "class-constant"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/impl/util/FileSystemUtil",
+      "name": "getJarFileSystem",
+      "descriptor": "(Ljava/nio/file/Path;Z)Lnet/fabricmc/loader/impl/util/FileSystemUtil$FileSystemDelegate;",
+      "provided": "IMPL-INTERNAL-DEPENDENCY",
+      "mods": 5,
+      "packs": {
+        "SkyBlockEnhanced": 5
+      },
+      "sampleJar": "SkyBlockEnhanced/Catharsis-1.0.0-beta.22-26.2.jar!/skyblock-api-4.2.25-26.2-runtime.jar",
+      "sampleClass": "tech.thatgravyboat.skyblockapi.impl.HypixelPackLoader",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "class",
+      "owner": "net/fabricmc/loader/impl/util/FileSystemUtil$FileSystemDelegate",
+      "name": "",
+      "descriptor": "",
+      "provided": "IMPL-INTERNAL-DEPENDENCY",
+      "mods": 5,
+      "packs": {
+        "SkyBlockEnhanced": 5
+      },
+      "sampleJar": "SkyBlockEnhanced/Catharsis-1.0.0-beta.22-26.2.jar!/skyblock-api-4.2.25-26.2-runtime.jar",
+      "sampleClass": "tech.thatgravyboat.skyblockapi.impl.HypixelPackLoader",
+      "sources": [
+        "class-constant",
+        "type-descriptor"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/impl/util/FileSystemUtil$FileSystemDelegate",
+      "name": "close",
+      "descriptor": "()V",
+      "provided": "IMPL-INTERNAL-DEPENDENCY",
+      "mods": 5,
+      "packs": {
+        "SkyBlockEnhanced": 5
+      },
+      "sampleJar": "SkyBlockEnhanced/Catharsis-1.0.0-beta.22-26.2.jar!/skyblock-api-4.2.25-26.2-runtime.jar",
+      "sampleClass": "tech.thatgravyboat.skyblockapi.impl.HypixelPackLoader",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/impl/util/FileSystemUtil$FileSystemDelegate",
+      "name": "get",
+      "descriptor": "()Ljava/nio/file/FileSystem;",
+      "provided": "IMPL-INTERNAL-DEPENDENCY",
+      "mods": 5,
+      "packs": {
+        "SkyBlockEnhanced": 5
+      },
+      "sampleJar": "SkyBlockEnhanced/Catharsis-1.0.0-beta.22-26.2.jar!/skyblock-api-4.2.25-26.2-runtime.jar",
+      "sampleClass": "tech.thatgravyboat.skyblockapi.impl.HypixelPackLoader",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/api/EnvType",
+      "name": "equals",
+      "descriptor": "(Ljava/lang/Object;)Z",
+      "provided": "PROVIDED",
+      "mods": 5,
+      "packs": {
+        "polymania": 1,
+        "SkyBlockEnhanced": 4
+      },
+      "sampleJar": "SkyBlockEnhanced/CustomScoreboard-1.13.2-26.2.jar!/resourcefullib-fabric-26.2-5.0.2.jar",
+      "sampleClass": "com.teamresourceful.resourcefullib.common.network.FabricNetworking",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/api/ModContainer",
+      "name": "getContainedMods",
+      "descriptor": "()Ljava/util/Collection;",
+      "provided": "PROVIDED",
+      "mods": 5,
+      "packs": {
+        "polymania": 3,
+        "my-biome-is-so-beautiful": 2
+      },
+      "sampleJar": "my-biome-is-so-beautiful/lambdynamiclights-4.12.4+26.2.jar!/yumi-mc-foundation-1.1.1+26.2.jar",
+      "sampleClass": "dev.yumi.mc.core.impl.mod.FabricModContainer",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/api/metadata/CustomValue$CvObject",
+      "name": "containsKey",
+      "descriptor": "(Ljava/lang/String;)Z",
+      "provided": "PROVIDED",
+      "mods": 5,
+      "packs": {
+        "polymania": 1,
+        "my-biome-is-so-beautiful": 2,
+        "block-railway-engineering": 3,
+        "SkyBlockEnhanced": 1
+      },
+      "sampleJar": "SkyBlockEnhanced/modmenu-20.0.3.jar",
+      "sampleClass": "com.terraformersmc.modmenu.util.mod.fabric.CustomValueUtil",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/api/metadata/ModMetadata",
+      "name": "getCustomValues",
+      "descriptor": "()Ljava/util/Map;",
+      "provided": "PROVIDED",
+      "mods": 5,
+      "packs": {
+        "polymania": 3,
+        "my-biome-is-so-beautiful": 2,
+        "block-railway-engineering": 1,
+        "SkyBlockEnhanced": 1
+      },
+      "sampleJar": "SkyBlockEnhanced/ferritecore-9.0.0-fabric.jar",
+      "sampleClass": "malte0811.ferritecore.mixin.platform.ConfigFileHandler",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/api/metadata/ModMetadata",
+      "name": "getProvides",
+      "descriptor": "()Ljava/util/Collection;",
+      "provided": "PROVIDED",
+      "mods": 5,
+      "packs": {
+        "polymania": 2,
+        "my-biome-is-so-beautiful": 2,
+        "block-railway-engineering": 1,
+        "SkyBlockEnhanced": 1
+      },
+      "sampleJar": "SkyBlockEnhanced/modmenu-20.0.3.jar",
+      "sampleClass": "com.terraformersmc.modmenu.util.mod.fabric.FabricMod",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/api/EnvType",
+      "name": "name",
+      "descriptor": "()Ljava/lang/String;",
+      "provided": "PROVIDED",
+      "mods": 4,
+      "packs": {
+        "polymania": 4
+      },
+      "sampleJar": "polymania/plushables-polymerized-1.0.0+26.2.jar!/polymer-core-0.17.3+26.2.jar",
+      "sampleClass": "eu.pb4.polymer.core.impl.PolymerImplUtils",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "class",
+      "owner": "net/fabricmc/loader/api/LanguageAdapterException",
+      "name": "",
+      "descriptor": "",
+      "provided": "PROVIDED",
+      "mods": 4,
+      "packs": {
+        "polymania": 1,
+        "my-biome-is-so-beautiful": 1,
+        "SkyBlockEnhanced": 2
+      },
+      "sampleJar": "SkyBlockEnhanced/CrashAssistant-fabric-26.2-26.3-1.11.14.jar",
+      "sampleClass": "dev.kostromdan.mods.crash_assistant.fabric.entrypoint.CrashAssistantLanguageAdapter",
+      "sources": [
+        "class-constant"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/api/MappingResolver",
+      "name": "mapClassName",
+      "descriptor": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+      "provided": "PROVIDED",
+      "mods": 4,
+      "packs": {
+        "my-biome-is-so-beautiful": 3,
+        "block-railway-engineering": 2,
+        "SkyBlockEnhanced": 1
+      },
+      "sampleJar": "SkyBlockEnhanced/AsyncParticles-26.2.2.11+26.2.jar",
+      "sampleClass": "fun.qu_an.minecraft.asyncparticles.client.compat.fabric.MappingsImpl",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "field",
+      "owner": "net/fabricmc/loader/api/metadata/CustomValue$CvType",
+      "name": "NULL",
+      "descriptor": "Lnet/fabricmc/loader/api/metadata/CustomValue$CvType;",
+      "provided": "PROVIDED",
+      "mods": 4,
+      "packs": {
+        "polymania": 3,
+        "my-biome-is-so-beautiful": 1
+      },
+      "sampleJar": "my-biome-is-so-beautiful/lambdynamiclights-4.12.4+26.2.jar!/yumi-mc-foundation-1.1.1+26.2.jar",
+      "sampleClass": "dev.yumi.mc.core.impl.mod.FabricModContainer$1",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/api/metadata/CustomValue$CvType",
+      "name": "ordinal",
+      "descriptor": "()I",
+      "provided": "PROVIDED",
+      "mods": 4,
+      "packs": {
+        "polymania": 2,
+        "my-biome-is-so-beautiful": 2,
+        "block-railway-engineering": 1
+      },
+      "sampleJar": "block-railway-engineering/zconfig-1.0.0+26.x.jar",
+      "sampleClass": "org.codeberg.zenxarch.zconfig.loader.OverrideCollector",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/api/metadata/CustomValue$CvType",
+      "name": "values",
+      "descriptor": "()[Lnet/fabricmc/loader/api/metadata/CustomValue$CvType;",
+      "provided": "PROVIDED",
+      "mods": 4,
+      "packs": {
+        "polymania": 2,
+        "my-biome-is-so-beautiful": 2,
+        "block-railway-engineering": 1
+      },
+      "sampleJar": "block-railway-engineering/zconfig-1.0.0+26.x.jar",
+      "sampleClass": "org.codeberg.zenxarch.zconfig.loader.OverrideCollector$1",
+      "sources": [
+        "member-reference"
+      ]
+    }
+  ],
+  "topAbsent": [],
+  "topMemberMissing": [],
+  "topImpl": [
+    {
+      "kind": "class",
+      "owner": "net/fabricmc/loader/impl/util/FileSystemUtil",
+      "name": "",
+      "descriptor": "",
+      "provided": "IMPL-INTERNAL-DEPENDENCY",
+      "mods": 5,
+      "packs": {
+        "SkyBlockEnhanced": 5
+      },
+      "sampleJar": "SkyBlockEnhanced/Catharsis-1.0.0-beta.22-26.2.jar!/skyblock-api-4.2.25-26.2-runtime.jar",
+      "sampleClass": "tech.thatgravyboat.skyblockapi.impl.HypixelPackLoader",
+      "sources": [
+        "class-constant"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/impl/util/FileSystemUtil",
+      "name": "getJarFileSystem",
+      "descriptor": "(Ljava/nio/file/Path;Z)Lnet/fabricmc/loader/impl/util/FileSystemUtil$FileSystemDelegate;",
+      "provided": "IMPL-INTERNAL-DEPENDENCY",
+      "mods": 5,
+      "packs": {
+        "SkyBlockEnhanced": 5
+      },
+      "sampleJar": "SkyBlockEnhanced/Catharsis-1.0.0-beta.22-26.2.jar!/skyblock-api-4.2.25-26.2-runtime.jar",
+      "sampleClass": "tech.thatgravyboat.skyblockapi.impl.HypixelPackLoader",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "class",
+      "owner": "net/fabricmc/loader/impl/util/FileSystemUtil$FileSystemDelegate",
+      "name": "",
+      "descriptor": "",
+      "provided": "IMPL-INTERNAL-DEPENDENCY",
+      "mods": 5,
+      "packs": {
+        "SkyBlockEnhanced": 5
+      },
+      "sampleJar": "SkyBlockEnhanced/Catharsis-1.0.0-beta.22-26.2.jar!/skyblock-api-4.2.25-26.2-runtime.jar",
+      "sampleClass": "tech.thatgravyboat.skyblockapi.impl.HypixelPackLoader",
+      "sources": [
+        "class-constant",
+        "type-descriptor"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/impl/util/FileSystemUtil$FileSystemDelegate",
+      "name": "close",
+      "descriptor": "()V",
+      "provided": "IMPL-INTERNAL-DEPENDENCY",
+      "mods": 5,
+      "packs": {
+        "SkyBlockEnhanced": 5
+      },
+      "sampleJar": "SkyBlockEnhanced/Catharsis-1.0.0-beta.22-26.2.jar!/skyblock-api-4.2.25-26.2-runtime.jar",
+      "sampleClass": "tech.thatgravyboat.skyblockapi.impl.HypixelPackLoader",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/impl/util/FileSystemUtil$FileSystemDelegate",
+      "name": "get",
+      "descriptor": "()Ljava/nio/file/FileSystem;",
+      "provided": "IMPL-INTERNAL-DEPENDENCY",
+      "mods": 5,
+      "packs": {
+        "SkyBlockEnhanced": 5
+      },
+      "sampleJar": "SkyBlockEnhanced/Catharsis-1.0.0-beta.22-26.2.jar!/skyblock-api-4.2.25-26.2-runtime.jar",
+      "sampleClass": "tech.thatgravyboat.skyblockapi.impl.HypixelPackLoader",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "class",
+      "owner": "net/fabricmc/loader/impl/knot/MixinLogger",
+      "name": "",
+      "descriptor": "",
+      "provided": "IMPL-INTERNAL-DEPENDENCY",
+      "mods": 2,
+      "packs": {
+        "my-biome-is-so-beautiful": 1,
+        "block-railway-engineering": 1,
+        "SkyBlockEnhanced": 1
+      },
+      "sampleJar": "SkyBlockEnhanced/modernfix-5.27.19-build.2.jar",
+      "sampleClass": "org.embeddedt.modernfix.util.ClassInfoManager",
+      "sources": [
+        "string-constant"
+      ]
+    },
+    {
+      "kind": "class",
+      "owner": "net/fabricmc/loader/impl/game/minecraft/Hooks",
+      "name": "",
+      "descriptor": "",
+      "provided": "IMPL-INTERNAL-DEPENDENCY",
+      "mods": 1,
+      "packs": {
+        "SkyBlockEnhanced": 1
+      },
+      "sampleJar": "SkyBlockEnhanced/owo-lib-0.13.1+26.2.jar",
+      "sampleClass": "io.wispforest.owo.mixin.MainMixin",
+      "sources": [
+        "type-descriptor"
+      ]
+    },
+    {
+      "kind": "class",
+      "owner": "net/fabricmc/loader/impl/game/minecraft/McVersionLookup",
+      "name": "",
+      "descriptor": "",
+      "provided": "IMPL-INTERNAL-DEPENDENCY",
+      "mods": 1,
+      "packs": {
+        "SkyBlockEnhanced": 1
+      },
+      "sampleJar": "SkyBlockEnhanced/skyblocker-6.11.0+26.2.jar",
+      "sampleClass": "de.hysky.skyblocker.UpdateNotifications",
+      "sources": [
+        "class-constant"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/impl/game/minecraft/McVersionLookup",
+      "name": "getRelease",
+      "descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+      "provided": "IMPL-INTERNAL-DEPENDENCY",
+      "mods": 1,
+      "packs": {
+        "SkyBlockEnhanced": 1
+      },
+      "sampleJar": "SkyBlockEnhanced/skyblocker-6.11.0+26.2.jar",
+      "sampleClass": "de.hysky.skyblocker.UpdateNotifications",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/impl/game/minecraft/McVersionLookup",
+      "name": "normalizeVersion",
+      "descriptor": "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+      "provided": "IMPL-INTERNAL-DEPENDENCY",
+      "mods": 1,
+      "packs": {
+        "SkyBlockEnhanced": 1
+      },
+      "sampleJar": "SkyBlockEnhanced/skyblocker-6.11.0+26.2.jar",
+      "sampleClass": "de.hysky.skyblocker.UpdateNotifications",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "class",
+      "owner": "net/fabricmc/loader/impl/gui/FabricGuiEntry",
+      "name": "",
+      "descriptor": "",
+      "provided": "IMPL-INTERNAL-DEPENDENCY",
+      "mods": 1,
+      "packs": {
+        "my-biome-is-so-beautiful": 1
+      },
+      "sampleJar": "my-biome-is-so-beautiful/Kiwi-mc26.2-Fabric-26.2.0.jar",
+      "sampleClass": "snownee.kiwi.Kiwi",
+      "sources": [
+        "class-constant"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/impl/gui/FabricGuiEntry",
+      "name": "open",
+      "descriptor": "(Lnet/fabricmc/loader/impl/gui/FabricStatusTree;)V",
+      "provided": "IMPL-INTERNAL-DEPENDENCY",
+      "mods": 1,
+      "packs": {
+        "my-biome-is-so-beautiful": 1
+      },
+      "sampleJar": "my-biome-is-so-beautiful/Kiwi-mc26.2-Fabric-26.2.0.jar",
+      "sampleClass": "snownee.kiwi.Kiwi",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "class",
+      "owner": "net/fabricmc/loader/impl/gui/FabricStatusTree",
+      "name": "",
+      "descriptor": "",
+      "provided": "IMPL-INTERNAL-DEPENDENCY",
+      "mods": 1,
+      "packs": {
+        "my-biome-is-so-beautiful": 1
+      },
+      "sampleJar": "my-biome-is-so-beautiful/Kiwi-mc26.2-Fabric-26.2.0.jar",
+      "sampleClass": "snownee.kiwi.Kiwi",
+      "sources": [
+        "class-constant",
+        "type-descriptor"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/impl/gui/FabricStatusTree",
+      "name": "<init>",
+      "descriptor": "(Ljava/lang/String;Ljava/lang/String;)V",
+      "provided": "IMPL-INTERNAL-DEPENDENCY",
+      "mods": 1,
+      "packs": {
+        "my-biome-is-so-beautiful": 1
+      },
+      "sampleJar": "my-biome-is-so-beautiful/Kiwi-mc26.2-Fabric-26.2.0.jar",
+      "sampleClass": "snownee.kiwi.Kiwi",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/impl/gui/FabricStatusTree",
+      "name": "addTab",
+      "descriptor": "(Ljava/lang/String;)Lnet/fabricmc/loader/impl/gui/FabricStatusTree$FabricStatusTab;",
+      "provided": "IMPL-INTERNAL-DEPENDENCY",
+      "mods": 1,
+      "packs": {
+        "my-biome-is-so-beautiful": 1
+      },
+      "sampleJar": "my-biome-is-so-beautiful/Kiwi-mc26.2-Fabric-26.2.0.jar",
+      "sampleClass": "snownee.kiwi.Kiwi",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "class",
+      "owner": "net/fabricmc/loader/impl/gui/FabricStatusTree$FabricStatusNode",
+      "name": "",
+      "descriptor": "",
+      "provided": "IMPL-INTERNAL-DEPENDENCY",
+      "mods": 1,
+      "packs": {
+        "my-biome-is-so-beautiful": 1
+      },
+      "sampleJar": "my-biome-is-so-beautiful/Kiwi-mc26.2-Fabric-26.2.0.jar",
+      "sampleClass": "snownee.kiwi.Kiwi",
+      "sources": [
+        "class-constant",
+        "type-descriptor"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/impl/gui/FabricStatusTree$FabricStatusNode",
+      "name": "addMessage",
+      "descriptor": "(Ljava/lang/String;Lnet/fabricmc/loader/impl/gui/FabricStatusTree$FabricTreeWarningLevel;)Lnet/fabricmc/loader/impl/gui/FabricStatusTree$FabricStatusNode;",
+      "provided": "IMPL-INTERNAL-DEPENDENCY",
+      "mods": 1,
+      "packs": {
+        "my-biome-is-so-beautiful": 1
+      },
+      "sampleJar": "my-biome-is-so-beautiful/Kiwi-mc26.2-Fabric-26.2.0.jar",
+      "sampleClass": "snownee.kiwi.Kiwi",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "class",
+      "owner": "net/fabricmc/loader/impl/gui/FabricStatusTree$FabricStatusTab",
+      "name": "",
+      "descriptor": "",
+      "provided": "IMPL-INTERNAL-DEPENDENCY",
+      "mods": 1,
+      "packs": {
+        "my-biome-is-so-beautiful": 1
+      },
+      "sampleJar": "my-biome-is-so-beautiful/Kiwi-mc26.2-Fabric-26.2.0.jar",
+      "sampleClass": "snownee.kiwi.Kiwi",
+      "sources": [
+        "class-constant",
+        "type-descriptor"
+      ]
+    },
+    {
+      "kind": "field",
+      "owner": "net/fabricmc/loader/impl/gui/FabricStatusTree$FabricStatusTab",
+      "name": "node",
+      "descriptor": "Lnet/fabricmc/loader/impl/gui/FabricStatusTree$FabricStatusNode;",
+      "provided": "IMPL-INTERNAL-DEPENDENCY",
+      "mods": 1,
+      "packs": {
+        "my-biome-is-so-beautiful": 1
+      },
+      "sampleJar": "my-biome-is-so-beautiful/Kiwi-mc26.2-Fabric-26.2.0.jar",
+      "sampleClass": "snownee.kiwi.Kiwi",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "class",
+      "owner": "net/fabricmc/loader/impl/gui/FabricStatusTree$FabricTreeWarningLevel",
+      "name": "",
+      "descriptor": "",
+      "provided": "IMPL-INTERNAL-DEPENDENCY",
+      "mods": 1,
+      "packs": {
+        "my-biome-is-so-beautiful": 1
+      },
+      "sampleJar": "my-biome-is-so-beautiful/Kiwi-mc26.2-Fabric-26.2.0.jar",
+      "sampleClass": "snownee.kiwi.Kiwi",
+      "sources": [
+        "class-constant",
+        "type-descriptor"
+      ]
+    },
+    {
+      "kind": "field",
+      "owner": "net/fabricmc/loader/impl/gui/FabricStatusTree$FabricTreeWarningLevel",
+      "name": "WARN",
+      "descriptor": "Lnet/fabricmc/loader/impl/gui/FabricStatusTree$FabricTreeWarningLevel;",
+      "provided": "IMPL-INTERNAL-DEPENDENCY",
+      "mods": 1,
+      "packs": {
+        "my-biome-is-so-beautiful": 1
+      },
+      "sampleJar": "my-biome-is-so-beautiful/Kiwi-mc26.2-Fabric-26.2.0.jar",
+      "sampleClass": "snownee.kiwi.Kiwi",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "class",
+      "owner": "net/fabricmc/loader/impl/launch/FabricLauncher",
+      "name": "",
+      "descriptor": "",
+      "provided": "IMPL-INTERNAL-DEPENDENCY",
+      "mods": 1,
+      "packs": {
+        "my-biome-is-so-beautiful": 1
+      },
+      "sampleJar": "my-biome-is-so-beautiful/CustomSkinLoader_Universal-15.1.jar",
+      "sampleClass": "customskinloader.bootstrap.fabric.v1.TransformerBootstrap",
+      "sources": [
+        "class-constant",
+        "type-descriptor"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/impl/launch/FabricLauncher",
+      "name": "addToClassPath",
+      "descriptor": "(Ljava/nio/file/Path;[Ljava/lang/String;)V",
+      "provided": "IMPL-INTERNAL-DEPENDENCY",
+      "mods": 1,
+      "packs": {
+        "my-biome-is-so-beautiful": 1
+      },
+      "sampleJar": "my-biome-is-so-beautiful/CustomSkinLoader_Universal-15.1.jar",
+      "sampleClass": "customskinloader.bootstrap.fabric.v1.TransformerBootstrap",
+      "sources": [
+        "member-reference"
+      ]
+    },
+    {
+      "kind": "class",
+      "owner": "net/fabricmc/loader/impl/launch/FabricLauncherBase",
+      "name": "",
+      "descriptor": "",
+      "provided": "IMPL-INTERNAL-DEPENDENCY",
+      "mods": 1,
+      "packs": {
+        "my-biome-is-so-beautiful": 1
+      },
+      "sampleJar": "my-biome-is-so-beautiful/CustomSkinLoader_Universal-15.1.jar",
+      "sampleClass": "customskinloader.bootstrap.fabric.v1.TransformerBootstrap",
+      "sources": [
+        "class-constant"
+      ]
+    },
+    {
+      "kind": "method",
+      "owner": "net/fabricmc/loader/impl/launch/FabricLauncherBase",
+      "name": "getLauncher",
+      "descriptor": "()Lnet/fabricmc/loader/impl/launch/FabricLauncher;",
+      "provided": "IMPL-INTERNAL-DEPENDENCY",
+      "mods": 1,
+      "packs": {
+        "my-biome-is-so-beautiful": 1
+      },
+      "sampleJar": "my-biome-is-so-beautiful/CustomSkinLoader_Universal-15.1.jar",
+      "sampleClass": "customskinloader.bootstrap.fabric.v1.TransformerBootstrap",
+      "sources": [
+        "member-reference"
+      ]
+    }
+  ]
+}

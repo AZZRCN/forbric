@@ -1,0 +1,37 @@
+{
+  "schema": "forbric-native-module/1",
+  "release": 25,
+  "releaseWhy": "MEASURED from the artefact, not copied from a neighbour. Upstream's own mixin config declares \"compatibilityLevel\": \"JAVA_25\", and the upstream jar's class files are major 69 - the same reading that set fabric-serialization-api-v1, fabric-particles-v1, fabric-screen-api-v1 and fabric-renderer-api-v1 to 25. Compiling at 25 means this module's classes are no less readable than the artefact they stand in for.",
+  "dependsOn": [
+    "fabric-api-base",
+    "fabric-renderer-api-v1",
+    "fabric-rendering-v1"
+  ],
+  "dependsWhy": "The three modules upstream's build.gradle names in moduleDependencies, and the three the demand analysis independently found this module's bytecode referencing: fabric-renderer-api-v1 (80 references - Renderer, Mesh, QuadEmitter, ...), fabric-api-base (7) and fabric-rendering-v1 (4). All three are implemented in this tree and all three are in api-surface.txt, so this is a dependency on modules that exist rather than on ones that are planned. Upstream's fabric.mod.json declares only the first two, which is why the ledger's demand measurement is worth having: fabric-rendering-v1 is a real compile-time dependency that the mod metadata alone does not state.",
+  "compileClasspath": [
+    {
+      "group": "net.fabricmc",
+      "artifact": "sponge-mixin",
+      "version": "0.17.3+mixin.0.8.7",
+      "why": "Two of the twenty-four sources are mixin classes (@Accessor) and one more, IndigoMixinConfigPlugin, implements org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin. The sponge-mixin jar is the same one Forbric's bootstrap and Mixin service already ship. Upstream compiles the plugin in a SEPARATE source set (src/mixinConfig) precisely because it needs the mixin and loader APIs and nothing else in the module does; this tree has one source root, so the entry is here."
+    },
+    {
+      "group": "org.ow2.asm",
+      "artifact": "asm",
+      "version": "9.10.1",
+      "why": "IndigoMixinConfigPlugin's preApply and postApply overrides take an org.objectweb.asm.tree.ClassNode, which extends org.objectweb.asm.ClassVisitor, so both jars are needed. 9.10.1 is the version this repository already compiles tools/ContractCheck.java and platform/bootstrap/scripts/mixin-scope against, and an existing module already declares it, so this coordinate is proven to resolve out of the Gradle cache."
+    },
+    {
+      "group": "org.ow2.asm",
+      "artifact": "asm-tree",
+      "version": "9.10.1",
+      "why": "For org.objectweb.asm.tree.ClassNode itself, imported directly by IndigoMixinConfigPlugin line 22. Compiling the plugin is not optional: fabric-renderer-indigo.mixins.json names it in its plugin field, so a jar without it would carry a config pointing at a class that is not there."
+    },
+    {
+      "group": "org.joml",
+      "artifact": "joml",
+      "version": "1.10.8",
+      "why": "Mesh and light maths: GeometryHelper, AoCalculator, QuadViewImpl and the other mesh classes import org.joml Vector2f/Vector3f/Vector3fc/Vector4f/Matrix4f. This is NOT on the platform class path - measured, not assumed: the build prints the platform entries and joml is absent from all of them even though fastutil, jspecify, jetbrains-annotations and slf4j are present. 1.10.8 is the version the deployed NeoForge build resolves and an existing module already declares it."
+    }
+  ]
+}

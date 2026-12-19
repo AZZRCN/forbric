@@ -1,0 +1,15 @@
+{
+  "schema": "forbric-native-module/1",
+  "release": 21,
+  "releaseWhy": "Nothing in this module uses a preview API, so it compiles at the project default.",
+  "dependsOn": [],
+  "dependsWhy": "NO Fabric module dependency, and that is measured rather than assumed: upstream's fabric.mod.json declares only 'fabricloader', and a search of the reproduced tree finds no reference to another Fabric API module. It depends on NeoForge's own net.neoforged.neoforge.common.conditions package instead, which is not one of our modules and is already on the platform compile class path. Declared explicitly so a future reader does not have to re-derive the empty list.",
+  "compileClasspath": [
+    {
+      "group": "net.fabricmc",
+      "artifact": "sponge-mixin",
+      "version": "0.17.3+mixin.0.8.7",
+      "why": "A module's OWN choice, and the reason this entry is here rather than on the platform list. This is the first native module whose contract cannot be met by guest Java alone: its whole semantic - 'a resource carrying fabric:load_conditions is skipped when the condition fails' - lives inside Minecraft's resource-loading path, which NeoForge 26.2 already wraps with its own conditional codec keyed 'neoforge:conditions'. The key is a PARAMETER of net.neoforged.neoforge.common.conditions.ConditionalOps.createConditionalCodecWithConditions, but every call site inside Minecraft passes the host's own key, so the only way to make the guest key be consulted is to wrap that one factory - which is a mixin, and a mixin needs the annotation types to compile. It is the same jar Forbric's own bootstrap and Mixin service already ship, so no new dependency is introduced into the game."
+    }
+  ]
+}

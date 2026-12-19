@@ -1,0 +1,9 @@
+classTweaker	v1	official
+accessible	class	net/minecraft/client/particle/ParticleResources$MutableSpriteSet
+accessible	field	net/minecraft/client/particle/ParticleResources$MutableSpriteSet	sprites	Ljava/util/List;
+transitive-inject-interface	net/minecraft/core/particles/BlockParticleOption	net/fabricmc/fabric/api/particle/v1/FabricBlockParticleOption
+# Upstream's BlockParticleOptionExtension.fabric_setBlockPos must MUTATE the option. The deployed
+# host declares `private final BlockPos pos`; this directive clears ACC_FINAL so the mixin can write
+# that very field through its @Shadow, which is what preserves the option's object identity. The
+# biome module's `mutable field Biome climateSettings` is the same mechanism.
+mutable	field	net/minecraft/core/particles/BlockParticleOption	pos	Lnet/minecraft/core/BlockPos;

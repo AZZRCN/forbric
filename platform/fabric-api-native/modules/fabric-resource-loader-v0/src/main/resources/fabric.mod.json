@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "fabric-resource-loader-v0",
+  "name": "Fabric Resource Loader (v0) (Forbric native)",
+  "version": "3.3.20+4fc5413f9e",
+  "environment": "*",
+  "license": "Apache-2.0",
+  "icon": "assets/fabric-resource-loader-v0/icon.png",
+  "contact": {
+    "homepage": "https://fabricmc.net",
+    "irc": "irc://irc.esper.net:6667/fabric",
+    "issues": "https://github.com/FabricMC/fabric/issues",
+    "sources": "https://github.com/FabricMC/fabric"
+  },
+  "authors": [
+    "FabricMC"
+  ],
+  "entrypoints": {
+    "main": [
+      "net.fabricmc.fabric.impl.resource.loader.NativeBootstrap"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "fabric-resource-loader-v1": "*"
+  },
+  "description": "Asset and data resource loading. Native Forbric reimplementation: upstream's nine source files verbatim, no mixin, no class tweaker, and one added entrypoint that guards the delegation into fabric-resource-loader-v1.",
+  "custom": {
+    "fabric-api:module-lifecycle": "deprecated",
+    "forbric:native": {
+      "implementation": "forbric-native-1.0.0",
+      "stands-in-for": "fabric-resource-loader-v0:3.3.20+4fc5413f9e",
+      "bundle": "0.161.0+26.2",
+      "source-sha256": "9C62B5B85E903A07542ED4825890AFB70FE533795E791DC6515A9484F8221654",
+      "api-package": "net.fabricmc.fabric.api.resource: IdentifiableResourceReloadListener, ModResourcePack, ResourceManagerHelper, ResourcePackActivationType, ResourceReloadListenerKeys, SimpleResourceReloadListener, SimpleSynchronousResourceReloadListener, plus the package's package-info. The impl package net.fabricmc.fabric.impl.resource.loader (ResourceManagerHelperImpl) is shipped as well but is NOT listed in api-surface.txt, exactly as every other module's impl package is not: it is the routing, not the published surface. The sources are copied verbatim from the read-only upstream clone E:\\forbric\\fabric-api, which is at exactly tag 0.161.0+26.2 (commit 6a8ed6bc5a15a01cd6979998fc950f32a67010dc, gradle.properties fabric-resource-loader-v0-version=3.3.20), under deprecated/fabric-resource-loader-v0. Gradle's deprecated/ directory is why the module has no top-level source tree here.",
+      "source-version-check": "MEASURED, and it is a stronger needle than a config hash because this module HAS no config to hash. The deployed bundle probe/analysis/fapi-bundle/fabric-api-0.161.0+26.2.jar carries META-INF/jars/fabric-resource-loader-v0-3.3.20+4fc5413f9e.jar, sha256 9C62B5B85E903A07542ED4825890AFB70FE533795E791DC6515A9484F8221654, which is the artefact api-surface.txt records. The clone's nine sources were compiled with javac --release 25 and the result was compared with the jar's own classes: the two sets of class files are NOT byte-identical (Loom's tiny-remapper rewrites the constant pool), but javap -p -c -constants output is IDENTICAL for all eight declared classes and for the synthetic ResourceManagerHelperImpl$1 - every field, every constructor, every method, every instruction, every constant. That is the needle: not 'a near neighbour', but the same program. probe/analysis/fapi-jars additionally carries fabric-resource-loader-v0-3.3.20+4fc5413f9c.jar from an earlier measurement; its class files are BYTE-IDENTICAL to the bundle jar's (all 11 of them), and it differs only in the version string inside fabric.mod.json and in the Loom manifest's Fabric-Minecraft-Version (26.2-rc-2 vs 26.2). Both facts are recorded so a later reader does not have to rediscover which of the two the ledger means; ContractCheck requires the bundle one by name and by hash.",
+      "not-reproduced": [],
+      "why-not-reproduced-is-empty": "Nothing is refused. This module has no host integration to lose: it declares no mixin, ships no class tweaker, registers no event and patches no Minecraft class. Its entire contract is a set of published members (all present, compared member-by-member against the deployed jar) and a set of one-line delegations into fabric-resource-loader-v1, whose members are v1's problem and are already implemented and guarded there.",
+      "mixin-configs": "NONE, and that is measured rather than inherited. jar tf on the deployed jar lists no *.mixins.json, its fabric.mod.json has no \"mixins\" key, and no class file in either the deployed jar or this one carries any org.spongepowered.asm.mixin annotation. The consequence is the one the brief asked to confirm and not assume: probe/evidence/JE26.2-lifecycle-interface-map.md section 7.1.37's silent-death shape - a @Unique INSTANCE field initialiser of a mixin whose target is a Minecraft class on this host's transform path being dropped - CANNOT apply here, even in principle, because there is no mixin, no transform path and no target class. This module is therefore NOT in the same class as fabric-resource-loader-v1, which needed the field-initialiser design change; ContractCheck re-measures the absence from the shipped jar on every build.",
+      "class-tweaker": "NONE. jar tf lists no *.classtweaker and fabric.mod.json declares no accessWidener. Nothing in this module reads or writes a Minecraft member that is not already public.",
+      "dependency-note": "Upstream's deprecated/fabric-resource-loader-v0/build.gradle declares moduleDependencies(project, ['fabric-api-base', 'fabric-resource-loader-v1']). Only the second is an edge of this module: measured, javac reports 31 errors with no module dependencies, 0 with fabric-resource-loader-v1 alone, and 0 either way once fabric-api-base is added - nothing in these nine sources names a net.fabricmc.fabric.api.util or net.fabricmc.fabric.impl.base type. fabric-api-base is v1's edge, which v1 declares here, and this module reaches it only through v1. module.json says the same thing with the measurement attached.",
+      "guard": "net.fabricmc.fabric.impl.resource.loader.NativeBootstrap, this module's ONLY added entrypoint (upstream v0 declares none). It exists because every routing point in this module is a one-line delegation whose failure is silent: a mod's reload listener would simply never be registered and nothing would say so. It drives the alias keys, the activation-type mapping, the registration delegation (by requiring fabric-resource-loader-v1's own NullPointerException, with v1's own message, for a null listener id - which proves the call left this module and registers nothing), the per-pack-type façade wiring, the SimpleResourceReloadListener load/apply bridge, and the two interface shapes a mod's implements clause depends on. A failure throws IllegalStateException carrying FORBRIC-RESOURCE-LOADER-V0-BRIDGE-NOT-ARMED out of the entrypoint, which Forbric reports as FORBRIC_FABRIC_FAILURE phase=entrypoint. It MUTATES NOTHING: the registration probe is rejected before v1's map is touched, and the ordering delegation is deliberately NOT driven at runtime (it would require leaving a permanent no-op listener in a real registry) - that route is checked by tools/ContractCheck.java instead, by two independent instruments.",
+      "divergences-reported-at-runtime": [],
+      "runtime-divergences-not-event-constants": []
+    }
+  }
+}

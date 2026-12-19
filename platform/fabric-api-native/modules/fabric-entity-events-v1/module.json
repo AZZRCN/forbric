@@ -1,0 +1,25 @@
+{
+  "schema": "forbric-native-module/1",
+  "release": 21,
+  "releaseWhy": "Nothing in this module uses a preview API, so it compiles at the project default. Its published client-side surface is empty: upstream's fabric-entity-events-v1 declares environment '*' and ships no client-only class, so there is no client half to compile separately.",
+  "dependsOn": ["fabric-api-base"],
+  "dependsWhy": "The published surface names net.fabricmc.fabric.api.event.Event and EventFactory on every one of its 31 event constants, and net.fabricmc.fabric.api.util.EventResult in six of EntitySleepEvents' listener signatures. Those three types are what fabric-api-base IS, so the class files of this module cannot even be linked without it. Upstream declares the same dependency in its own fabric.mod.json.",
+  "compileClasspath": [
+    {
+      "group": "net.fabricmc",
+      "artifact": "sponge-mixin",
+      "version": "0.17.3+mixin.0.8.7",
+      "why": "Added 2026-10-23, when this module gained its first mixin config (fabric-entity-events-v1.mixins.json) to wire two events the host has no post-point for. Both mixin classes are upstream's own files, copied byte-identically: EntityMixin (@Shadow, @WrapOperation, @At, @Mixin) and MobMixin (@ModifyArg, @At, @Local, @Mixin). Without this entry javac reports 'package org.spongepowered.asm.mixin does not exist'. It is the same artefact the game already loads (sponge-mixin 0.17.3+mixin.0.8.7)."
+    },
+    {
+      "group": "io.github.llamalad7",
+      "artifact": "mixinextras-neoforge",
+      "version": "0.5.4",
+      "why": "Upstream's own choice, kept with the mixins: EntityMixin wraps the teleportCrossDimension call with @WrapOperation + Operation, and MobMixin takes @Local(argsOnly = true) and returns a replacement argument for @ModifyArg. Both are MixinExtras. Measured: without this entry javac reports 'package com.llamalad7.mixinextras... does not exist'. It is the same artefact the game already loads (mixinextras.neoforge 0.5.4)."
+    }
+  ],
+  "classTweakerCompile": {
+    "resource": "src/main/resources/fabric-entity-events-v1.classtweaker",
+    "why": "Upstream's own class tweaker has exactly one directive, `transitive-inject-interface net/minecraft/world/effect/MobEffect net/fabricmc/fabric/api/entity/event/v1/effect/FabricMobEffect`, and it is needed twice over. (1) COMPILE: ServerMobEffectEvents' static initialiser calls `effectInstance.getEffect().value().onEffectAdded(...)`, i.e. a FabricMobEffect method on a receiver whose deployed static type is MobEffect; without the injection javac rejects it (MobEffect is not a FabricMobEffect), so the module's own source means a Minecraft in which the tweaker has already been applied - exactly the situation fabric-renderer-api-v1 and fabric-registry-sync-v0 documented. (2) RUNTIME: the same injection is what makes `MobEffect instanceof FabricMobEffect` true for every effect, which is the documented meaning of the interface and what a mod casting an effect to FabricMobEffect relies on. The compile-time overlay is derived on every build from this file and the DEPLOYED patched Minecraft jar by tools/ClassTweakerOverlay.java, and at runtime dev.forbric.bootstrap.InterfaceInjectionIndex applies the same transformation before Mixin. Neither half is taken on trust: NativeEntityGuard's EE-MOBEFFECT-BRIDGE check measures `FabricMobEffect.class.isAssignableFrom(MobEffect.class)` on the LOADED class before a single listener is registered, because a class tweaker can be logged as applied while being absent on the loaded class."
+  }
+}

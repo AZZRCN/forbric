@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "fabric-serialization-api-v1",
+  "name": "Fabric Serialization API (v1)",
+  "version": "2.0.4+11a26f319e",
+  "environment": "*",
+  "license": "Apache-2.0",
+  "icon": "assets/fabric-serialization-api-v1/icon.png",
+  "contact": {
+    "homepage": "https://fabricmc.net",
+    "irc": "irc://irc.esper.net:6667/fabric",
+    "issues": "https://github.com/FabricMC/fabric/issues",
+    "sources": "https://github.com/FabricMC/fabric"
+  },
+  "authors": [
+    "FabricMC"
+  ],
+  "mixins": [
+    "fabric-serialization-api-v1.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.4"
+  },
+  "description": "Extensions for improved serialization.",
+  "accessWidener": "fabric-serialization-api-v1.classtweaker",
+  "custom": {
+    "fabric-api:module-lifecycle": "stable",
+    "forbric:native": {
+      "implementation": "forbric-native-1.0.0",
+      "stands-in-for": "fabric-serialization-api-v1:2.0.4+11a26f319e",
+      "bundle": "0.161.0+26.2",
+      "source-sha256": "BFE2D8D7C5B4120DDB0B0598857DEB2FC875D47633C33FFCA8FE394CA5063E0E",
+      "api-package": "net.fabricmc.fabric.api.serialization.v1: MoreCodecs. net.fabricmc.fabric.api.serialization.v1.value: FabricValueInput, FabricValueOutput. All EIGHT source files are byte-for-byte upstream's own text, verified by SHA-256 against the read-only upstream clone E:\\forbric\\fabric-api, which is at exactly tag 0.161.0+26.2 (gradle.properties version=0.161.0, fabric-serialization-api-v1-version=2.0.4): MoreCodecs.java, FabricValueInput.java, FabricValueOutput.java, SpecialCodecs.java and the four mixins TagValueInputMixin, TagValueOutputMixin, ValueInputMixin, ValueOutputMixin all hash equal to their clone counterparts. Not one line was edited, so this module states nothing that a decompilation would have to be trusted for. The upstream jar implemented against is fabric-serialization-api-v1-2.0.4+11a26f319e.jar, measured 19,272 B, extracted from probe/analysis/fapi-bundle/fabric-api-0.161.0+26.2.jar at META-INF/jars/; its SHA-256 is the value api-surface.txt records and ContractCheck recomputes. probe/analysis/fapi-jars/ was NOT read: it holds older builds of the same ids. No network was used.",
+      "class-files": "TEN shipped, against upstream's FOURTEEN. The difference is exactly the four generated package-info classes (api/serialization/v1, api/serialization/v1/value, impl/serialization, mixin/serialization) that fabric-api's own gradle/package-info.gradle writes at build time rather than storing as sources - measured with the JDK's jar tool, not inferred: upstream carries those four and this module does not. The ten that ARE shipped are MoreCodecs, FabricValueInput, FabricValueOutput, SpecialCodecs with its two anonymous classes, and the four mixins, all compiled from the eight sources above. Nothing else upstream ships is missing.",
+      "not-reproduced": [],
+      "not-reproduced-methods": [],
+      "identity": "Upstream's class tweaker is shipped BYTE FOR BYTE - verified by SHA-256, not by eye: two transitive-inject-interface directives, net/minecraft/world/level/storage/ValueInput to net/fabricmc/fabric/api/serialization/v1/value/FabricValueInput and net/minecraft/world/level/storage/ValueOutput to the matching output interface. Upstream's mixin config is shipped BYTE FOR BYTE as well (same SHA-256), four mixins, required true, defaultRequire 1, compatibilityLevel JAVA_25. This module declares NO classTweakerCompile, and that is a measured absence rather than an omission: the build compiles all eight sources against the deployed patched Minecraft with the overlay UNAPPLIED and succeeds, because nothing here needs to SEE an injected member through javac. The two FabricValue* interfaces declare their own methods, the mixins only IMPLEMENT those interfaces, and the two TagValue* mixins reach net.minecraft.nbt.CompoundTag through a @Shadow of a field the host already declares. A compile-time overlay would therefore be a claim about what the source means that the source does not make.",
+      "mixins": "FOUR mixin classes in ONE config, all common - there is no client key and no client-only class anywhere in this module, which is why upstream declares environment \"*\". TagValueInputMixin and TagValueOutputMixin are @Mixin classes that @Shadow the host's own `input` and `output` CompoundTag fields and answer the published interface from them. ValueInputMixin and ValueOutputMixin are interface mixins that extend the published interfaces onto the host's own interfaces. All four targets (net.minecraft.world.level.storage.{ValueInput,ValueOutput,TagValueInput,TagValueOutput}) exist on both sides of the patch, so nothing here is retargeted and nothing is @Overwrite'n.",
+      "verification": "BUILD-TIME ONLY, so far. ContractCheck compares this module against the exact upstream jar the ledger names, recomputes that jar's SHA-256, and covers its public and protected members through the shared coverage check; the build's own run reports fabric-serialization-api-v1 among `modules verified against upstream` and the class and member totals it contributes are printed by that check rather than claimed here. The four mixins are required true with injectors.defaultRequire = 1, so a mixin whose target or injector stopped resolving is a launch abort rather than a silent divergence - which is why a green launch is real evidence for this module even though no bespoke runtime guard was written for it.",
+      "not-yet-verified": "Stated plainly, because a manifest that lists only what went well is the thing this project's discipline exists to prevent. (1) NO bespoke runtime guard was written: unlike fabric-particles-v1 and fabric-sound-api-v1, this module ships no NativeBootstrap and no named runtime assertion, so the states a RESOLVED injector can still be in - notably whether the classtweaker's two transitive-inject-interface directives really landed on the LOADED ValueInput/ValueOutput - are not measured from inside the game. What covers them instead is indirect: the contract check reads the deployed class hierarchy, and a mod calling FabricValueInput.keySet() would fail with IncompatibleClassChangeError if the injection had not landed. (2) The four generated package-info classes are NOT reproduced, and no assertion pins that difference, so a future build that started emitting a different generated set would not be caught here. (3) The published MoreCodecs.LONG_ARRAY and BYTE_ARRAY bodies and the KEYS_EXTRACT MapCodec have been compared only through the generic member-coverage check, not by an instruction-level body assertion. (4) FALSIFICATION, performed and not merely intended, and it is deliberately aimed at the check that actually covers this module rather than at a guard it does not have. One line was commented out of MoreCodecs.java - the public field BYTE_ARRAY - and the build refused it: `CONTRACT-CHECK: FAIL (1 assertion(s))`, with `FAIL net.fabricmc.fabric.api.serialization.v1.MoreCodecs: MISSING FIELD BYTE_ARRAY com.mojang.serialization.Codec`. The file was then restored and its SHA-256 confirmed unchanged, and the build returned to PASS. So the coverage check is proven to fire on a removed member and to name it, which is the property that makes it worth relying on. What this falsification does NOT show is anything about the four mixins: their failure mode is an apply-time abort that only a launch can produce. (5) RUNTIME EVIDENCE, obtained after the paragraph above was first written and recorded here rather than left in a log. A full acceptance run on the 31-module tree loaded this module and applied its class tweaker: the client log carries `claimed .../mods/fabric-serialization-api-v1.jar`, `fabric id=fabric-serialization-api-v1 version=2.0.4+11a26f319e env=* entrypoints=[]`, then `ACCESS WIDENER -> ACCESS TRANSFORMER for fabric-serialization-api-v1 from fabric-serialization-api-v1.classtweaker (301 bytes)` followed by BOTH directives by line number, `note: INJECT-INTERFACE fabric-serialization-api-v1.classtweaker:2 transitive-inject-interface net/minecraft/world/level/storage/Valu...` and `:3`, and the game's own mod list names `Fabric Serialization API (v1) 2.0.4+11a26f319e`. The four mixins are required true with defaultRequire 1, so their targets and injectors resolving is what made that launch succeed at all - a lost one would have aborted it. What is STILL not measured from inside the game is the positive half: nothing asserts that a class loaded AT RUNTIME really implements FabricValueInput, which is the same shape the sound-api module's SA1 clause exists to catch."
+    }
+  }
+}

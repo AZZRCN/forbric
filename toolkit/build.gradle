@@ -1,0 +1,198 @@
+plugins {
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+
+// A standalone NeoForge client mod. It deliberately has NO dependency on anything
+// under platform/ or forbric/: it must be installable next to a stock NeoForge client
+// with no Forbric host present.
+neoForge {
+    version = project.neoforge_version
+
+    runs {
+        client {
+            client()
+        }
+    }
+
+    mods {
+        toolkit {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+// Unit-level proof of the object-graph core, with no game process involved.
+// `gradlew selfTest` is the offline gate; it never loads a Minecraft class.
+tasks.register('selfTest', JavaExec) {
+    group = 'verification'
+    description = 'Run the reflection/graph/search/patch self-test without a game.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'dev.toolkit.core.SelfTest'
+}
+
+// Offline check that the class-set discovery really indexes the game packages
+// from the patched game classes. This does not start Minecraft: it only loads
+// classes and reads field declarations.
+tasks.register('indexProbe', JavaExec) {
+    group = 'verification'
+    description = 'Index net.minecraft from the game class source without launching a client.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'dev.toolkit.client.IndexProbe'
+}
+
+// Offline check against the real game classes: bootstrap registries, edit the
+// canonical sandstone BlockState's final destroySpeed through the generic graph
+// editor, then read the value through the consumer getter. No client window.
+tasks.register('hardnessProbe', JavaExec) {
+    group = 'verification'
+    description = 'Write the real BlockState.destroySpeed offline and read the consumer getter.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'dev.toolkit.client.HardnessOfflineProbe'
+}
+
+// Offline measurement of the author-mode provenance layer: the field-reference
+// index over the real game classes, one real field's readers, and its impact.
+tasks.register('provenanceProbe', JavaExec) {
+    group = 'verification'
+    description = 'Build the field-reference index over net.minecraft offline and show one field.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'dev.toolkit.client.ProvenanceProbe'
+}
+
+// Offline proof of the rules engine: state, persistence, idempotency and that
+// clearing a rule restores the original attribute value. No game process.
+tasks.register('rulesSelfTest', JavaExec) {
+    group = 'verification'
+    description = 'Run the rules-engine self-test without a game.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'dev.toolkit.core.rules.RuleSelfTest'
+}
+
+// Offline proof of the automation task engine: start/tick/stop, timeout,
+// preemption (kill switch / screen / death / damage / dimension / input /
+// priority), mine and lite walkTo against a simulated world. No game process.
+tasks.register('automationSelfTest', JavaExec) {
+    group = 'verification'
+    description = 'Run the automation task-engine self-test without a game.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'dev.toolkit.core.automation.AutomationSelfTest'
+}
+
+// Offline proof of the region-snapshot format and its rails: format round-trip,
+// version/format refusal, the region cap, palette/entity validation and the diff
+// arithmetic. No game process.
+tasks.register('snapshotSelfTest', JavaExec) {
+    group = 'verification'
+    description = 'Run the region-snapshot format/rails self-test without a game.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'dev.toolkit.core.snapshot.SnapshotSelfTest'
+}
+
+// Offline proof of the seed-derived world prediction model: badge derivation,
+// radius bounds, distance ordering, the remote NO DATA boundary, and the game's
+// own slime-chunk helper against the published formula. No game process.
+tasks.register('worldPredictSelfTest', JavaExec) {
+    group = 'verification'
+    description = 'Run the seed-derived world-prediction model self-test without a game.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'dev.toolkit.core.worldpredict.WorldPredictSelfTest'
+}
+
+// Offline proof of the A* pathfinding search on synthetic grids: a path found,
+// the cheaper route chosen, unreachable vs budget exhaustion, damaging blocks
+// impassable/impassable-sealing, drop limits, two-block step-up clearance, water
+// swim-up, one-wide corridors and determinism. No game process.
+tasks.register('pathfindingSelfTest', JavaExec) {
+    group = 'verification'
+    description = 'Run the A* pathfinding self-test on synthetic grids without a game.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'dev.toolkit.core.automation.AStarSelfTest'
+}
+
+// Offline proof of the targeted-reload decision model: path normalisation, the
+// observed dependency map's round trip, exact/directory matching, the transitive
+// listener closure and every fallback rule. No game process.
+// Offline gate for the localisation: en_us/zh_cn key-set and placeholder
+// equality, every badge/scope/reach/rule/status key present, and no
+// user-visible literal left in the screen/tab/HUD classes.
+tasks.register('i18nSelfTest', JavaExec) {
+    group = 'verification'
+    description = 'Run the en_us/zh_cn parity, placeholder and UI-literal self-test.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'dev.toolkit.core.i18n.I18nSelfTest'
+    systemProperty 'toolkit.source.dir', 'src'
+}
+
+tasks.register('reloadSelfTest', JavaExec) {
+    group = 'verification'
+    description = 'Run the targeted-reload map/closure/fallback self-test without a game.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'dev.toolkit.core.reload.ReloadSelfTest'
+}
+
+// Offline proof of the seed-recovery core: the toolkit's 48-bit LCG and mix
+// against the game's own WorldgenRandom/RandomSpreadType placement path, the
+// placement-model value logic and class-file constant-pool reader, and seed
+// recovery from structure observations the game itself computed - including a
+// custom salt/spacing case that stands in for a mod's structure set. No game
+// process. The exact getPotentialStructureChunk anchor is an in-game call and is
+// reported as not launched, never asserted.
+tasks.register('seedCrackSelfTest', JavaExec) {
+    group = 'verification'
+    description = 'Run the seed-crack inversion/classification/self-test without a game.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'dev.toolkit.core.seedcrack.SeedCrackSelfTest'
+    if (System.getProperty('toolkit.seedcrack.heavy') != null
+            || System.getenv('TOOLKIT_SEEDCRACK_HEAVY') == 'true') {
+        systemProperty 'toolkit.seedcrack.heavy', 'true'
+    }
+}
+
+// Offline proof of the local-worldgen data lane: ore classification and the
+// replay LRU (capacity, LRU order, hit/miss/eviction accounting). The scratch
+// generator itself needs a live registry and is proven in game.
+tasks.register('worldgenSelfTest', JavaExec) {
+    group = 'verification'
+    description = 'Run the local-worldgen data self-test without a game.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'dev.toolkit.core.worldgen.WorldGenSelfTest'
+}
+
+// Offline proof of the item-workshop model: SNBT parse/render/path round trips,
+// edit validation, a synthetic stack-like apply, preset file save/load/version
+// refusal/malformed handling and slot bounds. No game process, no MC class.
+tasks.register('itemWorkshopSelfTest', JavaExec) {
+    group = 'verification'
+    description = 'Run the item-workshop model self-test without a game.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'dev.toolkit.core.item.ItemWorkshopSelfTest'
+}
+
+// Offline proof of method surgery: exact target/entry/profile rails, the ASM
+// noop/constant/throw rewrite on a synthetic class (verified with
+// CheckClassAdapter and invoked for real in a scratch class loader), the
+// prefix/substring traps, the offline class-processor path and the service file
+// that registers it. No game process and no Minecraft class.
+tasks.register('surgerySelfTest', JavaExec) {
+    group = 'verification'
+    description = 'Run the method-surgery rewriter/profile/processor self-test without a game.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'dev.toolkit.core.surgery.SurgerySelfTest'
+    systemProperty 'toolkit.source.dir', 'src'
+}
+
+tasks.named('check') {
+    dependsOn 'selfTest', 'rulesSelfTest', 'automationSelfTest', 'pathfindingSelfTest',
+            'snapshotSelfTest', 'worldPredictSelfTest', 'reloadSelfTest', 'i18nSelfTest',
+            'seedCrackSelfTest', 'worldgenSelfTest', 'itemWorkshopSelfTest', 'surgerySelfTest'
+}

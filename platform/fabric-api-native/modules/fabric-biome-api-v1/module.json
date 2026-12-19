@@ -1,0 +1,32 @@
+{
+  "schema": "forbric-native-module/1",
+  "release": 21,
+  "releaseWhy": "21, MEASURED rather than inherited. The module's mixin config declares compatibilityLevel JAVA_25 (upstream does), but that is the mixin processor's compatibility level, not a language requirement. Read for every construct above 21 in the twenty-seven sources: there is no java.lang.ScopedValue, no unnamed variable '_', no record pattern in a switch selector that 21 lacks, no foreign-function use and no markdown doc comment. The only above-16 constructs are records, record deconstruction patterns in instanceof and switch pattern matching, all FINAL in 21. Declaring 25 would be an escalation the source does not need.",
+  "dependsOn": [],
+  "dependsWhy": "EMPTY, and that is a measurement rather than an omission. Upstream's fabric-biome-api-v1/build.gradle declares NO moduleDependencies block at all - the four names in it ('fabric-api-base', 'fabric-resource-loader-v1', 'fabric-registry-sync-v0', 'fabric-data-generation-api-v1') are inside testDependencies(project, [...]), i.e. they are this module's TEST dependencies, not its build dependencies. Its fabric.mod.json likewise declares only fabricloader and minecraft. An earlier reading of this tree concluded the opposite and recorded biome as blocked by fabric-data-generation-api-v1; that was wrong, and the difference matters because it changes which module is on the critical path.",
+  "compileClasspath": [
+    {
+      "group": "net.neoforged.fancymodloader",
+      "artifact": "loader",
+      "version": "11.0.16",
+      "why": "Measured, and it is the FIRST error javac reports for this module: `MobCategory.values()` fails with `cannot access IExtensibleEnum` - `class file for net.neoforged.fml.common.asm.enumextension.IExtensibleEnum not found`. On this host MobCategory implements that FML interface, so reading its enum constants requires the interface's class file. This is the same declaration fabric-item-api-v1 already carries for the same kind of reason (an FML type leaking into a method signature the module must read), and it is the same loader-11.0.16.jar the host already runs - no new artefact enters the game."
+    },
+    {
+      "group": "net.fabricmc",
+      "artifact": "sponge-mixin",
+      "version": "0.17.3+mixin.0.8.7",
+      "why": "Upstream's own nine mixins are shipped verbatim, so this module needs @Mixin, @Shadow, @Final, @Unique, @Mutable, @Redirect, @Inject, @At and the callback types. Measured by probe\\module-preflight.ps1 -Module fabric-biome-api-v1, which reports sponge-mixin: True from the annotation census. It is the same artefact the game already loads."
+    },
+    {
+      "group": "io.github.llamalad7",
+      "artifact": "mixinextras-neoforge",
+      "version": "0.5.4",
+      "why": "The same census attributes @Mutable to MixinExtras, which is where Fabric's own build gets it. It is the same artefact the game already loads (mixinextras.neoforge 0.5.4)."
+    }
+  ],
+  "classTweakerCompile": {
+    "resource": "src/main/resources/fabric-biome-api-v1.classtweaker",
+    "why": "MEASURED on 2026-10-23 by compiling this module WITHOUT the overlay first: javac reported `climateSettings has private access in Biome` in BiomeModificationContextImpl's weather setters, then the same shape for `attributes`, `waterColor`, `foliageColorOverride`, `dryFoliageColorOverride`, `grassColorOverride` and the rest. At that measurement the sources READ AND WRITE the very fields the upstream class tweaker widens - a write, so `mutable` is as load-bearing as `accessible`. R9 (2026-10-23) replaced only the four weather assignments with a host-container bridge, so the module no longer assigns Biome.climateSettings; the widening is upstream's file, byte-for-byte, and is retained because Biome.attributes, the BiomeSpecialEffects fields, MobSpawnSettings and the generation settings are still written by this module. The file is upstream's own, forty-odd directives; nothing was added and nothing removed. tools/ClassTweakerOverlay.java derives the compile-time view from it and the deployed patched jar, and dev.forbric.bootstrap.InterfaceInjectionIndex applies the same transformation at runtime before Mixin.",
+    "resolveConflictingDefaults": []
+  }
+}
