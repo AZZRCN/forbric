@@ -96,7 +96,7 @@ authors' machine; the harness/evidence are not included in this repository.
 
 ## 作者的话 / From the author
 
-1. 除去该项目内的NEOFORGE、FABRIC以及误包含的他人整合包、模组、逆编译分析数据，所有编写的代码均由我本人AZZRCN（个人主页：https://space.bilibili.com/620657947）和DEEPSEEK模型协作完成，请尊重我的成果，请不要抄袭。
+1. 除去该项目内的NEOFORGE、FABRIC以及误包含的他人整合包、模组、逆编译分析数据，所有编写的代码均由我本人AZZRCN（个人主页：<https://space.bilibili.com/620657947>）和DEEPSEEK模型协作完成，请尊重我的成果，请不要抄袭。
 2. 自该项目上传到GITHUB后，若在之后的日子里，你较大量使用了我的代码并以此谋取金钱利益、声望利益（如果你名声大振，而且没有在传播信息内附带该项目信息，以及致谢信息的话），我将保留对你的道德谴责的权利。
 3. 欢迎各位加入该项目的贡献。欢迎提交ISSUE。该项目大约每两月提交一次推送。
 4. 感谢NEOFORGE、FABRIC团队，以及FORGE团队，感谢它们得以让我们玩上如此丰富多彩的Minecraft世界，以及社区，并且贡献出了如此众多的模组开发者，以及狂热热潮。若评论的话，我认为现代销量超过20%来自模组玩法。
